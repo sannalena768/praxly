@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Praxissoftware für Physio, Ergo, Logo, Heilmassage | Praxly</title>
-<meta name="description" content="Praxissoftware für Physio, Ergo, Logopädie und Heilmassage in Österreich: Honorarnoten, Termine, Online-Buchung. 149 €/Monat, 14 Tage gratis.">
+<meta name="description" content="Praxissoftware für Physio, Ergo, Logopädie und Heilmassage in Österreich: Honorarnoten, Termine, Online-Buchung. Ab 119 €/Monat, 14 Tage gratis.">
 <link rel="icon" href="logo.png">
 <link rel="canonical" href="https://praxly.at/">
 
 <!-- Open Graph -->
 <meta property="og:title" content="Praxissoftware für Physio, Ergo, Logo, Heilmassage">
-<meta property="og:description" content="Praxissoftware für Physio, Ergo, Logopädie und Heilmassage in Österreich: Honorarnoten, Termine, Online-Buchung. 149 €/Monat, 14 Tage gratis.">
+<meta property="og:description" content="Praxissoftware für Physio, Ergo, Logopädie und Heilmassage in Österreich: Honorarnoten, Termine, Online-Buchung. Ab 119 €/Monat, 14 Tage gratis.">
 <meta property="og:image" content="https://praxly.at/og/og-start.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -23,7 +23,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Praxly – Praxissoftware für Physio, Ergo, Logo, Heilmassage">
-<meta name="twitter:description" content="Termine, Online-Buchung, Erinnerungen per E-Mail, Dokumentation und Honorarnoten. Auftragsverarbeitungsvertrag in der App. 149 €/Monat, 14 Tage ohne Karte testen.">
+<meta name="twitter:description" content="Termine, Online-Buchung, Erinnerungen per E-Mail, Dokumentation und Honorarnoten. Auftragsverarbeitungsvertrag in der App. Ab 119 €/Monat, 14 Tage ohne Karte testen.">
 <meta name="twitter:image" content="https://praxly.at/og/og-start.jpg">
 
 <meta name="theme-color" content="#1E3A32">
@@ -43,7 +43,8 @@
       "operatingSystem": "Web",
       "description": "Praxissoftware für Physio-, Ergo-, Logopädie- und Heilmassage-Praxen in Österreich: Online-Terminbuchung, Kalender, Erinnerungen per E-Mail, Dokumentation und Honorarnoten. Auftragsverarbeitungsvertrag in der App.",
       "offers": [
-        { "@type": "Offer", "name": "Praxly – alle Funktionen", "price": "149", "priceCurrency": "EUR", "url": "https://app.praxly.at/registrierung" }
+        { "@type": "Offer", "name": "Praxly Einzelpraxis – alle Funktionen, 1 Therapeut:in", "price": "119", "priceCurrency": "EUR", "url": "https://app.praxly.at/registrierung" },
+        { "@type": "Offer", "name": "Praxly Gemeinschaftspraxis – alle Funktionen, 2 bis 5 Therapeut:innen", "price": "149", "priceCurrency": "EUR", "url": "https://app.praxly.at/registrierung" }
       ]
     },
     {
@@ -80,7 +81,7 @@
    "name": "Brauche ich eine Karte für den Test?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Nein. Du testest 14 Tage ohne Karte. Danach kostet Praxly 149 € im Monat, monatlich kündbar."
+    "text": "Nein. Du testest 14 Tage ohne Karte. Danach kostet Praxly 119 € (Einzelpraxis) oder 149 € (Gemeinschaftspraxis) im Monat, monatlich kündbar."
    }
   },
   {
@@ -93,10 +94,10 @@
   },
   {
    "@type": "Question",
-   "name": "Was ist im Preis enthalten?",
+   "name": "Was kostet Praxly und was ist enthalten?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Alles. 149 € im Monat für 1 bis 5 Therapeut:innen, ohne Module, ohne Setup und ohne Mindestlaufzeit. Kein Ausweis der Umsatzsteuer (Kleinunternehmerregelung)."
+    "text": "Einzelpraxis (1 Therapeut:in): 119 € im Monat. Gemeinschaftspraxis (2 bis 5 Therapeut:innen): 149 € im Monat. In beiden Tarifen ist alles enthalten, ohne Module, ohne Setup und ohne Mindestlaufzeit. Kein Ausweis der Umsatzsteuer (Kleinunternehmerregelung)."
    }
   },
   {
@@ -112,7 +113,7 @@
    "name": "Wie komme ich mit meiner Patientenliste rein?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Du lädst deine Liste als Excel oder CSV in der App hoch und siehst vorher eine Vorschau. Alte Behandlungsdokumentation und alte Rechnungen lassen sich nicht importieren."
+    "text": "Du lädst deine Liste als Excel, CSV, ODS, Word-Tabelle oder vCard in der App hoch und siehst vorher eine Vorschau. Termine übernimmst du aus Google, Apple oder Outlook (ICS-Datei). Auf Wunsch macht das Praxly-Team den Import für dich, sobald der Auftragsverarbeitungsvertrag bestätigt ist. Alte Behandlungsdokumentation und alte Rechnungen lassen sich nicht importieren."
    }
   },
   {
@@ -217,6 +218,10 @@
   .zahl small{font:600 1.15rem var(--f-body);letter-spacing:0;color:var(--text2)}
   .preis-card .pt{margin-top:8px}
   .preis-card .btn{margin-top:20px}
+  .tarife{display:grid;gap:14px}
+  .tarif{border-bottom:1px solid var(--linie);padding-bottom:12px}
+  .tarif p{color:var(--text2);margin-top:2px}
+  .tarif .zahl{font-size:clamp(2.6rem,11vw,3.6rem);margin-top:6px}
   .liste{list-style:none;border-top:2px solid var(--tanne)}
   .liste li{padding:11px 0 11px 28px;border-bottom:1px solid var(--linie);position:relative}
   .liste li::before{content:"";position:absolute;left:4px;top:1.05em;width:11px;height:6px;border-left:2.5px solid var(--akzent);border-bottom:2.5px solid var(--akzent);transform:rotate(-45deg)}
@@ -424,7 +429,8 @@
     <nav aria-label="Hauptmenü">
       <a class="nl" href="#funktionen">Funktionen</a>
       <a class="nl" href="#so-laeuft-der-test">So läuft der Test</a>
-      <a class="nl" href="#preis">Preis</a>
+      <a class="nl" href="#umstieg">Umstieg</a>
+      <a class="nl" href="#preis">Preise</a>
       <a class="nl" href="#fragen">Fragen</a>
       <a class="nl" href="/ratgeber/">Ratgeber</a>
       <a class="login" href="https://app.praxly.at/login">Anmelden</a>
@@ -448,7 +454,7 @@
       <ul class="sicher" aria-label="Gut zu wissen">
         <li>Ohne Karte</li>
         <li>Kein Abo startet von selbst</li>
-        <li>Danach 149 € im Monat, monatlich kündbar</li>
+        <li>Danach ab 119 € im Monat, monatlich kündbar</li>
       </ul>
       <a class="mehr" href="#so-laeuft-der-test">So läuft der Test in 3 Schritten</a>
     </div>
@@ -522,23 +528,39 @@
       </li>
       <li>
         <h3>Du entscheidest</h3>
-        <p>Willst du weitermachen, startest du dein Abo in der App: 149 € im Monat, monatlich kündbar. Willst du nicht, musst du nichts tun. Der Zugang endet dann von selbst.</p>
+        <p>Willst du weitermachen, startest du dein Abo in der App: 119 € (Einzelpraxis) oder 149 € (Gemeinschaftspraxis) im Monat, monatlich kündbar. Willst du nicht, musst du nichts tun. Der Zugang endet dann von selbst.</p>
       </li>
     </ol>
     <p class="fine">Deine Daten bleiben nach dem Ende noch 30 Tage gespeichert und lassen sich in dieser Zeit exportieren. <a href="/so-laeuft-der-test/">Alle Details zum Test</a></p>
   </div>
 </section>
 
+<section class="sec" id="umstieg" style="background:#fff;border-bottom:1px solid var(--linie)">
+  <div class="wrap">
+    <h2>Umsteigen, ohne von vorne anzufangen.</h2>
+    <p class="sub">Du musst deine Patient:innen nicht abtippen und nichts allein einrichten.</p>
+    <div class="karten" style="margin-top:24px">
+      <div class="karte"><b>Deine Daten kommen mit</b><span>Patientenliste aus Excel, CSV, ODS, Word-Tabelle oder vCard hochladen, mit Vorschau, Dubletten-Hinweis und Rückgängig-Knopf. Termine der letzten und nächsten 12 Monate übernimmst du aus Google, Apple oder Outlook.</span></div>
+      <div class="karte"><b>Das Praxly-Team hilft beim Einrichten</b><span>Schriftlich oder auf Wunsch per Zoom-Termin, ohne Einrichtungsgebühr. Den Import deiner Patientenliste übernimmt das Team auf Wunsch für dich, sobald der Auftragsverarbeitungsvertrag bestätigt ist.</span></div>
+      <div class="karte"><b>Kontaktformular mit Warteliste</b><span>Du bekommst einen Link zu deinem eigenen Kontaktformular. Setz ihn auf deine Homepage oder in deine E-Mail-Signatur. Anfragen landen direkt in Praxly, auf Wunsch mit Häkchen für die Warteliste.</span></div>
+    </div>
+    <p class="fine">Alte Behandlungsdokumentation und alte Rechnungen lassen sich nicht importieren. <a href="/umzug-zu-praxly/">So läuft der Umzug zu Praxly</a></p>
+  </div>
+</section>
+
 <section class="sec" id="preis">
   <div class="wrap">
-    <h2>Ein Preis. Alles inklusive.</h2>
-    <p class="sub">Für 1 bis 5 Therapeut:innen, ohne Module und ohne Zusatzgebühren.</p>
+    <h2>Zwei Tarife. Alles inklusive.</h2>
+    <p class="sub">Beide Tarife haben alle Funktionen, ohne Module und ohne Zusatzgebühren. Der Unterschied ist nur die Größe deiner Praxis.</p>
     <div class="preis-card">
       <div>
-        <div class="zahl">149 €<small> pro Monat</small></div>
-        <p class="pt">Ohne Umsatzsteuer (Kleinunternehmerregelung)</p>
+        <div class="tarife">
+          <div class="tarif"><h3>Einzelpraxis</h3><p>1 Therapeut:in</p><div class="zahl">119 €<small> pro Monat</small></div></div>
+          <div class="tarif"><h3>Gemeinschaftspraxis</h3><p>2 bis 5 Therapeut:innen</p><div class="zahl">149 €<small> pro Monat</small></div></div>
+        </div>
+        <p class="pt">Ohne Umsatzsteuer (Kleinunternehmerregelung) · monatlich kündbar</p>
         <a href="https://app.praxly.at/registrierung" class="btn btn-test">14 Tage kostenlos testen</a>
-        <p class="micro">Ohne Karte. Danach 149 € im Monat, monatlich kündbar.</p>
+        <p class="micro">Ohne Karte. Danach ab 119 € im Monat, monatlich kündbar.</p>
       </div>
       <ul class="liste">
         <li>Termine und Kalender</li>
@@ -549,7 +571,7 @@
         <li>Import deiner Patientenliste, Datenexport</li>
       </ul>
     </div>
-    <p class="fine">Gut zu wissen: Die Einreichung bei der ÖGK machen deine Patient:innen weiterhin selbst. Die Honorarnote enthält alle Angaben dafür. Kein Rabatt, keine Mindestlaufzeit.</p>
+    <p class="fine">Gut zu wissen: Die Einreichung bei der ÖGK machen deine Patient:innen weiterhin selbst. Die Honorarnote enthält alle Angaben dafür. Keine Mindestlaufzeit, keine Einrichtungsgebühr. Mehr als 5 Therapeut:innen? Schreib an <a href="mailto:kontakt@praxly.at">kontakt@praxly.at</a>.</p>
   </div>
 </section>
 
@@ -587,11 +609,11 @@
   <div class="wrap">
     <h2>Häufige Fragen</h2>
     <div class="faq-list">
-<details class="faq-item"><summary>Brauche ich eine Karte für den Test?</summary><div class="faq-body">Nein. Du testest 14 Tage ohne Karte. Danach kostet Praxly 149 € im Monat, monatlich kündbar.</div></details>
+<details class="faq-item"><summary>Brauche ich eine Karte für den Test?</summary><div class="faq-body">Nein. Du testest 14 Tage ohne Karte. Danach kostet Praxly 119 € (Einzelpraxis) oder 149 € (Gemeinschaftspraxis) im Monat, monatlich kündbar.</div></details>
 <details class="faq-item"><summary>Was passiert nach den 14 Tagen?</summary><div class="faq-body">Du entscheidest. Willst du weitermachen, richtest du dein Abo in der App ein. Willst du nicht, musst du nichts tun. Ohne Abo wird dein Zugang gesperrt. Deine Daten bleiben danach noch 30 Tage gespeichert und lassen sich in dieser Zeit exportieren.</div></details>
-<details class="faq-item"><summary>Was ist im Preis enthalten?</summary><div class="faq-body">Alles. 149 € im Monat für 1 bis 5 Therapeut:innen, ohne Module, ohne Setup und ohne Mindestlaufzeit. Kein Ausweis der Umsatzsteuer (Kleinunternehmerregelung).</div></details>
+<details class="faq-item"><summary>Was kostet Praxly und was ist enthalten?</summary><div class="faq-body">Einzelpraxis (1 Therapeut:in): 119 € im Monat. Gemeinschaftspraxis (2 bis 5 Therapeut:innen): 149 € im Monat. In beiden Tarifen ist alles enthalten, ohne Module, ohne Setup und ohne Mindestlaufzeit. Kein Ausweis der Umsatzsteuer (Kleinunternehmerregelung).</div></details>
 <details class="faq-item"><summary>Was passiert mit meinen Daten?</summary><div class="faq-body">Deine Daten gehören deiner Praxis. Den Auftragsverarbeitungsvertrag findest du in der App, und du kannst deine wichtigsten Daten jederzeit exportieren. Die Daten werden in einer Datenbank in der EU (Frankfurt) gespeichert und werden in Praxly über die Praxis-Zuordnung voneinander getrennt gehalten. Zugriff haben außerdem das Praxly-Team (zum Beispiel für den Support) und technische Dienstleister nach dem Auftragsverarbeitungsvertrag. Gesetzliche Aufbewahrungspflichten bleiben unberührt.</div></details>
-<details class="faq-item"><summary>Wie komme ich mit meiner Patientenliste rein?</summary><div class="faq-body">Du lädst deine Liste als Excel oder CSV in der App hoch und siehst vorher eine Vorschau. Alte Behandlungsdokumentation und alte Rechnungen lassen sich nicht importieren.</div></details>
+<details class="faq-item"><summary>Wie komme ich mit meiner Patientenliste rein?</summary><div class="faq-body">Du lädst deine Liste als Excel, CSV, ODS, Word-Tabelle oder vCard in der App hoch und siehst vorher eine Vorschau. Termine übernimmst du aus Google, Apple oder Outlook (ICS-Datei). Auf Wunsch macht das Praxly-Team den Import für dich, sobald der Auftragsverarbeitungsvertrag bestätigt ist. Alte Behandlungsdokumentation und alte Rechnungen lassen sich nicht importieren.</div></details>
 <details class="faq-item"><summary>Läuft das am Handy?</summary><div class="faq-body">Ja, im Browser, ohne App zum Installieren.</div></details>
 <details class="faq-item"><summary>Wie erreiche ich das Praxly-Team?</summary><div class="faq-body">Schriftlich per E-Mail an kontakt@praxly.at.</div></details>
     </div>
@@ -607,7 +629,7 @@
       <ul class="sicher" aria-label="Gut zu wissen">
         <li>Ohne Karte</li>
         <li>Kein Abo startet von selbst</li>
-        <li>Danach 149 € im Monat, monatlich kündbar</li>
+        <li>Danach ab 119 € im Monat, monatlich kündbar</li>
       </ul>
     </div>
   </div>
@@ -618,7 +640,7 @@
   <div class="wrap">
     <a href="/" class="logo"><img src="logo-68.png" alt="" width="32" height="32" loading="lazy">Praxly</a>
     <p class="foot-copy" style="margin-top:8px">Praxissoftware für Physio, Ergo, Logo und Heilmassage in Österreich</p>
-    <ul class="footer-links">
+    <ul class="footer-links" id="fuer-wen" aria-label="Für wen und weitere Seiten">
       <li><a href="/fuer-einzelpraxen/">Physio</a></li>
       <li><a href="/fuer-ergotherapie-und-logopaedie/">Ergo und Logo</a></li>
       <li><a href="/fuer-heilmassage/">Heilmassage</a></li>
@@ -637,7 +659,7 @@
 
 <div class="mobile-cta" id="mobile-cta">
   <a href="https://app.praxly.at/registrierung" class="btn btn-test">14 Tage kostenlos testen</a>
-  <p class="micro">Ohne Karte. Danach 149 € im Monat, monatlich kündbar.</p>
+  <p class="micro">Ohne Karte. Danach ab 119 € im Monat, monatlich kündbar.</p>
 </div>
 
 <script>
