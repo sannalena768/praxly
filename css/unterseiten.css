@@ -1,0 +1,46 @@
+/* Gemeinsamer Marken-Layer für Unterseiten: gleiche Schriften, Farben und Klickflächen wie die Startseite.
+   Wird NACH dem Inline-<style> geladen und überschreibt nur Variablen + wenige Regeln. */
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/bricolage-grotesque-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/bricolage-grotesque-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:200 900;font-display:swap;src:url(/fonts/source-sans-3-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:200 900;font-display:swap;src:url(/fonts/source-sans-3-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  /* Website-Marke (wie Startseite): Akzent #2A8453, Text auf Hell in #226e45 für AA-Kontrast */
+  --green:#2A8453;
+  --green-dark:#226e45;
+  --green-light:#edf3ef;
+  --green-mid:#8FAE9A;
+  --ink:#16201C;
+  --ink-light:#41524a;
+  --gray:#FAF9F6;
+  --gray-mid:#c9d3cc;
+  --tanne:#1E3A32;
+  --font-display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --font-body:'Source Sans 3','Segoe UI',system-ui,sans-serif;
+}
+body{font-size:1.0625rem}
+h1,h2{letter-spacing:-0.01em}
+
+/* Buttons wie auf der Startseite: kantiger, gleiche Höhe */
+.nav-cta{background:var(--green);border-radius:3px;font-weight:700;font-size:0.95rem}
+.nav-cta:hover{background:var(--green-dark)}
+.cta-btn,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;border-radius:3px;font-family:var(--font-body);font-weight:700;font-size:1.0625rem}
+.cta-block{background:var(--tanne);border-radius:6px}
+.cta-block .cta-btn{color:var(--tanne)}
+.cta-sub{font-size:0.9rem !important}
+
+/* Lesbarkeit: Mindestgröße 14px für Hilfstexte */
+.breadcrumb,.article-meta,.quellen{font-size:0.9rem}
+.tag,.badge{font-size:0.875rem !important}
+
+/* Klickflächen >= 44px: Breadcrumb- und Fußzeilen-Links */
+.breadcrumb a,.nav-links a:not(.nav-cta){display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+footer{background:var(--tanne);font-size:0.9rem;color:rgba(255,255,255,0.8)}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 0.25rem;color:rgba(255,255,255,0.9);text-decoration:underline;text-underline-offset:3px}
+.footer-disclaimer{font-size:0.875rem;color:rgba(255,255,255,0.8)}
+
+@media (max-width:600px){
+  .cta-btn{display:flex;width:100%}
+  .cta-block{padding:1.75rem 1.25rem}
+}
