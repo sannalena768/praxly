@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>No-Show-Rechner: Was kosten Terminausfälle deine Praxis? | Praxly</title>
+<meta name="description" content="Kostenloser No-Show-Rechner für Therapiepraxen: Termine pro Woche, Ausfallquote und Preis eingeben und sehen, wie viel Umsatz dir pro Monat und Jahr entgeht.">
+<link rel="icon" href="/logo.png">
+<link rel="canonical" href="https://praxly.at/no-show-rechner/">
+<meta property="og:title" content="No-Show-Rechner: Was kosten Terminausfälle deine Praxis?">
+<meta property="og:description" content="Termine pro Woche, Ausfallquote und Preis eingeben und den entgangenen Umsatz pro Monat und Jahr sehen. Gratis, ohne Anmeldung.">
+<meta property="og:image" content="https://praxly.at/og/og-start.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://praxly.at/no-show-rechner/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Praxly">
+<meta property="og:locale" content="de_AT">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "No-Show-Rechner für Therapiepraxen",
+ "url": "https://praxly.at/no-show-rechner/",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Alle (läuft im Browser)",
+ "inLanguage": "de-AT",
+ "isAccessibleForFree": true,
+ "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+ "publisher": { "@type": "Organization", "name": "Praxly", "url": "https://praxly.at", "logo": "https://praxly.at/logo.png" }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Wie rechnet der No-Show-Rechner?",
+   "acceptedAnswer": { "@type": "Answer", "text": "Termine pro Woche × Ausfallquote × Preis pro Behandlung × Arbeitswochen pro Jahr ergibt den entgangenen Umsatz pro Jahr. Geteilt durch 12 ergibt das den Durchschnitt pro Monat. Ausfallhonorare und nachbesetzte Termine sind nicht abgezogen." }
+  },
+  {
+   "@type": "Question",
+   "name": "Helfen Terminerinnerungen gegen Ausfälle?",
+   "acceptedAnswer": { "@type": "Answer", "text": "Erinnerungen können Ausfälle reduzieren. Eine Cochrane-Übersichtsarbeit (Gurol-Urganci u. a., 2013) fand, dass SMS-Erinnerungen die Teilnahme an Gesundheitsterminen im Vergleich zu keiner Erinnerung verbessert haben. Wie stark der Effekt in deiner Praxis ist, hängt von deinen Patient:innen ab." }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  { "@type": "ListItem", "position": 1, "name": "Praxly", "item": "https://praxly.at/" },
+  { "@type": "ListItem", "position": 2, "name": "Ratgeber", "item": "https://praxly.at/ratgeber/" },
+  { "@type": "ListItem", "position": 3, "name": "No-Show-Rechner", "item": "https://praxly.at/no-show-rechner/" }
+ ]
+}
+</script>
+<style>
+  .rechner { border: 1px solid #c9d3cc; border-radius: 6px; padding: 1.25rem; background: #FAF9F6; margin: 1.5rem 0; }
+  .feld { margin-bottom: 1.1rem; }
+  .feld label { display: block; font-weight: 600; margin-bottom: 0.3rem; }
+  .feld .hilfe { display: block; font-size: 0.9rem; color: #41524a; margin-bottom: 0.4rem; }
+  .eingabe { display: flex; align-items: center; gap: 0.5rem; }
+  .eingabe input { width: 100%; max-width: 220px; min-height: 48px; font-size: 1.1rem; padding: 0.5rem 0.75rem; border: 2px solid #8FAE9A; border-radius: 4px; font-family: inherit; color: #16201C; background: #fff; }
+  .eingabe input:focus-visible { outline: 3px solid #2A8453; outline-offset: 2px; border-color: #2A8453; }
+  .eingabe input[aria-invalid="true"] { border-color: #b42318; }
+  .einheit { font-weight: 600; color: #41524a; min-width: 2rem; }
+  .fehler { color: #b42318; font-size: 0.95rem; margin-top: 0.3rem; min-height: 1.2em; }
+  .rechnen-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 1.5rem; border: 0; border-radius: 3px; background: #2A8453; color: #fff; font-weight: 700; font-size: 1.0625rem; font-family: inherit; cursor: pointer; }
+  .rechnen-btn:hover { background: #226e45; }
+  .rechnen-btn:focus-visible { outline: 3px solid #16201C; outline-offset: 2px; }
+  .ergebnis { margin-top: 1.25rem; background: #fff; border: 2px solid #2A8453; border-radius: 6px; padding: 1rem 1.25rem; }
+  .ergebnis h2 { margin: 0 0 0.5rem; font-size: 1.15rem; }
+  .ergebnis dl { display: grid; grid-template-columns: 1fr auto; gap: 0.4rem 1rem; margin: 0; }
+  .ergebnis dt { color: #41524a; }
+  .ergebnis dd { margin: 0; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .ergebnis .gross { font-size: 1.35rem; color: #226e45; }
+  @media (max-width: 600px) { .rechnen-btn { width: 100%; } .eingabe input { max-width: none; } }
+</style>
+<link href="/fonts/fonts.css" rel="stylesheet">
+
+<style>
+  :root {
+    --green: #2ECC71;
+    --green-dark: #157a3f;
+    --green-light: #e8faf1;
+    --green-mid: #a8edca;
+    --ink: #0f1f14;
+    --ink-light: #3d5446;
+    --gray: #f5f7f5;
+    --gray-mid: #e2e8e4;
+    --white: #ffffff;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  img { max-width: 100%; height: auto; display: block; }
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+  body { font-family: var(--font-body); background: var(--white); color: var(--ink); line-height: 1.7; font-size: 1rem; }
+
+  nav { background: var(--white); border-bottom: 1px solid var(--gray-mid); padding: 0 1rem; position: sticky; top: 0; z-index: 100; }
+  .nav-inner { max-width: 960px; margin: 0 auto; height: 60px; display: flex; align-items: center; justify-content: space-between; }
+  .nav-logo { font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; color: var(--ink); text-decoration: none; letter-spacing: -0.5px; }
+  .nav-logo span { color: var(--green-dark); }
+  .nav-cta { background: var(--green-dark); color: var(--white); padding: 0.45rem 1.1rem; border-radius: 8px; font-size: 0.85rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+  .nav-cta:hover { background: #0f5c2e; }
+
+  .breadcrumb { max-width: 760px; margin: 1.5rem auto 0; padding: 0 1rem; font-size: 0.8rem; color: var(--ink-light); }
+  .breadcrumb a { color: var(--green-dark); text-decoration: underline; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .breadcrumb span { margin: 0 0.35rem; }
+
+  .article-wrap { max-width: 760px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+  .article-meta { font-size: 0.8rem; color: var(--ink-light); margin-bottom: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+  .tag { background: var(--green-light); color: var(--green-dark); padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.75rem; font-weight: 500; }
+
+  h1 { font-family: var(--font-display); font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 700; line-height: 1.25; color: var(--ink); margin-bottom: 0.75rem; text-wrap: balance; }
+  .intro { font-size: 1.1rem; color: var(--ink-light); margin-bottom: 2rem; line-height: 1.65; }
+  h2 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--ink); margin: 2.5rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 600; color: var(--ink); margin: 1.5rem 0 0.4rem; }
+  p { margin-bottom: 1rem; }
+  ul, ol { padding-left: 1.4rem; margin-bottom: 1rem; }
+  li { margin-bottom: 0.4rem; }
+  strong { font-weight: 600; }
+  a { color: var(--green-dark); }
+
+  .hinweis { background: var(--green-light); border-left: 3px solid var(--green-dark); padding: 1rem 1.25rem; border-radius: 0 10px 10px 0; margin: 1.5rem 0; font-size: 0.9rem; }
+  .hinweis strong { display: block; margin-bottom: 0.3rem; color: var(--green-dark); }
+  .warnung { background: #fffbeb; border-left: 3px solid #d97706; padding: 1rem 1.25rem; border-radius: 0 10px 10px 0; margin: 1.5rem 0; font-size: 0.9rem; }
+  .warnung strong { display: block; margin-bottom: 0.3rem; color: #92400e; }
+
+  .checklist { list-style: none; padding-left: 0; margin-bottom: 1.5rem; border: 1px solid var(--gray-mid); border-radius: 12px; overflow: hidden; }
+  .checklist li { padding: 0.85rem 1rem; border-bottom: 1px solid var(--gray-mid); margin: 0; font-size: 0.95rem; }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li:nth-child(even) { background: var(--gray); }
+
+  .quellen { font-size: 0.8rem; color: var(--ink-light); margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--gray-mid); }
+  .quellen li { margin-bottom: 0.3rem; word-break: break-all; }
+
+  .cta-block { background: var(--green-dark); color: var(--white); border-radius: 16px; padding: 2rem 1.5rem; text-align: center; margin: 3rem 0 1rem; }
+  .cta-block h2 { color: var(--white); font-size: 1.4rem; margin: 0 0 0.6rem; }
+  .cta-block p { color: #ffffff; margin: 0 0 1.2rem; font-size: 0.95rem; }
+  .cta-btn { display: inline-block; background: var(--white); color: var(--green-dark); padding: 0.75rem 1.75rem; border-radius: 10px; font-weight: 700; font-size: 0.95rem; text-decoration: none; font-family: var(--font-display); }
+  .cta-btn:hover { background: var(--green-light); }
+  .cta-sub { font-size: 0.8rem !important; color: rgba(255,255,255,0.95) !important; margin-top: 0.6rem !important; }
+
+  footer { background: var(--ink); color: rgba(255,255,255,0.6); padding: 2rem 1rem; font-size: 0.8rem; text-align: center; }
+  footer a { color: rgba(255,255,255,0.7); text-decoration: none; margin: 0 0.5rem; }
+  footer a:hover { color: white; }
+  .footer-disclaimer { max-width: 680px; margin: 0.75rem auto 0; font-size: 0.75rem; color: rgba(255,255,255,0.65); line-height: 1.5; }
+  .nav-logo, .nav-cta { display: inline-flex; align-items: center; min-height: 44px; }
+  .badge { font-size: 0.75rem !important; }
+  .consent input { width: 22px !important; height: 22px !important; }
+  /* Navigation (Desktop + Handy-Burger) */
+  .nav-burger { display: none; background: none; border: 0; font-size: 1.6rem; line-height: 1; color: var(--ink); cursor: pointer; width: 48px; height: 48px; border-radius: 10px; align-items: center; justify-content: center; }
+  .nav-burger:focus-visible { outline: 3px solid var(--green-mid, #2e9e5b); }
+  .nav-links { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 1.25rem; }
+  .nav-links a:not(.nav-cta) { color: var(--ink); text-decoration: none; font-size: 0.92rem; font-weight: 500; display: inline-flex; align-items: center; min-height: 44px; }
+  .nav-links a:not(.nav-cta):hover { color: var(--green-dark); }
+  .article-wrap table { display: block; max-width: 100%; overflow-x: auto; }
+  @media (max-width: 900px) {
+    nav .nav-burger { display: inline-flex; }
+    nav .nav-links { display: none; position: absolute; top: 60px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: #fff; border-bottom: 1px solid var(--gray-mid); padding: 8px 1rem 14px; box-shadow: 0 8px 20px rgba(15,31,20,.08); }
+    nav .nav-links.open { display: flex; }
+    nav .nav-links a:not(.nav-cta) { display: flex; padding: 10px 0; min-height: 48px; }
+    nav .nav-links li:last-child { padding-top: 8px; }
+    nav .nav-links .nav-cta { justify-content: center; width: 100%; box-sizing: border-box; }
+  }
+</style>
+<link rel="stylesheet" href="/css/unterseiten.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="https://praxly.at/" class="nav-logo">prax<span>ly</span></a>
+    <button class="nav-burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav-links">☰</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="/#funktionen">Funktionen</a></li>
+      <li><a href="/#fuer-wen">Für wen</a></li>
+      <li><a href="/#preis">Preise</a></li>
+      <li><a href="/ratgeber/">Ratgeber</a></li>
+      <li><a href="/#fragen">FAQ</a></li>
+      <li><a href="https://app.praxly.at/registrierung" class="nav-cta">Kostenlos testen</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="breadcrumb">
+  <a href="https://praxly.at/">Praxly</a>
+  <span>›</span>
+  <a href="/ratgeber/">Ratgeber</a>
+  <span>›</span>
+  No-Show-Rechner
+</div>
+
+<main class="article-wrap">
+
+  <div class="article-meta">
+    <span class="tag">Werkzeug</span>
+    <span class="tag">Terminausfälle</span>
+    <span>Stand: Dezember 2026</span>
+  </div>
+
+  <h1>No-Show-Rechner: Was kosten dich Terminausfälle?</h1>
+
+  <p class="intro">
+    Gib ein, wie viele Termine du pro Woche hast, wie viele davon ausfallen und was eine Behandlung kostet. Der Rechner zeigt dir, wie viel Umsatz dir dadurch im Monat und im Jahr entgeht. Gratis, ohne Anmeldung, nichts wird gespeichert.
+  </p>
+
+  <form class="rechner" id="rechner" novalidate>
+    <div class="feld">
+      <label for="termine">Termine pro Woche</label>
+      <span class="hilfe" id="termine-hilfe">Alle geplanten Behandlungen einer normalen Woche.</span>
+      <div class="eingabe"><input id="termine" name="termine" type="number" inputmode="decimal" min="0" max="500" step="1" value="30" aria-describedby="termine-hilfe termine-fehler" required></div>
+      <div class="fehler" id="termine-fehler" aria-live="polite"></div>
+    </div>
+    <div class="feld">
+      <label for="quote">Ausfallquote</label>
+      <span class="hilfe" id="quote-hilfe">Wie viele von 100 Terminen fallen kurzfristig aus oder werden nicht wahrgenommen? Schätz ruhig, wenn du es nicht genau weißt.</span>
+      <div class="eingabe"><input id="quote" name="quote" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="5" aria-describedby="quote-hilfe quote-fehler" required><span class="einheit" aria-hidden="true">%</span></div>
+      <div class="fehler" id="quote-fehler" aria-live="polite"></div>
+    </div>
+    <div class="feld">
+      <label for="preis">Preis pro Behandlung</label>
+      <span class="hilfe" id="preis-hilfe">Dein üblicher Preis, z. B. für 45 Minuten.</span>
+      <div class="eingabe"><input id="preis" name="preis" type="number" inputmode="decimal" min="0" max="1000" step="0.5" value="70" aria-describedby="preis-hilfe preis-fehler" required><span class="einheit" aria-hidden="true">€</span></div>
+      <div class="fehler" id="preis-fehler" aria-live="polite"></div>
+    </div>
+    <div class="feld">
+      <label for="wochen">Arbeitswochen pro Jahr</label>
+      <span class="hilfe" id="wochen-hilfe">52 Wochen minus Urlaub und Feiertage. Wenn du unsicher bist, lass 46 stehen.</span>
+      <div class="eingabe"><input id="wochen" name="wochen" type="number" inputmode="decimal" min="1" max="52" step="1" value="46" aria-describedby="wochen-hilfe wochen-fehler" required></div>
+      <div class="fehler" id="wochen-fehler" aria-live="polite"></div>
+    </div>
+
+    <button type="submit" class="rechnen-btn">Jetzt berechnen</button>
+
+    <div class="ergebnis" id="ergebnis" aria-live="polite" aria-atomic="true">
+      <h2>Dein Ergebnis</h2>
+      <dl>
+        <dt>Ausgefallene Termine pro Jahr</dt><dd id="out-ausfaelle">–</dd>
+        <dt>Entgangener Umsatz pro Monat (Durchschnitt)</dt><dd id="out-monat" class="gross">–</dd>
+        <dt>Entgangener Umsatz pro Jahr</dt><dd id="out-jahr" class="gross">–</dd>
+      </dl>
+    </div>
+  </form>
+
+  <h2>So rechnet der Rechner</h2>
+  <p><strong>Termine pro Woche × Ausfallquote × Preis pro Behandlung × Arbeitswochen</strong> ergibt den entgangenen Umsatz pro Jahr. Geteilt durch 12 ergibt das den Durchschnitt pro Monat. Beispiel: 30 Termine, 5 % Ausfall, 70 € und 46 Wochen ergeben 69 Ausfälle und 4.830 € im Jahr, also 402,50 € im Monat.</p>
+  <p>Nicht berücksichtigt sind Ausfallhonorare, die du verrechnest, und Lücken, die du kurzfristig nachbesetzt. Dein tatsächlicher Verlust kann also kleiner sein. Dazu kommt Zeit, die nicht in der Rechnung steht: Telefonate, Nachfragen, neu planen.</p>
+
+  <h2>Was gegen Ausfälle helfen kann</h2>
+  <p>Erinnerungen <strong>können</strong> Ausfälle reduzieren. Eine Cochrane-Übersichtsarbeit hat Studien zu SMS-Erinnerungen ausgewertet: Mit Erinnerung kamen mehr Patient:innen zu ihrem Gesundheitstermin als ohne Erinnerung (moderate Evidenz).<sup><a href="#q1" aria-label="Quelle 1">1</a></sup> Wie stark der Effekt in deiner Praxis ist, hängt von deinen Patient:innen und deinen Abläufen ab. Eine feste Zahl können wir dir nicht versprechen.</p>
+  <ul>
+    <li><strong>Automatische Erinnerung</strong> vor jedem Termin, damit niemand den Termin vergisst.</li>
+    <li><strong>Einfach absagen lassen:</strong> Wer leicht absagen kann, sagt eher rechtzeitig ab, und du kannst den Platz neu vergeben.</li>
+    <li><strong>Klare Absageregel</strong> vorab vereinbaren. Was dabei rechtlich gilt, steht im Ratgeber <a href="/ratgeber/terminabsagen-ausfallhonorar-physiotherapie/">Terminabsagen und Ausfallhonorar</a>.</li>
+    <li><strong>Warteliste</strong> für kurzfristig frei gewordene Termine.</li>
+  </ul>
+  <p>Praxly erinnert deine Patient:innen automatisch per E-Mail an ihre Termine, auf Wunsch ein zweites Mal. Welche Inhalte in eine Erinnerung dürfen, erklärt der Ratgeber <a href="/ratgeber/terminerinnerung-sms-email-datenschutz/">SMS- und E-Mail-Terminerinnerung</a>.</p>
+
+  <h2>Häufige Fragen</h2>
+  <h3>Wie rechnet der No-Show-Rechner?</h3>
+  <p>Termine pro Woche × Ausfallquote × Preis pro Behandlung × Arbeitswochen pro Jahr ergibt den entgangenen Umsatz pro Jahr. Geteilt durch 12 ergibt das den Durchschnitt pro Monat. Ausfallhonorare und nachbesetzte Termine sind nicht abgezogen.</p>
+  <h3>Helfen Terminerinnerungen gegen Ausfälle?</h3>
+  <p>Erinnerungen können Ausfälle reduzieren. Eine Cochrane-Übersichtsarbeit (Gurol-Urganci u. a., 2013) fand, dass SMS-Erinnerungen die Teilnahme an Gesundheitsterminen im Vergleich zu keiner Erinnerung verbessert haben. Wie stark der Effekt in deiner Praxis ist, hängt von deinen Patient:innen ab.</p>
+  <h3>Werden meine Eingaben gespeichert?</h3>
+  <p>Nein. Der Rechner läuft nur in deinem Browser. Es wird nichts an Praxly geschickt.</p>
+
+  <div class="cta-block">
+    <h2>Erinnerungen automatisch verschicken</h2>
+    <p>Teste Praxly 14 Tage kostenlos: Termine, Online-Buchung und Erinnerungen per E-Mail.</p>
+    <a href="https://app.praxly.at/registrierung" class="cta-btn">Kostenlos 14 Tage testen</a>
+    <p class="cta-sub">Keine Kreditkarte nötig · monatlich kündbar</p>
+  </div>
+
+  <p>Du vergleichst gerade Programme? Hier ist der <a href="/praxissoftware-vergleich/">Praxissoftware-Vergleich für Österreich</a>.</p>
+
+  <h2>Quellen</h2>
+  <ol class="quellen">
+    <li id="q1">Gurol-Urganci I, de Jongh T, Vodopivec-Jamsek V, Atun R, Car J. Mobile phone messaging reminders for attendance at healthcare appointments. Cochrane Database of Systematic Reviews 2013, Issue 12, CD007458: <a href="https://www.cochrane.org/CD007458/EPOC_mobile-phone-text-messaging-reminders-attendance-healthcare-appointments" rel="noopener">cochrane.org</a>, abgerufen am 4.12.2026</li>
+  </ol>
+
+</main>
+
+<script>
+(function () {
+  var form = document.getElementById('rechner');
+  if (!form) return;
+  var felder = [
+    { id: 'termine', min: 0, max: 500, name: 'Termine pro Woche' },
+    { id: 'quote', min: 0, max: 100, name: 'Die Ausfallquote' },
+    { id: 'preis', min: 0, max: 1000, name: 'Der Preis' },
+    { id: 'wochen', min: 1, max: 52, name: 'Die Arbeitswochen' }
+  ];
+  var eur = new Intl.NumberFormat('de-AT', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var zahl = new Intl.NumberFormat('de-AT', { maximumFractionDigits: 1 });
+  function lesen(f) {
+    var el = document.getElementById(f.id);
+    var roh = String(el.value).trim().replace(',', '.');
+    var v = roh === '' ? NaN : Number(roh);
+    var fehler = '';
+    if (!isFinite(v)) fehler = 'Bitte eine Zahl eingeben.';
+    else if (v < f.min || v > f.max) fehler = f.name + ' muss zwischen ' + f.min + ' und ' + f.max + ' liegen.';
+    document.getElementById(f.id + '-fehler').textContent = fehler;
+    el.setAttribute('aria-invalid', fehler ? 'true' : 'false');
+    return fehler ? null : v;
+  }
+  function rechnen() {
+    var w = felder.map(lesen);
+    var ok = w.every(function (x) { return x !== null; });
+    var a = document.getElementById('out-ausfaelle'), m = document.getElementById('out-monat'), j = document.getElementById('out-jahr');
+    if (!ok) { a.textContent = '–'; m.textContent = '–'; j.textContent = '–'; return; }
+    var ausfaelle = w[0] * (w[1] / 100) * w[3];
+    var jahr = ausfaelle * w[2];
+    var monat = jahr / 12;
+    a.textContent = zahl.format(ausfaelle);
+    m.textContent = eur.format(Math.round(monat * 100) / 100);
+    j.textContent = eur.format(Math.round(jahr * 100) / 100);
+  }
+  form.addEventListener('submit', function (e) { e.preventDefault(); rechnen(); });
+  form.addEventListener('input', rechnen);
+  rechnen();
+})();
+</script>
+
+<footer>
+  <div>
+    <a href="https://praxly.at/">Praxly</a>
+    <a href="https://praxly.at/impressum.html">Impressum</a>
+    <a href="https://praxly.at/datenschutz.html">Datenschutz</a>
+    <a href="mailto:kontakt@praxly.at">kontakt@praxly.at</a>
+  </div>
+  <div class="footer-disclaimer">
+    Die Inhalte dieser Seite wurden nach bestem Wissen und Gewissen zusammengestellt, ersetzen jedoch keine Rechtsberatung. Alle Angaben ohne Gewähr. Für verbindliche Auskunft wende dich an ÖGK, PhysioAustria oder einen Rechtsanwalt bzw. Steuerberater. © 2026 Praxly
+  </div>
+</footer>
+
+<script>
+(function () {
+  var b = document.querySelector('.nav-burger'), u = document.getElementById('nav-links');
+  if (!b || !u) return;
+  function setOpen(o) { u.classList.toggle('open', o); b.setAttribute('aria-expanded', o); b.setAttribute('aria-label', o ? 'Menü schließen' : 'Menü öffnen'); b.textContent = o ? '✕' : '☰'; }
+  b.addEventListener('click', function () { setOpen(!u.classList.contains('open')); });
+  u.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+})();
+</script>
+</body>
+</html>
