@@ -1,0 +1,94 @@
+name: Uptime-Check
+# Prüft alle 15 Min. App und Website von außen (gratis, öffentliches Repo).
+# Fehler (2 Versuche im Abstand von 30 s) → Issue "Praxly nicht erreichbar" (GitHub mailt der Inhaberin).
+# Wieder erreichbar → Kommentar + Issue wird automatisch geschlossen. Pro Ausfall nur ein offenes Issue.
+# Hinweis: GitHub pausiert Zeitpläne in öffentlichen Repos nach 60 Tagen ohne Commits.
+# Übernommen aus praxly-app/.github/workflows/uptime-check.yml (dort seit 25.10.2026 aus, Billing-Limit privates Repo).
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+    inputs:
+      test:
+        description: 'Test-Alarm (öffnet und schließt ein Test-Issue)'
+        required: false
+        default: 'false'
+
+permissions:
+  issues: write
+  contents: read
+
+concurrency:
+  group: uptime-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: App und Website prüfen
+        id: check
+        run: |
+          pruefe() {
+            local url="$1" muster="$2" antwort code
+            for versuch in 1 2; do
+              antwort=$(curl -sS --max-time 20 -w '\n%{http_code}' "$url" 2>/dev/null || true)
+              code=$(printf '%s' "$antwort" | tail -n1)
+              if [ "$code" = "200" ] && printf '%s' "$antwort" | grep -q "$muster"; then
+                echo "OK  $url (HTTP $code)"; return 0
+              fi
+              echo "Versuch $versuch fehlgeschlagen: $url (HTTP ${code:-keine Antwort})"
+              [ "$versuch" = 1 ] && sleep 30
+            done
+            echo "- $url: HTTP ${code:-keine Antwort}" >> fehler.txt
+            return 1
+          }
+          : > fehler.txt
+          pruefe "https://app.praxly.at/api/health" '"ok":true' || true
+          pruefe "https://praxly.at" 'Praxly' || true
+          if [ -s fehler.txt ]; then echo "status=fehler" >> "$GITHUB_OUTPUT"; else echo "status=ok" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Issue öffnen oder schließen
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          STATUS: ${{ steps.check.outputs.status }}
+          TEST: ${{ github.event.inputs.test }}
+          LAUF: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create uptime-alarm --color d73a4a --description 'Automatischer Uptime-Alarm' --force >/dev/null
+          jetzt=$(TZ=Europe/Vienna date '+%d.%m.%Y %H:%M')
+          offen=$(gh issue list --label uptime-alarm --state open --json number --jq '.[0].number // empty')
+
+          if [ "$TEST" = "true" ]; then
+            url=$(gh issue create --title "[TEST] Uptime-Alarm – bitte ignorieren" --label uptime-alarm --assignee "$OWNER" \
+              --body "Test-Alarm vom $jetzt (Wiener Zeit). Kommt diese Mail an, funktioniert die Benachrichtigung. Das Issue wird sofort wieder geschlossen.")
+            gh issue close "$url" --comment "Test beendet."
+            exit 0
+          fi
+
+          if [ "$STATUS" = "fehler" ]; then
+            if [ -z "$offen" ]; then
+              {
+                echo "**Praxly ist seit ca. $jetzt (Wiener Zeit) nicht erreichbar.**"
+                echo
+                cat fehler.txt
+                echo
+                echo "Prüfen: Vercel-Dashboard (Deployments, Logs), Supabase-Dashboard (Projekt läuft?), GitHub Pages (Website)."
+                echo "Dieses Issue schließt sich automatisch, sobald alles wieder erreichbar ist."
+                echo
+                echo "Lauf: $LAUF"
+              } > text.md
+              gh issue create --title "Praxly nicht erreichbar ($jetzt)" --label uptime-alarm --assignee "$OWNER" --body-file text.md
+            else
+              echo "Issue #$offen ist schon offen, kein neues."
+            fi
+            exit 1
+          fi
+
+          if [ -n "$offen" ]; then
+            gh issue close "$offen" --comment "Wieder erreichbar seit ca. $jetzt (Wiener Zeit)."
+          fi
