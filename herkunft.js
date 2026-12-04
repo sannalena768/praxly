@@ -1,0 +1,27 @@
+/* Herkunft für Praxly-Registrierungen (04.12.2026).
+   Gibt utm_* an die Links zu app.praxly.at weiter, damit Praxly weiß, welcher Kanal eine Praxis bringt.
+   Nur aus der aktuellen Adresse, nichts wird im Browser gespeichert. Ohne utm: utm_source=praxly.at, utm_medium=website, utm_campaign=<Seite>.
+   Keine Cookies, keine Personendaten, kein Tracking-Dienst. */
+(function () {
+  var KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  var OK = /^[a-z0-9._+\-]{1,60}$/;
+  function sauber(v) { v = String(v || '').trim().toLowerCase(); return OK.test(v) ? v : null; }
+  var utm = null, p = new URLSearchParams(location.search), neu = {}, n = 0;
+  KEYS.forEach(function (k) { var v = sauber(p.get(k)); if (v) { neu[k] = v; n++; } });
+  if (n) utm = neu;
+  if (!utm) {
+    var seite = sauber(location.pathname.replace(/^\/+|\/+$/g, '').replace(/\//g, '-').replace(/\.html$/, '')) || 'startseite';
+    utm = { utm_source: 'praxly.at', utm_medium: 'website', utm_campaign: seite };
+  }
+  function anhaengen() {
+    var links = document.querySelectorAll('a[href^="https://app.praxly.at/"]');
+    for (var i = 0; i < links.length; i++) {
+      try {
+        var u = new URL(links[i].href);
+        KEYS.forEach(function (k) { if (utm[k] && !u.searchParams.has(k)) u.searchParams.set(k, utm[k]); });
+        links[i].href = u.toString();
+      } catch (e) {}
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', anhaengen); else anhaengen();
+})();
