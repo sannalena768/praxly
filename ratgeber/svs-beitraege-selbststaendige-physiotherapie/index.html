@@ -206,6 +206,24 @@
   }
 </style>
 <link rel="stylesheet" href="/css/unterseiten.css">
+<style>/* Newsletter Praxly-Tipps */
+  .nl-optin { max-width: 640px; }
+  .nl-optin { background: #fff; border: 1px solid var(--gray-mid, #d9e5dd); border-radius: 14px; padding: 1.4rem; margin: 1.5rem 0; box-shadow: 0 6px 22px rgba(15,31,20,.06); }
+  .nl-optin h2 { margin-top: 0; }
+  .nl-optin label.f { display: block; font-weight: 600; font-size: .9rem; margin: .9rem 0 .3rem; }
+  .nl-optin input[type=email] { width: 100%; box-sizing: border-box; padding: .75rem .9rem; border: 1.5px solid #b9c9bf; border-radius: 10px; font: inherit; font-size: 1rem; }
+  .nl-optin input:focus { outline: 3px solid var(--green-mid, #a8edca); border-color: var(--green-dark, #2A8453); }
+  .nl-optin .consent { display: flex; gap: .6rem; align-items: flex-start; margin: 1rem 0; font-size: .9rem; }
+  .nl-optin .consent input { margin-top: .25rem; width: 22px; height: 22px; flex-shrink: 0; }
+  .nl-optin button { width: 100%; background: var(--green-dark, #2A8453); color: #fff; border: 0; border-radius: 10px; padding: .9rem; font: inherit; font-weight: 700; font-size: 1rem; cursor: pointer; min-height: 48px; }
+  .nl-optin button[disabled] { opacity: .6; cursor: wait; }
+  .nl-optin .small { font-size: .82rem; color: var(--ink-light, #3d5446); margin-top: .8rem; }
+  .nl-optin .small a { color: var(--green-dark, #2A8453); text-decoration: underline; }
+  .nl-optin .msg { display: none; padding: .9rem 1rem; border-radius: 10px; margin-top: 1rem; font-size: .95rem; }
+  .nl-optin .msg.ok { display: block; background: var(--green-light, #e8faf1); border-left: 3px solid var(--green-dark, #2A8453); }
+  .nl-optin .msg.err { display: block; background: #fdecec; border-left: 3px solid #b42318; }
+  .nl-optin .hp { position: absolute; left: -9999px; }
+</style>
 </head>
 <body>
 
@@ -349,6 +367,26 @@
     <li>Physio Austria, Bundesverband der Physiotherapeut:innen Österreichs: <a href="https://www.physioaustria.at/" rel="noopener">physioaustria.at</a></li>
   </ul>
 
+
+<section class="nl-optin" aria-labelledby="nl-h">
+  <h2 id="nl-h">Praxly-Tipps per E-Mail</h2>
+  <p>Kurze, praktische Tipps für deine Praxis: weniger Telefonzeit, weniger Ausfälle, Doku ohne Stress. Ca. 1–2 Mal im Monat, jederzeit abbestellbar.</p>
+  <form id="nl-form" data-quelle="praxly.at" novalidate>
+    <label class="f" for="nl-email">E-Mail-Adresse</label>
+    <input id="nl-email" name="email" type="email" required maxlength="160" autocomplete="email">
+    <div class="hp" aria-hidden="true">
+      <label for="nl-website">Website</label>
+      <input id="nl-website" name="website" tabindex="-1" autocomplete="off">
+    </div>
+    <label class="consent">
+      <input id="nl-einwilligung" type="checkbox">
+      <span id="nl-einwilligung-text">Ja, ich möchte den Newsletter „Praxly-Tipps“ des Praxly-Teams (ca. 1–2 Mal im Monat: Tipps für die Praxis und Neues zu Praxly) per E-Mail erhalten. Die Einwilligung ist freiwillig und jederzeit per Abmeldelink in jeder E-Mail oder an kontakt@praxly.at widerrufbar.</span>
+    </label>
+    <button type="submit">Kostenlos anmelden</button>
+    <p class="small">Du bekommst zuerst eine E-Mail zur Bestätigung (Double-Opt-in). Gespeichert werden deine Adresse, der Zeitpunkt von Anmeldung und Bestätigung und ein anonymisierter Hinweis auf deine IP-Adresse als Nachweis. Mehr in der <a href="/datenschutz.html">Datenschutzerklärung</a> · <a href="/impressum.html">Impressum</a>.</p>
+    <div id="nl-msg" class="msg" role="status" aria-live="polite"></div>
+  </form>
+</section>
 </main>
 
 <footer>
@@ -374,5 +412,40 @@
 })();
 </script>
 <script src="/herkunft.js" defer></script>
+<script>
+  (function () {
+    var form = document.getElementById('nl-form');
+    if (!form) return;
+    var msg = document.getElementById('nl-msg');
+    var btn = form.querySelector('button');
+    function zeige(art, text) { msg.className = 'msg ' + art; msg.textContent = text; }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = document.getElementById('nl-email').value.trim();
+      var ok = document.getElementById('nl-einwilligung').checked;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { zeige('err', 'Bitte gib eine gültige E-Mail-Adresse ein.'); return; }
+      if (!ok) { zeige('err', 'Bitte setz das Häkchen, damit wir dir den Newsletter schicken dürfen.'); return; }
+      btn.disabled = true;
+      fetch('https://app.praxly.at/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: email,
+          einwilligung: true,
+          einwilligung_text: document.getElementById('nl-einwilligung-text').textContent.trim(),
+          quelle: form.getAttribute('data-quelle') || 'praxly.at',
+          website: document.getElementById('nl-website').value
+        })
+      }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (d) {
+          if (res.ok) { form.reset(); zeige('ok', 'Fast geschafft: Bitte bestätige die Anmeldung in der E-Mail, die wir dir gerade geschickt haben.'); }
+          else { zeige('err', d && d.fehler ? d.fehler : 'Das hat leider nicht geklappt. Bitte versuch es noch einmal.'); }
+        });
+      }).catch(function () {
+        zeige('err', 'Keine Verbindung. Bitte versuch es noch einmal.');
+      }).finally(function () { btn.disabled = false; });
+    });
+  })();
+</script>
 </body>
 </html>
