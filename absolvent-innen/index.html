@@ -180,6 +180,22 @@
     nav .nav-links li:last-child { padding-top: 8px; }
     nav .nav-links .nav-cta { justify-content: center; width: 100%; box-sizing: border-box; }
   }
+  .optin { background: #fff; border: 1px solid var(--gray-mid); border-radius: 6px; padding: 1.4rem; margin: 1.5rem 0; box-shadow: 0 6px 22px rgba(15,31,20,.06); }
+  .optin h2 { margin-top: 0; }
+  .optin label.f { display: block; font-weight: 600; font-size: .95rem; margin: .9rem 0 .3rem; }
+  .optin input[type=text], .optin input[type=email] { width: 100%; min-height: 48px; padding: .75rem .9rem; border: 1.5px solid #b9c9bf; border-radius: 3px; font: inherit; font-size: 1rem; }
+  .optin input:focus { outline: 3px solid var(--green-mid); border-color: var(--green-dark); }
+  .consent { display: flex; gap: .6rem; align-items: flex-start; margin: 1rem 0; font-size: .9rem; }
+  .consent input { margin-top: .25rem; width: 22px; height: 22px; flex-shrink: 0; }
+  .optin button { width: 100%; background: var(--green); color: #fff; border: 0; border-radius: 3px; padding: .9rem; font: inherit; font-weight: 700; font-size: 1.0625rem; cursor: pointer; min-height: 52px; }
+  .optin button:hover { background: var(--green-dark); }
+  .optin button:disabled { opacity: .7; cursor: wait; }
+  .optin .small { font-size: .9rem; color: var(--ink-light); margin: .8rem 0 0; }
+  .optin .small a { color: var(--green-dark); text-decoration: underline; }
+  .msg { display: none; padding: .9rem 1rem; border-radius: 3px; margin-top: 1rem; font-size: .95rem; }
+  .msg.ok { display: block; background: var(--green-light); border-left: 3px solid var(--green-dark); }
+  .msg.err { display: block; background: #fdecec; border-left: 3px solid #b42318; }
+  .hp { position: absolute; left: -9999px; }
 </style>
 <link rel="stylesheet" href="/css/unterseiten.css">
 </head>
@@ -249,6 +265,25 @@
   <h3>Gibt es einen Absolvent:innen-Rabatt?</h3>
   <p>Nein, Absolvent:innen zahlen dasselbe wie alle: 14 Tage testen, danach 119 € pro Monat für die Einzelpraxis, monatlich kündbar.</p>
 
+  <section class="optin" id="tag1" aria-labelledby="tag1-h">
+    <h2 id="tag1-h">Checkliste: Tag 1 deiner Praxis</h2>
+    <p style="margin-top:0;">Was du am ersten Tag in deiner eigenen Praxis erledigst, Punkt für Punkt zum Abhaken. Gratis als PDF per E-Mail.</p>
+    <form class="optin-form" data-dokument="tag1-praxis" data-quelle="praxly.at/absolvent-innen" data-ok="Fast geschafft! Bitte bestätige deine E-Mail-Adresse über den Link in der E-Mail, die du gerade bekommen hast. Danach kommt die Checkliste." data-btn="Checkliste per E-Mail anfordern" novalidate>
+      <label class="f" for="vorname1">Vorname</label>
+      <input type="text" id="vorname1" name="vorname" autocomplete="given-name" maxlength="80" required>
+      <label class="f" for="email1">E-Mail-Adresse</label>
+      <input type="email" id="email1" name="email" autocomplete="email" maxlength="160" required>
+      <label class="f" for="praxis1">Praxisname <span style="font-weight:400;color:var(--ink-light);">(optional)</span></label>
+      <input type="text" id="praxis1" name="praxis" autocomplete="organization" maxlength="120">
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="consent"><input type="checkbox" name="newsletter">
+        <span>Ja, ich möchte zusätzlich den monatlichen Newsletter des Praxly-Teams mit Infos zu Praxly per E-Mail erhalten. Freiwillig – Widerruf jederzeit per Abmeldelink oder an kontakt@praxly.at.</span></label>
+      <button type="submit">Checkliste per E-Mail anfordern</button>
+      <p class="small">Du bekommst zuerst eine E-Mail mit einem Bestätigungslink (Double-Opt-in). Erst nach der Bestätigung kommt die Checkliste. Ohne Newsletter-Häkchen wird deine E-Mail-Adresse nur für die Zusendung der Checkliste verwendet. Details zur Verarbeitung deiner Daten: <a href="/datenschutz.html#checkliste">Datenschutzerklärung</a>.</p>
+      <div class="msg" role="status" aria-live="polite"></div>
+    </form>
+  </section>
+
   <div class="cta-block">
     <h2>Praxly 14 Tage testen</h2>
     <p>Probiere Praxly in Ruhe aus, bevor deine Praxis startet. 14 Tage testen, danach 119 € (Einzelpraxis) oder 149 € (Gemeinschaftspraxis) pro Monat, monatlich kündbar.</p>
@@ -278,6 +313,32 @@
   b.addEventListener('click', function () { setOpen(!u.classList.contains('open')); });
   u.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+})();
+</script>
+<script>
+(function () {
+  var NEWSLETTER = 'Ja, ich möchte zusätzlich den monatlichen Newsletter des Praxly-Teams mit Infos zu Praxly per E-Mail erhalten. Freiwillig – Widerruf jederzeit per Abmeldelink oder an kontakt@praxly.at.';
+  document.querySelectorAll('form.optin-form').forEach(function (f) {
+    var m = f.querySelector('.msg'), btn = f.querySelector('button');
+    function show(cls, txt) { m.className = 'msg ' + cls; m.textContent = txt; }
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = f.email.value.trim(), vorname = f.vorname.value.trim();
+      if (!vorname) { show('err', 'Bitte gib deinen Vornamen ein.'); f.vorname.focus(); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { show('err', 'Bitte gib eine gültige E-Mail-Adresse ein.'); f.email.focus(); return; }
+      btn.disabled = true; btn.textContent = 'Wird gesendet …';
+      fetch('https://app.praxly.at/api/checkliste', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ vorname: vorname, email: email, praxis: f.praxis.value.trim(), newsletter: f.newsletter.checked,
+          newsletter_text: f.newsletter.checked ? NEWSLETTER : null, newsletter_version: '2026-10-28', dokument: f.getAttribute('data-dokument') || 'leitfaden-praxisgruendung', quelle: f.getAttribute('data-quelle') || 'praxly.at/praxis-gruenden-leitfaden', website: f.website.value })
+      }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        f.reset(); show('ok', f.getAttribute('data-ok') || 'Fast geschafft! Bitte bestätige deine E-Mail-Adresse über den Link in der E-Mail, die du gerade bekommen hast. Danach kommt der Leitfaden.');
+      }).catch(function () {
+        show('err', 'Das hat leider nicht geklappt. Bitte versuch es später noch einmal oder schreib an kontakt@praxly.at.');
+      }).finally(function () { btn.disabled = false; btn.textContent = f.getAttribute('data-btn') || 'Leitfaden per E-Mail anfordern'; });
+    });
+  });
 })();
 </script>
 <script src="/herkunft.js" defer></script>
