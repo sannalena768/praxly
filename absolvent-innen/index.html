@@ -330,7 +330,7 @@
       fetch('https://app.praxly.at/api/checkliste', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ vorname: vorname, email: email, praxis: f.praxis.value.trim(), newsletter: f.newsletter.checked,
-          newsletter_text: f.newsletter.checked ? NEWSLETTER : null, newsletter_version: '2026-10-28', dokument: f.getAttribute('data-dokument') || 'leitfaden-praxisgruendung', quelle: f.getAttribute('data-quelle') || 'praxly.at/praxis-gruenden-leitfaden', website: f.website.value })
+          newsletter_text: f.newsletter.checked ? NEWSLETTER : null, newsletter_version: '2026-10-28', dokument: f.getAttribute('data-dokument') || 'leitfaden-praxisgruendung', quelle: ((f.getAttribute('data-quelle') || 'praxly.at/praxis-gruenden-leitfaden') + (window.praxlyHerkunft ? '?' + window.praxlyHerkunft : '')).slice(0, 200), website: f.website.value })
       }).then(function (r) {
         if (!r.ok) throw new Error(r.status);
         f.reset(); show('ok', f.getAttribute('data-ok') || 'Fast geschafft! Bitte bestätige deine E-Mail-Adresse über den Link in der E-Mail, die du gerade bekommen hast. Danach kommt der Leitfaden.');

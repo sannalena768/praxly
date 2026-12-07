@@ -9,6 +9,8 @@
   var utm = null, p = new URLSearchParams(location.search), neu = {}, n = 0;
   KEYS.forEach(function (k) { var v = sauber(p.get(k)); if (v) { neu[k] = v; n++; } });
   if (n) utm = neu;
+  /* Für Formulare (Checkliste, Leitfaden): utm aus der Adresse als Text, z. B. utm_source=x&utm_content=y. Nur wenn die Adresse utm enthält. */
+  window.praxlyHerkunft = n ? KEYS.filter(function (k) { return neu[k]; }).map(function (k) { return k + '=' + neu[k]; }).join('&') : '';
   if (!utm) {
     var seite = sauber(location.pathname.replace(/^\/+|\/+$/g, '').replace(/\//g, '-').replace(/\.html$/, '')) || 'startseite';
     utm = { utm_source: 'praxly.at', utm_medium: 'website', utm_campaign: seite };
