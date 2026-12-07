@@ -402,6 +402,25 @@
     </form>
   </section>
 
+  <section class="optin" id="tag1" aria-labelledby="tag1-h">
+    <h2 id="tag1-h">Checkliste: Tag 1 deiner Praxis</h2>
+    <p style="margin-top:0;">Was du am ersten Tag in deiner eigenen Praxis erledigst, Punkt für Punkt zum Abhaken. Gratis als PDF per E-Mail.</p>
+    <form class="optin-form" data-dokument="tag1-praxis" data-quelle="praxly.at/praxis-gruenden-leitfaden" data-ok="Fast geschafft! Bitte bestätige deine E-Mail-Adresse über den Link in der E-Mail, die du gerade bekommen hast. Danach kommt die Checkliste." data-btn="Checkliste per E-Mail anfordern" novalidate>
+      <label class="f" for="vorname3">Vorname</label>
+      <input type="text" id="vorname3" name="vorname" autocomplete="given-name" maxlength="80" required>
+      <label class="f" for="email3">E-Mail-Adresse</label>
+      <input type="email" id="email3" name="email" autocomplete="email" maxlength="160" required>
+      <label class="f" for="praxis3">Praxisname <span style="font-weight:400;color:var(--ink-light);">(optional)</span></label>
+      <input type="text" id="praxis3" name="praxis" autocomplete="organization" maxlength="120">
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="consent"><input type="checkbox" name="newsletter">
+        <span>Ja, ich möchte zusätzlich den monatlichen Newsletter des Praxly-Teams mit Infos zu Praxly per E-Mail erhalten. Freiwillig – Widerruf jederzeit per Abmeldelink oder an kontakt@praxly.at.</span></label>
+      <button type="submit">Checkliste per E-Mail anfordern</button>
+      <p class="small">Du bekommst zuerst eine E-Mail mit einem Bestätigungslink (Double-Opt-in). Erst nach der Bestätigung kommt die Checkliste. Ohne Newsletter-Häkchen wird deine E-Mail-Adresse nur für die Zusendung der Checkliste verwendet. Details zur Verarbeitung deiner Daten: <a href="/datenschutz.html#checkliste">Datenschutzerklärung</a>.</p>
+      <div class="msg" role="status" aria-live="polite"></div>
+    </form>
+  </section>
+
   <div class="cta-block">
     <h2>Praxly 14 Tage testen</h2>
     <p>Starte deine Praxis gleich mit festen Abläufen: Termine, Erinnerungen, Dokumentation und Honorarnoten an einem Ort. Danach 119 € (Einzelpraxis) oder 149 € (Gemeinschaftspraxis) pro Monat. Einrichtung und Datenübernahme sind gratis.</p>
@@ -464,13 +483,13 @@
       fetch('https://app.praxly.at/api/checkliste', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ vorname: vorname, email: email, praxis: f.praxis.value.trim(), newsletter: f.newsletter.checked,
-          newsletter_text: f.newsletter.checked ? NEWSLETTER : null, newsletter_version: '2026-10-28', dokument: 'leitfaden-praxisgruendung', quelle: 'praxly.at/praxis-gruenden-leitfaden', website: f.website.value })
+          newsletter_text: f.newsletter.checked ? NEWSLETTER : null, newsletter_version: '2026-10-28', dokument: f.getAttribute('data-dokument') || 'leitfaden-praxisgruendung', quelle: f.getAttribute('data-quelle') || 'praxly.at/praxis-gruenden-leitfaden', website: f.website.value })
       }).then(function (r) {
         if (!r.ok) throw new Error(r.status);
-        f.reset(); show('ok', 'Fast geschafft! Bitte bestätige deine E-Mail-Adresse über den Link in der E-Mail, die du gerade bekommen hast. Danach kommt der Leitfaden.');
+        f.reset(); show('ok', f.getAttribute('data-ok') || 'Fast geschafft! Bitte bestätige deine E-Mail-Adresse über den Link in der E-Mail, die du gerade bekommen hast. Danach kommt der Leitfaden.');
       }).catch(function () {
         show('err', 'Das hat leider nicht geklappt. Bitte versuch es später noch einmal oder schreib an kontakt@praxly.at.');
-      }).finally(function () { btn.disabled = false; btn.textContent = 'Leitfaden per E-Mail anfordern'; });
+      }).finally(function () { btn.disabled = false; btn.textContent = f.getAttribute('data-btn') || 'Leitfaden per E-Mail anfordern'; });
     });
   });
 })();
