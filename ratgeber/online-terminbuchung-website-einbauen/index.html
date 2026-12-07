@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online-Terminbuchung auf der Praxis-Website einbauen | Praxly</title>
+<meta name="description" content="So bringst du die Online-Terminbuchung auf deine Praxis-Website: Link, Button oder eingebettetes Formular in WordPress, Wix und Jimdo. Mit Datenschutz-Hinweisen, QR-Code und Absage-Link.">
+<link rel="icon" href="/logo.png">
+<link rel="canonical" href="https://praxly.at/ratgeber/online-terminbuchung-website-einbauen/">
+<meta property="og:title" content="Online-Terminbuchung auf der Praxis-Website einbauen: WordPress, Wix, Jimdo">
+<meta property="og:description" content="So bringst du die Online-Terminbuchung auf deine Praxis-Website: Link, Button oder eingebettetes Formular in WordPress, Wix und Jimdo. Mit Datenschutz-Hinweisen, QR-Code und Absage-Link.">
+<meta property="og:image" content="https://praxly.at/logo.png">
+<meta property="og:url" content="https://praxly.at/ratgeber/online-terminbuchung-website-einbauen/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Praxly">
+<meta property="og:locale" content="de_AT">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Online-Terminbuchung auf der Praxis-Website einbauen: WordPress, Wix, Jimdo",
+ "name": "Online-Terminbuchung auf der Praxis-Website einbauen: WordPress, Wix, Jimdo",
+ "description": "So bringst du die Online-Terminbuchung auf deine Praxis-Website: Link, Button oder eingebettetes Formular in WordPress, Wix und Jimdo. Mit Datenschutz-Hinweisen, QR-Code und Absage-Link.",
+ "url": "https://praxly.at/ratgeber/online-terminbuchung-website-einbauen/",
+ "datePublished": "2026-12-06",
+ "dateModified": "2026-12-06",
+ "inLanguage": "de-AT",
+ "author": {
+  "@type": "Organization",
+  "name": "Praxly",
+  "url": "https://praxly.at"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Praxly",
+  "url": "https://praxly.at",
+  "logo": "https://praxly.at/logo.png"
+ },
+ "mainEntityOfPage": {
+  "@type": "WebPage",
+  "@id": "https://praxly.at/ratgeber/online-terminbuchung-website-einbauen/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Was ist besser: Button oder eingebettetes Formular?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Der Button geht in jedem Baukasten und überträgt erst beim Klick Daten. Das eingebettete Formular hält Patient:innen auf deiner Seite, braucht aber einen HTML-Baustein und einen genaueren Blick auf den Datenschutz."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Brauche ich für ein eingebettetes Buchungsformular eine Einwilligung?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nur wenn die eingebettete Seite Cookies oder ähnliche Speicher nutzt, die nicht unbedingt nötig sind (§ 165 Abs. 3 TKG 2021). Frag deinen Anbieter. Den Anbieter nennst du in jedem Fall in deiner Datenschutzerklärung."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mein Baukasten hat keinen HTML-Baustein. Was nun?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nimm einen Button oder Link auf deine Buchungsseite. Das funktioniert in jedem Baukasten."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wie bekomme ich mehr Patient:innen zur Online-Buchung?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Zeig den Link überall dort, wo Patient:innen nach Terminen fragen: auf der Website, als QR-Code an der Rezeption, in der E-Mail-Signatur und im Google-Unternehmensprofil."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hilft ein Absage-Link wirklich gegen No-Shows?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Er macht das Absagen leicht. Du erfährst früher, dass ein Termin frei wird, und kannst ihn nachbesetzen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Was kostet Praxly?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "14 Tage testen, danach 119 € (Einzelpraxis) oder 149 € (Gemeinschaftspraxis) pro Monat, monatlich kündbar. Für den Test brauchst du keine Kreditkarte."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Praxly",
+   "item": "https://praxly.at/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Ratgeber",
+   "item": "https://praxly.at/ratgeber/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Terminbuchung auf der Website",
+   "item": "https://praxly.at/ratgeber/online-terminbuchung-website-einbauen/"
+  }
+ ]
+}
+</script>
+<link href="/fonts/fonts.css" rel="stylesheet">
+
+<style>
+  :root {
+    --green: #2ECC71;
+    --green-dark: #157a3f;
+    --green-light: #e8faf1;
+    --green-mid: #a8edca;
+    --ink: #0f1f14;
+    --ink-light: #3d5446;
+    --gray: #f5f7f5;
+    --gray-mid: #e2e8e4;
+    --white: #ffffff;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  img { max-width: 100%; height: auto; display: block; }
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+  body { font-family: var(--font-body); background: var(--white); color: var(--ink); line-height: 1.7; font-size: 1rem; }
+
+  nav { background: var(--white); border-bottom: 1px solid var(--gray-mid); padding: 0 1rem; position: sticky; top: 0; z-index: 100; }
+  .nav-inner { max-width: 960px; margin: 0 auto; height: 60px; display: flex; align-items: center; justify-content: space-between; }
+  .nav-logo { font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; color: var(--ink); text-decoration: none; letter-spacing: -0.5px; }
+  .nav-logo span { color: var(--green-dark); }
+  .nav-cta { background: var(--green-dark); color: var(--white); padding: 0.45rem 1.1rem; border-radius: 8px; font-size: 0.85rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+  .nav-cta:hover { background: #0f5c2e; }
+
+  .breadcrumb { max-width: 760px; margin: 1.5rem auto 0; padding: 0 1rem; font-size: 0.8rem; color: var(--ink-light); }
+  .breadcrumb a { color: var(--green-dark); text-decoration: underline; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .breadcrumb span { margin: 0 0.35rem; }
+
+  .article-wrap { max-width: 760px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+  .article-meta { font-size: 0.8rem; color: var(--ink-light); margin-bottom: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+  .tag { background: var(--green-light); color: var(--green-dark); padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.75rem; font-weight: 500; }
+
+  h1 { font-family: var(--font-display); font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 700; line-height: 1.25; color: var(--ink); margin-bottom: 0.75rem; text-wrap: balance; }
+  .intro { font-size: 1.1rem; color: var(--ink-light); margin-bottom: 2rem; line-height: 1.65; }
+  h2 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--ink); margin: 2.5rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 600; color: var(--ink); margin: 1.5rem 0 0.4rem; }
+  p { margin-bottom: 1rem; }
+  ul, ol { padding-left: 1.4rem; margin-bottom: 1rem; }
+  li { margin-bottom: 0.4rem; }
+  strong { font-weight: 600; }
+  a { color: var(--green-dark); }
+
+  .hinweis { background: var(--green-light); border-left: 3px solid var(--green-dark); padding: 1rem 1.25rem; border-radius: 0 10px 10px 0; margin: 1.5rem 0; font-size: 0.9rem; }
+  .hinweis strong { display: block; margin-bottom: 0.3rem; color: var(--green-dark); }
+  .warnung { background: #fffbeb; border-left: 3px solid #d97706; padding: 1rem 1.25rem; border-radius: 0 10px 10px 0; margin: 1.5rem 0; font-size: 0.9rem; }
+  .warnung strong { display: block; margin-bottom: 0.3rem; color: #92400e; }
+
+  .checklist { list-style: none; padding-left: 0; margin-bottom: 1.5rem; border: 1px solid var(--gray-mid); border-radius: 12px; overflow: hidden; }
+  .checklist li { padding: 0.85rem 1rem; border-bottom: 1px solid var(--gray-mid); margin: 0; font-size: 0.95rem; }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li:nth-child(even) { background: var(--gray); }
+
+  .quellen { font-size: 0.8rem; color: var(--ink-light); margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--gray-mid); }
+  .quellen li { margin-bottom: 0.3rem; word-break: break-all; }
+
+  .cta-block { background: var(--green-dark); color: var(--white); border-radius: 16px; padding: 2rem 1.5rem; text-align: center; margin: 3rem 0 1rem; }
+  .cta-block h2 { color: var(--white); font-size: 1.4rem; margin: 0 0 0.6rem; }
+  .cta-block p { color: #ffffff; margin: 0 0 1.2rem; font-size: 0.95rem; }
+  .cta-btn { display: inline-block; background: var(--white); color: var(--green-dark); padding: 0.75rem 1.75rem; border-radius: 10px; font-weight: 700; font-size: 0.95rem; text-decoration: none; font-family: var(--font-display); }
+  .cta-btn:hover { background: var(--green-light); }
+  .cta-sub { font-size: 0.8rem !important; color: rgba(255,255,255,0.95) !important; margin-top: 0.6rem !important; }
+
+  footer { background: var(--ink); color: rgba(255,255,255,0.6); padding: 2rem 1rem; font-size: 0.8rem; text-align: center; }
+  footer a { color: rgba(255,255,255,0.7); text-decoration: none; margin: 0 0.5rem; }
+  footer a:hover { color: white; }
+  .footer-disclaimer { max-width: 680px; margin: 0.75rem auto 0; font-size: 0.75rem; color: rgba(255,255,255,0.65); line-height: 1.5; }
+  .nav-logo, .nav-cta { display: inline-flex; align-items: center; min-height: 44px; }
+  .badge { font-size: 0.75rem !important; }
+  .consent input { width: 22px !important; height: 22px !important; }
+  /* Navigation (Desktop + Handy-Burger) */
+  .nav-burger { display: none; background: none; border: 0; font-size: 1.6rem; line-height: 1; color: var(--ink); cursor: pointer; width: 48px; height: 48px; border-radius: 10px; align-items: center; justify-content: center; }
+  .nav-burger:focus-visible { outline: 3px solid var(--green-mid, #2e9e5b); }
+  .nav-links { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 1.25rem; }
+  .nav-links a:not(.nav-cta) { color: var(--ink); text-decoration: none; font-size: 0.92rem; font-weight: 500; display: inline-flex; align-items: center; min-height: 44px; }
+  .nav-links a:not(.nav-cta):hover { color: var(--green-dark); }
+  @media (max-width: 900px) {
+    nav .nav-burger { display: inline-flex; }
+    nav .nav-links { display: none; position: absolute; top: 60px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: #fff; border-bottom: 1px solid var(--gray-mid); padding: 8px 1rem 14px; box-shadow: 0 8px 20px rgba(15,31,20,.08); }
+    nav .nav-links.open { display: flex; }
+    nav .nav-links a:not(.nav-cta) { display: flex; padding: 10px 0; min-height: 48px; }
+    nav .nav-links li:last-child { padding-top: 8px; }
+    nav .nav-links .nav-cta { justify-content: center; width: 100%; box-sizing: border-box; }
+  }
+</style>
+<link rel="stylesheet" href="/css/unterseiten.css">
+<style>/* Newsletter Praxly-Tipps */
+  .nl-optin { max-width: 640px; }
+  .nl-optin { background: #fff; border: 1px solid var(--gray-mid, #d9e5dd); border-radius: 14px; padding: 1.4rem; margin: 1.5rem 0; box-shadow: 0 6px 22px rgba(15,31,20,.06); }
+  .nl-optin h2 { margin-top: 0; }
+  .nl-optin label.f { display: block; font-weight: 600; font-size: .9rem; margin: .9rem 0 .3rem; }
+  .nl-optin input[type=email] { width: 100%; box-sizing: border-box; padding: .75rem .9rem; border: 1.5px solid #b9c9bf; border-radius: 10px; font: inherit; font-size: 1rem; }
+  .nl-optin input:focus { outline: 3px solid var(--green-mid, #a8edca); border-color: var(--green-dark, #2A8453); }
+  .nl-optin .consent { display: flex; gap: .6rem; align-items: flex-start; margin: 1rem 0; font-size: .9rem; }
+  .nl-optin .consent input { margin-top: .25rem; width: 22px; height: 22px; flex-shrink: 0; }
+  .nl-optin button { width: 100%; background: var(--green-dark, #2A8453); color: #fff; border: 0; border-radius: 10px; padding: .9rem; font: inherit; font-weight: 700; font-size: 1rem; cursor: pointer; min-height: 48px; }
+  .nl-optin button[disabled] { opacity: .6; cursor: wait; }
+  .nl-optin .small { font-size: .82rem; color: var(--ink-light, #3d5446); margin-top: .8rem; }
+  .nl-optin .small a { color: var(--green-dark, #2A8453); text-decoration: underline; }
+  .nl-optin .msg { display: none; padding: .9rem 1rem; border-radius: 10px; margin-top: 1rem; font-size: .95rem; }
+  .nl-optin .msg.ok { display: block; background: var(--green-light, #e8faf1); border-left: 3px solid var(--green-dark, #2A8453); }
+  .nl-optin .msg.err { display: block; background: #fdecec; border-left: 3px solid #b42318; }
+  .nl-optin .hp { position: absolute; left: -9999px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="https://praxly.at/" class="nav-logo">prax<span>ly</span></a>
+    <button class="nav-burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav-links">☰</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="/#funktionen">Funktionen</a></li>
+      <li><a href="/#fuer-wen">Für wen</a></li>
+      <li><a href="/#preis">Preise</a></li>
+      <li><a href="/ratgeber/">Ratgeber</a></li>
+      <li><a href="/#fragen">FAQ</a></li>
+      <li><a href="https://app.praxly.at/registrierung?utm_content=ratgeber-online-terminbuchung-website-einbauen" class="nav-cta">Kostenlos testen</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="breadcrumb">
+  <a href="https://praxly.at/">Praxly</a>
+  <span>›</span>
+  <a href="https://praxly.at/ratgeber/">Ratgeber</a>
+  <span>›</span>
+  Terminbuchung auf der Website
+</div>
+
+<main class="article-wrap">
+
+  <div class="article-meta">
+    <span class="tag">Online-Buchung</span>
+    <span class="tag">Website</span>
+    <span>Stand: Dezember 2026</span>
+  </div>
+
+  <h1>Online-Terminbuchung auf der Praxis-Website einbauen: WordPress, Wix, Jimdo</h1>
+
+  <p class="top-cta"><a href="https://app.praxly.at/registrierung?utm_content=ratgeber-online-terminbuchung-website-einbauen" class="nav-cta">14 Tage gratis testen</a> &nbsp;Ohne Karte, danach ab 119 € im Monat.</p>
+  <p class="intro">Deine Patient:innen sollen Termine dort anfragen können, wo sie dich suchen: auf deiner Praxis-Website. Hier liest du, welche drei Wege es gibt, wie du sie in WordPress, Wix und Jimdo einbaust und worauf du beim Datenschutz achtest.</p>
+
+  <div class="hinweis">
+    <strong>Hinweis</strong>
+    Allgemeine Orientierung, keine Rechtsberatung. Stand Dezember 2026, ohne Gewähr. Die Menüs der Baukästen ändern sich manchmal. Wenn ein Punkt anders heißt, such nach „HTML“, „Code“ oder „Einbetten“.
+  </div>
+
+  <h2>Drei Wege, die Buchung einzubauen</h2>
+  <p>Jedes Buchungssystem gibt dir eine Adresse (einen Link) zu deiner Buchungsseite. Daraus machst du eine der folgenden Varianten:</p>
+  <ul>
+    <li><strong>Link:</strong> Ein Text wie „Termin online anfragen“, der auf die Buchungsseite führt. Geht in jedem Baukasten, auch ohne HTML.</li>
+    <li><strong>Button:</strong> Ein gut sichtbarer Knopf, der ebenfalls auf die Buchungsseite führt. Die Buchung öffnet sich auf der Seite des Anbieters.</li>
+    <li><strong>Eingebettetes Formular (iframe):</strong> Das Buchungsformular erscheint direkt auf deiner Website. Deine Patient:innen verlassen deine Seite nicht. Dafür brauchst du einen HTML-Baustein in deinem Baukasten.</li>
+  </ul>
+  <p>Wenn du unsicher bist, fang mit dem Button an. Er ist schnell eingebaut, funktioniert überall und ist beim Datenschutz am einfachsten (siehe unten).</p>
+
+  <h2>WordPress</h2>
+  <ul>
+    <li><strong>Link oder Button:</strong> Seite bearbeiten, Block „Buttons“ einfügen, Text eintragen und den Buchungslink hinterlegen.</li>
+    <li><strong>Eingebettetes Formular:</strong> Block „Individuelles HTML“ (je nach Version auch „Benutzerdefiniertes HTML“) einfügen, den Einbau-Code deines Anbieters hineinkopieren und die Seite aktualisieren.</li>
+  </ul>
+
+  <h2>Wix</h2>
+  <ul>
+    <li><strong>Link oder Button:</strong> Einen Button hinzufügen und als Link die Adresse deiner Buchungsseite eintragen.</li>
+    <li><strong>Eingebettetes Formular:</strong> Über „Hinzufügen“ den Bereich „Einbetten“ wählen, dort ein HTML-iframe-Element einfügen und den Code hineinkopieren. Die Höhe des Elements so einstellen, dass das ganze Formular sichtbar ist.</li>
+  </ul>
+
+  <h2>Jimdo</h2>
+  <ul>
+    <li><strong>Link oder Button:</strong> Ein Button-Element einfügen und den Buchungslink hinterlegen.</li>
+    <li><strong>Eingebettetes Formular:</strong> Ein Element „Widget/HTML“ hinzufügen und den Code einfügen. Ob dein Jimdo-Paket HTML-Elemente erlaubt, siehst du im Element-Menü. Gibt es keines, nimm den Button.</li>
+  </ul>
+
+  <h2>Datenschutz: worauf du achten solltest</h2>
+  <ul>
+    <li><strong>Datenschutzerklärung ergänzen:</strong> Nenne den Anbieter deiner Online-Buchung und wofür du die Daten verwendest. Das gehört zu deinen Informationspflichten nach Art. 13 DSGVO.</li>
+    <li><strong>Vertrag zur Auftragsverarbeitung:</strong> Der Anbieter verarbeitet die Buchungsdaten für dich. Dafür brauchst du einen Vertrag nach Art. 28 DSGVO (AVV).</li>
+    <li><strong>iframe und Einwilligung:</strong> Ein eingebettetes Formular wird schon beim Öffnen deiner Seite vom Server des Anbieters geladen. Dabei wird die IP-Adresse übertragen. Frag den Anbieter, ob die eingebettete Seite Cookies oder ähnliche Speicher nutzt, die nicht unbedingt nötig sind. Dann brauchst du dafür eine Einwilligung (§ 165 Abs. 3 TKG 2021), etwa über dein Cookie-Banner. Mit Link oder Button fließen erst Daten, wenn jemand klickt.</li>
+    <li><strong>Wenig abfragen:</strong> Für eine Terminanfrage reichen Name, Kontakt und Wunschtermin. Frag im Formular keine Diagnose ab, das klärst du persönlich.</li>
+  </ul>
+  <p>Mehr zu Gesundheitsdaten und Informationspflichten: <a href="/ratgeber/datenschutz-physiopraxis/">Datenschutz in der Physiopraxis</a>.</p>
+
+  <h2>Nicht nur die Website: QR-Code und Google</h2>
+  <ul>
+    <li><strong>QR-Code im Wartezimmer:</strong> Druck den Buchungslink als QR-Code aus und häng ihn an die Rezeption oder auf die Terminkarte. So buchen Patient:innen den nächsten Termin gleich vom Handy aus.</li>
+    <li><strong>E-Mail-Signatur und Social Media:</strong> Der Link passt auch in deine Signatur und in dein Instagram- oder Facebook-Profil.</li>
+    <li><strong>Google-Unternehmensprofil:</strong> Dort kannst du einen Link für Terminbuchungen hinterlegen.</li>
+  </ul>
+
+  <h2>Absage-Link gegen No-Shows</h2>
+  <p>Wer einfach online buchen kann, sollte auch einfach absagen können. Ein Absage-Link in der Terminerinnerung macht das in ein paar Sekunden möglich. Für dich heißt das: Du erfährst früher von einer Absage und kannst den Termin an jemanden auf der Warteliste vergeben. Wie du Ausfälle weiter senkst: <a href="/ratgeber/no-shows-reduzieren-therapiepraxis/">No-Shows in der Therapiepraxis reduzieren</a> und <a href="/ratgeber/terminerinnerung-wie-lange-vorher/">Wie lange vorher an den Termin erinnern?</a></p>
+
+  <h2>Ein Beispiel: so geht es in Praxly</h2>
+  <p>In Praxly findest du unter Einstellungen bei der Online-Buchung deinen Buchungslink, einen QR-Code und zwei Einbau-Codes: einen Button und das eingebettete Formular. Dazu stehen kurze Anleitungen für WordPress, Wix und Jimdo. Dein Kontaktformular mit Warteliste baust du genauso ein. Die Terminerinnerung geht per E-Mail hinaus und kann einen Link zum Absagen enthalten. Den Vertrag zur Auftragsverarbeitung schließt du direkt in der App ab. Schritt für Schritt: <a href="/hilfe/online-buchung-einbauen/">Online-Buchung auf deiner Website einbauen (Hilfe)</a>.</p>
+
+
+  <div class="hinweis">
+    <strong>Gerade erst in der Gründung?</strong>
+    Unser <a href="https://app.praxly.at/leitfaden?utm_content=ratgeber-online-terminbuchung-website-einbauen">Gratis-Leitfaden Praxis gründen</a> führt dich in zehn Schritten durch Register, Berufssitz, SVS und Honorarnote. Du bekommst ihn per E-Mail.
+  </div>
+
+  <h2>Häufige Fragen</h2>
+  <h3>Was ist besser: Button oder eingebettetes Formular?</h3>
+  <p>Der Button geht in jedem Baukasten und überträgt erst beim Klick Daten. Das eingebettete Formular hält Patient:innen auf deiner Seite, braucht aber einen HTML-Baustein und einen genaueren Blick auf den Datenschutz.</p>
+  <h3>Brauche ich für ein eingebettetes Buchungsformular eine Einwilligung?</h3>
+  <p>Nur wenn die eingebettete Seite Cookies oder ähnliche Speicher nutzt, die nicht unbedingt nötig sind (§ 165 Abs. 3 TKG 2021). Frag deinen Anbieter. Den Anbieter nennst du in jedem Fall in deiner Datenschutzerklärung.</p>
+  <h3>Mein Baukasten hat keinen HTML-Baustein. Was nun?</h3>
+  <p>Nimm einen Button oder Link auf deine Buchungsseite. Das funktioniert in jedem Baukasten.</p>
+  <h3>Wie bekomme ich mehr Patient:innen zur Online-Buchung?</h3>
+  <p>Zeig den Link überall dort, wo Patient:innen nach Terminen fragen: auf der Website, als QR-Code an der Rezeption, in der E-Mail-Signatur und im Google-Unternehmensprofil.</p>
+  <h3>Hilft ein Absage-Link wirklich gegen No-Shows?</h3>
+  <p>Er macht das Absagen leicht. Du erfährst früher, dass ein Termin frei wird, und kannst ihn nachbesetzen.</p>
+  <h3>Was kostet Praxly?</h3>
+  <p>14 Tage testen, danach 119 € (Einzelpraxis) oder 149 € (Gemeinschaftspraxis) pro Monat, monatlich kündbar. Für den Test brauchst du keine Kreditkarte.</p>
+
+  <div class="cta-block">
+    <h2>Praxly 14 Tage testen</h2>
+    <p>14 Tage testen, danach 119 € (Einzelpraxis) oder 149 € (Gemeinschaftspraxis) pro Monat, monatlich kündbar.</p>
+    <a href="https://app.praxly.at/registrierung?utm_content=ratgeber-online-terminbuchung-website-einbauen" class="cta-btn">Kostenlos 14 Tage testen</a>
+    <p class="cta-sub">Keine Kreditkarte nötig · monatlich kündbar</p>
+  </div>
+
+  <h2>Quellen</h2>
+  <ul class="quellen">
+    <li>Art. 13 und Art. 28 DSGVO, EUR-Lex: <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32016R0679" rel="noopener">eur-lex.europa.eu</a></li>
+    <li>§ 165 Telekommunikationsgesetz 2021 (Cookies und Endgeräte), RIS: <a href="https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=20011678&amp;Paragraf=165" rel="noopener">ris.bka.gv.at</a></li>
+    <li>WordPress-Hilfe, Block „Individuelles HTML“: <a href="https://wordpress.org/documentation/article/custom-html/" rel="noopener">wordpress.org</a></li>
+  </ul>
+
+
+<section class="nl-optin" aria-labelledby="nl-h">
+  <h2 id="nl-h">Praxly-Tipps per E-Mail</h2>
+  <p>Kurze, praktische Tipps für deine Praxis: weniger Telefonzeit, weniger Ausfälle, Doku ohne Stress. Ca. 1–2 Mal im Monat, jederzeit abbestellbar.</p>
+  <form id="nl-form" data-quelle="praxly.at" novalidate>
+    <label class="f" for="nl-email">E-Mail-Adresse</label>
+    <input id="nl-email" name="email" type="email" required maxlength="160" autocomplete="email">
+    <div class="hp" aria-hidden="true">
+      <label for="nl-website">Website</label>
+      <input id="nl-website" name="website" tabindex="-1" autocomplete="off">
+    </div>
+    <label class="consent">
+      <input id="nl-einwilligung" type="checkbox">
+      <span id="nl-einwilligung-text">Ja, ich möchte den Newsletter „Praxly-Tipps“ des Praxly-Teams (ca. 1–2 Mal im Monat: Tipps für die Praxis und Neues zu Praxly) per E-Mail erhalten. Die Einwilligung ist freiwillig und jederzeit per Abmeldelink in jeder E-Mail oder an kontakt@praxly.at widerrufbar.</span>
+    </label>
+    <button type="submit">Kostenlos anmelden</button>
+    <p class="small">Du bekommst zuerst eine E-Mail zur Bestätigung (Double-Opt-in). Gespeichert werden deine Adresse, der Zeitpunkt von Anmeldung und Bestätigung und ein anonymisierter Hinweis auf deine IP-Adresse als Nachweis. Mehr in der <a href="/datenschutz.html">Datenschutzerklärung</a> · <a href="/impressum.html">Impressum</a>.</p>
+    <div id="nl-msg" class="msg" role="status" aria-live="polite"></div>
+  </form>
+</section>
+</main>
+
+<footer>
+  <div>
+    <a href="https://praxly.at/">Praxly</a>
+    <a href="https://praxly.at/impressum.html">Impressum</a>
+    <a href="https://praxly.at/datenschutz.html">Datenschutz</a>
+    <a href="mailto:kontakt@praxly.at">kontakt@praxly.at</a>
+  </div>
+  <div class="footer-disclaimer">
+    Die Inhalte dieser Seite wurden nach bestem Wissen und Gewissen zusammengestellt, ersetzen jedoch keine Rechtsberatung. Alle Angaben ohne Gewähr. Für verbindliche Auskunft wende dich an ÖGK, PhysioAustria oder einen Rechtsanwalt bzw. Steuerberater. © 2026 Praxly
+  </div>
+</footer>
+
+<script>
+(function () {
+  var b = document.querySelector('.nav-burger'), u = document.getElementById('nav-links');
+  if (!b || !u) return;
+  function setOpen(o) { u.classList.toggle('open', o); b.setAttribute('aria-expanded', o); b.setAttribute('aria-label', o ? 'Menü schließen' : 'Menü öffnen'); b.textContent = o ? '✕' : '☰'; }
+  b.addEventListener('click', function () { setOpen(!u.classList.contains('open')); });
+  u.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+})();
+</script>
+<script src="/herkunft.js" defer></script>
+<script>
+  (function () {
+    var form = document.getElementById('nl-form');
+    if (!form) return;
+    var msg = document.getElementById('nl-msg');
+    var btn = form.querySelector('button');
+    function zeige(art, text) { msg.className = 'msg ' + art; msg.textContent = text; }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = document.getElementById('nl-email').value.trim();
+      var ok = document.getElementById('nl-einwilligung').checked;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { zeige('err', 'Bitte gib eine gültige E-Mail-Adresse ein.'); return; }
+      if (!ok) { zeige('err', 'Bitte setz das Häkchen, damit wir dir den Newsletter schicken dürfen.'); return; }
+      btn.disabled = true;
+      fetch('https://app.praxly.at/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: email,
+          einwilligung: true,
+          einwilligung_text: document.getElementById('nl-einwilligung-text').textContent.trim(),
+          quelle: form.getAttribute('data-quelle') || 'praxly.at',
+          website: document.getElementById('nl-website').value
+        })
+      }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (d) {
+          if (res.ok) { form.reset(); zeige('ok', 'Fast geschafft: Bitte bestätige die Anmeldung in der E-Mail, die wir dir gerade geschickt haben.'); }
+          else { zeige('err', d && d.fehler ? d.fehler : 'Das hat leider nicht geklappt. Bitte versuch es noch einmal.'); }
+        });
+      }).catch(function () {
+        zeige('err', 'Keine Verbindung. Bitte versuch es noch einmal.');
+      }).finally(function () { btn.disabled = false; });
+    });
+  })();
+</script>
+</body>
+</html>
