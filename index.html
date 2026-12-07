@@ -308,6 +308,7 @@
   .dark .sicher{color:#d6e2db}
   .dark .sicher li::before{border-color:#fff}
   .mehr{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-weight:600}
+  .sicher .woche{color:inherit;text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:10px 0;margin:-10px 0}
 
 
   /* So läuft der Test */
@@ -336,6 +337,7 @@
     .shot.phone,.shot.doc{display:flex;flex-direction:column;align-items:center}
     .hero{padding-top:24px}
     .hero h1{font-size:clamp(2rem,9vw,3.9rem)}
+    .hero .mehr.nur-gross{display:none}
     .hero .lead{margin-top:12px}
     .hero .actions{margin-top:18px}
     .hero-fig{margin-top:16px}
@@ -455,7 +457,7 @@
       <a class="nl" href="#fragen">Fragen</a>
       <a class="nl" href="/ratgeber/">Ratgeber</a>
       <a class="login" href="https://app.praxly.at/login">Anmelden</a>
-      <a href="https://app.praxly.at/registrierung?utm_content=startseite" class="btn btn-test">14 Tage kostenlos testen</a>
+      <a href="https://app.praxly.at/registrierung?utm_content=startseite-kopf" class="btn btn-test">14 Tage kostenlos testen</a>
     </nav>
   </div>
 </header>
@@ -471,13 +473,14 @@
       <li>Deine Patientenliste lädst du als Excel oder CSV hoch</li>
     </ul>
     <div class="actions" id="hero-cta">
-      <a href="https://app.praxly.at/registrierung?utm_content=startseite" class="btn btn-test">14 Tage kostenlos testen</a>
+      <a href="https://app.praxly.at/registrierung?utm_content=startseite-hero" class="btn btn-test">14 Tage kostenlos testen</a>
       <ul class="sicher" aria-label="Gut zu wissen">
         <li>Ohne Karte</li>
         <li>Kein Abo startet von selbst</li>
         <li>Monatlich kündbar</li>
+        <li><a href="#umstieg" class="woche">Wir richten deine erste Woche gratis ein</a></li>
       </ul>
-      <a class="mehr" href="#so-laeuft-der-test">So läuft der Test in 3 Schritten</a>
+      <a class="mehr nur-gross" href="#so-laeuft-der-test">So läuft der Test in 3 Schritten</a>
       <a class="mehr" href="#gruenden" style="display:flex;margin-top:0">Gerade in der Gründung? Zum Gratis-Leitfaden</a>
     </div>
   </div>
@@ -604,7 +607,7 @@
         </div>
         <p class="pt">Ohne Umsatzsteuer (Kleinunternehmerregelung) · monatlich kündbar</p>
         <p class="pt">Oder jährlich zahlen und 2 Monate sparen: 1.190 € (Einzelpraxis) bzw. 1.490 € (Gemeinschaftspraxis) für 12 Monate. Danach läuft es als Monatsabo weiter.</p>
-        <a href="https://app.praxly.at/registrierung?utm_content=startseite" class="btn btn-test">14 Tage kostenlos testen</a>
+        <a href="https://app.praxly.at/registrierung?utm_content=startseite-preis" class="btn btn-test">14 Tage kostenlos testen</a>
         <p class="micro">Ohne Karte. Kein Abo startet von selbst: Willst du nach 14 Tagen weitermachen, wählst du deinen Tarif in der App. <a href="/so-laeuft-der-test/">So läuft der Test</a></p>
       </div>
       <ul class="liste">
@@ -692,7 +695,7 @@
     <h2>Probier es 14 Tage in deiner Praxis aus.</h2>
     <p class="sub">Du siehst selbst, ob Praxly zu deinem Alltag passt.</p>
     <div class="actions">
-      <a href="https://app.praxly.at/registrierung?utm_content=startseite" class="btn btn-hell">14 Tage kostenlos testen</a>
+      <a href="https://app.praxly.at/registrierung?utm_content=startseite-schluss" class="btn btn-hell">14 Tage kostenlos testen</a>
       <ul class="sicher" aria-label="Gut zu wissen">
         <li>Ohne Karte</li>
         <li>Kein Abo startet von selbst</li>
@@ -731,7 +734,7 @@
 </footer>
 
 <div class="mobile-cta" id="mobile-cta">
-  <a href="https://app.praxly.at/registrierung?utm_content=startseite" class="btn btn-test">14 Tage kostenlos testen</a>
+  <a href="https://app.praxly.at/registrierung?utm_content=startseite-leiste" class="btn btn-test">14 Tage kostenlos testen</a>
   <p class="micro">Ohne Karte. Kein Abo startet von selbst. Danach ab 119 € im Monat.</p>
 </div>
 
