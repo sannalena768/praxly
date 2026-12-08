@@ -221,12 +221,19 @@
   <p><strong>Rechtsgrundlage:</strong> berechtigtes Interesse gemäß Art. 6 Abs. 1 lit. f DSGVO.</p>
   <p><strong>Speicherdauer:</strong> Die Logfiles werden nach spätestens 6 Monaten gelöscht.</p>
 
+  <h2 id="reichweite">3a. Reichweitenmessung mit PostHog (ohne Cookies)</h2>
+  <p>Um zu verstehen, welche Seiten gelesen werden und welche Inhalte zur Anmeldung in der Praxly-App führen, nutzen wir PostHog (Anbieter: PostHog Inc., USA) in der EU-Cloud mit Servern in Frankfurt (EU). PostHog arbeitet für uns als Auftragsverarbeiter (Art. 28 DSGVO).</p>
+  <p><strong>Was erfasst wird:</strong> aufgerufene Seite, Herkunft (Referrer und UTM-Parameter in der Adresse), Klicks auf Links und Buttons (z. B. „14 Tage gratis testen“), das Absenden eines Formulars (ohne Inhalt), ungefährer Gerätetyp, Browser und Bildschirmgröße. Eingaben in Formularfelder werden nicht erfasst. Es gibt keine Sitzungsaufzeichnung und keine Personenprofile. Die IP-Adresse wird nicht gespeichert.</p>
+  <p><strong>Ohne Cookies:</strong> PostHog läuft bei uns nur im Arbeitsspeicher deines Browsers. Es werden keine Cookies gesetzt und nichts in deinem Browser gespeichert (kein localStorage oder sessionStorage). Lädst du eine Seite neu, gilt das als neuer Besuch. Wir können dich daher nicht über mehrere Seitenaufrufe oder Besuche hinweg wiedererkennen.</p>
+  <p><strong>Zweck:</strong> Reichweitenmessung und Verbesserung der Website. <strong>Rechtsgrundlage:</strong> berechtigtes Interesse gemäß Art. 6 Abs. 1 lit. f DSGVO. Weil nichts auf deinem Gerät gespeichert oder ausgelesen wird, ist keine Einwilligung nach § 165 Abs. 3 TKG 2021 nötig. <strong>Speicherdauer:</strong> höchstens 12 Monate. Eine Übermittlung in die USA wird, soweit sie stattfindet, auf die EU-Standardvertragsklauseln bzw. das EU-US Data Privacy Framework gestützt (Art. 44 ff. DSGVO).</p>
+  <p><strong>Widerspruch:</strong> Du kannst der Messung jederzeit widersprechen (Art. 21 DSGVO), zum Beispiel indem du einen Blocker für Skripte nutzt oder uns an kontakt@praxly.at schreibst. Mehr bei PostHog: <a href="https://posthog.com/privacy" target="_blank" rel="noopener noreferrer">posthog.com/privacy</a>, <a href="https://posthog.com/dpa" target="_blank" rel="noopener noreferrer">posthog.com/dpa</a>.</p>
+
   <h2>4. Cookies</h2>
-  <p>Diese Website verwendet keine Cookies und keine Tracking- oder Analyse-Dienste. Schriftarten werden direkt von dieser Website geladen; es besteht keine Verbindung zu Google Fonts oder anderen externen Schriftdiensten.</p>
+  <p>Diese Website verwendet keine Cookies. Für die Reichweitenmessung (Punkt 3a) wird nichts in deinem Browser gespeichert. Schriftarten werden direkt von dieser Website geladen; es besteht keine Verbindung zu Google Fonts oder anderen externen Schriftdiensten.</p>
   <p><strong>Registrierung in der Praxly-App:</strong> Die Buttons „Kostenlos 14 Tage testen“ führen zur Praxly-App unter app.praxly.at. Für die Nutzung der App gilt deren eigene Datenschutzerklärung: <a href="https://app.praxly.at/datenschutz" target="_blank" rel="noopener noreferrer">app.praxly.at/datenschutz</a>.</p>
 
   <h2>5. Empfänger deiner Daten</h2>
-  <p>Eine Weitergabe deiner Daten erfolgt nur an technische Dienstleister, die uns beim Betrieb der Website und der Praxly-Anwendung unterstützen und als Auftragsverarbeiter vertraglich an unsere Weisungen gebunden sind. Dazu zählen der unter Punkt 3 genannte Hoster (GitHub Pages) sowie für die Anmeldung zur Checkliste, zur Vorlage und zum Newsletter (siehe Punkt 2a) Vercel Inc. (Hosting der Praxly-Anwendung), Supabase (Datenbank, Serverstandort Frankfurt, EU) und Resend Inc. (E-Mail-Versand, USA, auf Basis von Standardvertragsklauseln). Für den E-Mail-Verkehr über kontakt@praxly.at kommt Zoho Mail hinzu (siehe Punkt 2b). Die Anmeldung erfolgt mit Double-Opt-in-Bestätigung. Für den Versand der E-Mails an Praxen (siehe Punkt 2c) wird der Dienst Instantly genutzt.</p>
+  <p>Eine Weitergabe deiner Daten erfolgt nur an technische Dienstleister, die uns beim Betrieb der Website und der Praxly-Anwendung unterstützen und als Auftragsverarbeiter vertraglich an unsere Weisungen gebunden sind. Dazu zählen der unter Punkt 3 genannte Hoster (GitHub Pages), PostHog für die Reichweitenmessung (Punkt 3a) sowie für die Anmeldung zur Checkliste, zur Vorlage und zum Newsletter (siehe Punkt 2a) Vercel Inc. (Hosting der Praxly-Anwendung), Supabase (Datenbank, Serverstandort Frankfurt, EU) und Resend Inc. (E-Mail-Versand, USA, auf Basis von Standardvertragsklauseln). Für den E-Mail-Verkehr über kontakt@praxly.at kommt Zoho Mail hinzu (siehe Punkt 2b). Die Anmeldung erfolgt mit Double-Opt-in-Bestätigung. Für den Versand der E-Mails an Praxen (siehe Punkt 2c) wird der Dienst Instantly genutzt.</p>
   <p><strong>Datensicherung:</strong> Die Datenbank der Praxly-Anwendung (und damit auch Anmeldungen nach Punkt 2a und 2d) wird täglich gesichert. Die Sicherung wird schon beim Erstellen mit AES-256 verschlüsselt und zusätzlich als verschlüsselte Kopie bei Microsoft OneDrive gespeichert. Microsoft kann die Inhalte nicht lesen. Der Speicherort kann auch in den USA liegen; die Übermittlung wird auf das EU-US Data Privacy Framework bzw. Standardvertragsklauseln (SCC) gestützt.</p>
 
   <h2>6. Deine Rechte</h2>
@@ -273,5 +280,6 @@
 </footer>
 
 <script src="/herkunft.js" defer></script>
+<script src="/analytics.js" defer></script>
 </body>
 </html>
