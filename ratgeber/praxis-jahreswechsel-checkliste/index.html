@@ -425,6 +425,7 @@
           einwilligung: true,
           einwilligung_text: document.getElementById('nl-einwilligung-text').textContent.trim(),
           quelle: form.getAttribute('data-quelle') || 'praxly.at',
+          seite: (location.pathname.toLowerCase().replace(/^\/+|\/+$/g, '').replace(/\.html$/, '').replace(/[^a-z0-9\/-]/g, '').slice(0, 80) || 'startseite'),
           website: document.getElementById('nl-website').value
         })
       }).then(function (res) {
