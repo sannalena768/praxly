@@ -259,11 +259,68 @@
 
   <div class="cta-block" id="musterdatei">
     <h2>Musterdatei anfordern</h2>
-    <p>Wir schicken Ihnen die Musterdatei per Mail, auf Wunsch mit dem Leitfaden „Jahresabschluss mit Praxly“. Die Musterdatei enthält nur erfundene Beispieldaten. Schreiben Sie uns kurz den Namen Ihrer Kanzlei und Ihr Buchhaltungsprogramm.</p>
-    <a href="mailto:kontakt@praxly.at?subject=Musterdatei%20Praxly-Export%20f%C3%BCr%20Kanzleien&amp;body=Name%20der%20Kanzlei%3A%0AIhr%20Name%3A%0ABuchhaltungsprogramm%20%28BMD%2C%20RZL%2C%20DATEV%2C%20anderes%2C%20wei%C3%9F%20nicht%29%3A%0ANachricht%3A%0A" class="cta-btn">Musterdatei per Mail anfordern</a>
-    <p class="cta-sub">Gratis · an kontakt@praxly.at · keine Werbung ohne Ihre Zustimmung</p>
+    <p>Wir schicken Ihnen die Musterdatei per Mail, auf Wunsch mit dem Leitfaden „Jahresabschluss mit Praxly“. Die Musterdatei enthält nur erfundene Beispieldaten.</p>
+    <form id="kanzlei-form" class="kanzlei-form" novalidate>
+      <label for="k-kanzlei">Name der Kanzlei</label>
+      <input id="k-kanzlei" type="text" maxlength="200" required autocomplete="organization">
+      <label for="k-name">Ihr Name</label>
+      <input id="k-name" type="text" maxlength="120" required autocomplete="name">
+      <label for="k-email">E-Mail</label>
+      <input id="k-email" type="email" maxlength="160" required autocomplete="email">
+      <label for="k-programm">Buchhaltungsprogramm</label>
+      <select id="k-programm" required>
+        <option value="">Bitte wählen</option>
+        <option value="BMD">BMD</option>
+        <option value="RZL">RZL</option>
+        <option value="DATEV">DATEV</option>
+        <option value="anderes">anderes</option>
+        <option value="weiss_nicht">weiß nicht</option>
+      </select>
+      <label for="k-nachricht">Nachricht (freiwillig)</label>
+      <textarea id="k-nachricht" maxlength="2000" rows="3"></textarea>
+      <input type="text" id="k-website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <label class="consent"><input id="k-zusendung" type="checkbox" required> <span id="k-zusendung-text">Ja, Praxly darf mir Informationen zur Kanzlei-Lösung per E-Mail zusenden. Ich kann diese Einwilligung jederzeit widerrufen.</span></label>
+      <label class="consent"><input id="k-infos" type="checkbox"> <span id="k-infos-text">Ja, ich möchte den Newsletter „Praxly-Tipps“ des Praxly-Teams (ca. 1–2 Mal im Monat: Tipps für die Praxis und Neues zu Praxly) per E-Mail erhalten. Die Einwilligung ist freiwillig und jederzeit per Abmeldelink in jeder E-Mail oder an kontakt@praxly.at widerrufbar.</span></label>
+      <button type="submit" class="cta-btn">Musterdatei anfordern</button>
+      <p class="cta-sub" id="k-msg" role="status" aria-live="polite"></p>
+    </form>
+    <p class="cta-sub">Lieber per Mail? <a href="mailto:kontakt@praxly.at?subject=Musterdatei%20Praxly-Export%20f%C3%BCr%20Kanzleien" style="color:#fff">kontakt@praxly.at</a></p>
   </div>
-  <p>Wir verwenden Ihre Angaben nur, um Ihnen die Musterdatei zu schicken und Ihre Fragen zu beantworten (Art. 6 Abs. 1 lit. b DSGVO). Mehr in der <a href="https://praxly.at/datenschutz.html">Datenschutzerklärung</a>.</p>
+  <p>Wir speichern Ihre Angaben aus dem Formular, um Ihnen die Musterdatei zu schicken und Ihre Fragen zu beantworten (Art. 6 Abs. 1 lit. a und b DSGVO). Die Daten liegen in der Datenbank der Praxly-Anwendung (Supabase, Frankfurt, EU). Den Newsletter bekommen Sie nur, wenn Sie das zweite Häkchen setzen und die Anmeldung per E-Mail bestätigen. Mehr in der <a href="https://praxly.at/datenschutz.html">Datenschutzerklärung</a>.</p>
+<style>
+  .kanzlei-form{display:grid;gap:.4rem;text-align:left;max-width:520px;margin:0 auto}
+  .kanzlei-form label{font-weight:600;font-size:.95rem}
+  .kanzlei-form input[type=text],.kanzlei-form input[type=email],.kanzlei-form select,.kanzlei-form textarea{width:100%;min-height:44px;padding:.5rem .7rem;border-radius:6px;border:1px solid #c9d3cc;font:inherit;color:#16201C;box-sizing:border-box}
+  .kanzlei-form .consent{display:flex;gap:.6rem;align-items:flex-start;font-weight:400;font-size:.9rem;margin-top:.4rem}
+  .kanzlei-form button{margin-top:.6rem;border:0;cursor:pointer}
+</style>
+<script>
+(function () {
+  var f = document.getElementById('kanzlei-form'); if (!f) return;
+  var msg = document.getElementById('k-msg'), btn = f.querySelector('button');
+  function v(id) { return document.getElementById(id).value.trim(); }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!v('k-kanzlei') || !v('k-name') || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('k-email')) || !v('k-programm')) { msg.textContent = 'Bitte füllen Sie Kanzlei, Name, E-Mail und Programm aus.'; return; }
+    if (!document.getElementById('k-zusendung').checked) { msg.textContent = 'Bitte setzen Sie das erste Häkchen, damit wir Ihnen die Musterdatei schicken dürfen.'; return; }
+    btn.disabled = true; msg.textContent = 'Wird gesendet …';
+    fetch('https://app.praxly.at/api/kanzlei-anfrage', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        kanzlei: v('k-kanzlei'), name: v('k-name'), email: v('k-email'), programm: v('k-programm'),
+        nachricht: v('k-nachricht'), website: document.getElementById('k-website').value,
+        zustimmung_zusendung: true, zustimmung_infos: document.getElementById('k-infos').checked
+      })
+    }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (x) {
+        if (x.ok && x.d.ok) { f.reset(); msg.textContent = 'Danke! Wir melden uns per E-Mail mit der Musterdatei.' + (document.getElementById('k-infos').checked ? '' : ''); }
+        else { msg.textContent = (x.d && x.d.fehler) || 'Das hat nicht geklappt. Bitte schreiben Sie uns an kontakt@praxly.at.'; }
+      })
+      .catch(function () { msg.textContent = 'Das hat nicht geklappt. Bitte schreiben Sie uns an kontakt@praxly.at.'; })
+      .then(function () { btn.disabled = false; });
+  });
+})();
+</script>
 
 </main>
 
