@@ -236,6 +236,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://praxly.at/datenschutz-sicherheit/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://praxly.at/umzug-leitfaden/</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>

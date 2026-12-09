@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Datenschutz und Sicherheit für Praxen | Praxly</title>
+<meta name="description" content="Wo deine Praxisdaten liegen, wer sie sieht, Backups, Export, Löschfristen, AVV und Datenpannen: ehrlich erklärt, auch was Praxly noch nicht kann.">
+<link rel="icon" href="/logo.png">
+<link rel="canonical" href="https://praxly.at/datenschutz-sicherheit/">
+<meta property="og:title" content="Datenschutz und Sicherheit bei Praxly">
+<meta property="og:description" content="Wo deine Praxisdaten liegen, wer sie sieht, Backups, Export, Löschfristen, AVV und Datenpannen: ehrlich erklärt, auch was Praxly noch nicht kann.">
+<meta property="og:image" content="https://praxly.at/og/og-start.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://praxly.at/datenschutz-sicherheit/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Praxly">
+<meta property="og:locale" content="de_AT">
+<link rel="stylesheet" href="/css/unterseiten.css">
+<style>
+  :root {
+    --green: #2ECC71;
+    --green-dark: #157a3f;
+    --green-light: #e8faf1;
+    --green-mid: #a8edca;
+    --ink: #0f1f14;
+    --ink-light: #3d5446;
+    --gray: #f5f7f5;
+    --gray-mid: #e2e8e4;
+    --white: #ffffff;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  img { max-width: 100%; height: auto; display: block; }
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+  body { font-family: var(--font-body); background: var(--white); color: var(--ink); line-height: 1.7; font-size: 1rem; }
+
+  nav { background: var(--white); border-bottom: 1px solid var(--gray-mid); padding: 0 1rem; position: sticky; top: 0; z-index: 100; }
+  .nav-inner { max-width: 960px; margin: 0 auto; height: 60px; display: flex; align-items: center; justify-content: space-between; }
+  .nav-logo { font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; color: var(--ink); text-decoration: none; letter-spacing: -0.5px; }
+  .nav-logo span { color: var(--green-dark); }
+  .nav-cta { background: var(--green-dark); color: var(--white); padding: 0.45rem 1.1rem; border-radius: 8px; font-size: 0.85rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+  .nav-cta:hover { background: #0f5c2e; }
+
+  .breadcrumb { max-width: 760px; margin: 1.5rem auto 0; padding: 0 1rem; font-size: 0.8rem; color: var(--ink-light); }
+  .breadcrumb a { color: var(--green-dark); text-decoration: underline; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .breadcrumb span { margin: 0 0.35rem; }
+
+  .article-wrap { max-width: 760px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+  .article-meta { font-size: 0.8rem; color: var(--ink-light); margin-bottom: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+  .tag { background: var(--green-light); color: var(--green-dark); padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.75rem; font-weight: 500; }
+
+  h1 { font-family: var(--font-display); font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 700; line-height: 1.25; color: var(--ink); margin-bottom: 0.75rem; text-wrap: balance; }
+  .intro { font-size: 1.1rem; color: var(--ink-light); margin-bottom: 2rem; line-height: 1.65; }
+  h2 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--ink); margin: 2.5rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 600; color: var(--ink); margin: 1.5rem 0 0.4rem; }
+  p { margin-bottom: 1rem; }
+  ul, ol { padding-left: 1.4rem; margin-bottom: 1rem; }
+  li { margin-bottom: 0.4rem; }
+  strong { font-weight: 600; }
+  a { color: var(--green-dark); }
+
+  .hinweis { background: var(--green-light); border-left: 3px solid var(--green-dark); padding: 1rem 1.25rem; border-radius: 0 10px 10px 0; margin: 1.5rem 0; font-size: 0.9rem; }
+  .hinweis strong { display: block; margin-bottom: 0.3rem; color: var(--green-dark); }
+  .warnung { background: #fffbeb; border-left: 3px solid #d97706; padding: 1rem 1.25rem; border-radius: 0 10px 10px 0; margin: 1.5rem 0; font-size: 0.9rem; }
+  .warnung strong { display: block; margin-bottom: 0.3rem; color: #92400e; }
+
+  .checklist { list-style: none; padding-left: 0; margin-bottom: 1.5rem; border: 1px solid var(--gray-mid); border-radius: 12px; overflow: hidden; }
+  .checklist li { padding: 0.85rem 1rem; border-bottom: 1px solid var(--gray-mid); margin: 0; font-size: 0.95rem; }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li:nth-child(even) { background: var(--gray); }
+
+  .quellen { font-size: 0.8rem; color: var(--ink-light); margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--gray-mid); }
+  .quellen li { margin-bottom: 0.3rem; word-break: break-all; }
+
+  .cta-block { background: var(--green-dark); color: var(--white); border-radius: 16px; padding: 2rem 1.5rem; text-align: center; margin: 3rem 0 1rem; }
+  .cta-block h2 { color: var(--white); font-size: 1.4rem; margin: 0 0 0.6rem; }
+  .cta-block p { color: #ffffff; margin: 0 0 1.2rem; font-size: 0.95rem; }
+  .cta-btn { display: inline-block; background: var(--white); color: var(--green-dark); padding: 0.75rem 1.75rem; border-radius: 10px; font-weight: 700; font-size: 0.95rem; text-decoration: none; font-family: var(--font-display); }
+  .cta-btn:hover { background: var(--green-light); }
+  .cta-sub { font-size: 0.8rem !important; color: rgba(255,255,255,0.95) !important; margin-top: 0.6rem !important; }
+
+  footer { background: var(--ink); color: rgba(255,255,255,0.6); padding: 2rem 1rem; font-size: 0.8rem; text-align: center; }
+  footer a { color: rgba(255,255,255,0.7); text-decoration: none; margin: 0 0.5rem; }
+  footer a:hover { color: white; }
+  .footer-disclaimer { max-width: 680px; margin: 0.75rem auto 0; font-size: 0.75rem; color: rgba(255,255,255,0.65); line-height: 1.5; }
+  .nav-logo, .nav-cta { display: inline-flex; align-items: center; min-height: 44px; }
+  .badge { font-size: 0.75rem !important; }
+  .consent input { width: 22px !important; height: 22px !important; }
+  /* Navigation (Desktop + Handy-Burger) */
+  .nav-burger { display: none; background: none; border: 0; font-size: 1.6rem; line-height: 1; color: var(--ink); cursor: pointer; width: 48px; height: 48px; border-radius: 10px; align-items: center; justify-content: center; }
+  .nav-burger:focus-visible { outline: 3px solid var(--green-mid, #2e9e5b); }
+  .nav-links { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 1.25rem; }
+  .nav-links a:not(.nav-cta) { color: var(--ink); text-decoration: none; font-size: 0.92rem; font-weight: 500; display: inline-flex; align-items: center; min-height: 44px; }
+  .nav-links a:not(.nav-cta):hover { color: var(--green-dark); }
+  .article-wrap table { display: block; max-width: 100%; overflow-x: auto; }
+  @media (max-width: 900px) {
+    nav .nav-burger { display: inline-flex; }
+    nav .nav-links { display: none; position: absolute; top: 60px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: #fff; border-bottom: 1px solid var(--gray-mid); padding: 8px 1rem 14px; box-shadow: 0 8px 20px rgba(15,31,20,.08); }
+    nav .nav-links.open { display: flex; }
+    nav .nav-links a:not(.nav-cta) { display: flex; padding: 10px 0; min-height: 48px; }
+    nav .nav-links li:last-child { padding-top: 8px; }
+    nav .nav-links .nav-cta { justify-content: center; width: 100%; box-sizing: border-box; }
+  }
+</style>
+<style>
+  .leitfaden-aktion { border: 1px solid var(--gray-mid); border-radius: 12px; padding: 1rem 1.25rem; margin: 1.5rem 0; }
+  .leitfaden-aktion p { margin-bottom: 0.75rem; }
+  .druck-btn { background: var(--green-dark); color: #fff; border: 0; border-radius: 10px; padding: 0.8rem 1.2rem; font: inherit; font-weight: 700; cursor: pointer; min-height: 48px; }
+  .druck-btn:hover { background: #0f5c2e; }
+  .abhaken label { display: flex; gap: 0.6rem; align-items: center; cursor: pointer; }
+  .abhaken input { width: 20px; height: 20px; flex-shrink: 0; }
+  @media print {
+    nav, footer, .cta-block, .leitfaden-aktion, .breadcrumb { display: none !important; }
+    .article-wrap { padding: 0; max-width: none; }
+    a { color: var(--ink); }
+    h2 { break-after: avoid; }
+  }
+</style>
+<style>
+  /* Leitfaden-Download (Double-Opt-in), gleicher Endpoint wie Checkliste/Vorlage */
+  .optin { background: #fff; border: 1px solid var(--gray-mid); border-radius: 6px; padding: 1.4rem; margin: 1.5rem 0; box-shadow: 0 6px 22px rgba(15,31,20,.06); }
+  .optin h2 { margin-top: 0; }
+  .optin label.f { display: block; font-weight: 600; font-size: .95rem; margin: .9rem 0 .3rem; }
+  .optin input[type=text], .optin input[type=email] { width: 100%; min-height: 48px; padding: .75rem .9rem; border: 1.5px solid #b9c9bf; border-radius: 3px; font: inherit; font-size: 1rem; }
+  .optin input:focus { outline: 3px solid var(--green-mid); border-color: var(--green-dark); }
+  .consent { display: flex; gap: .6rem; align-items: flex-start; margin: 1rem 0; font-size: .9rem; }
+  .consent input { margin-top: .25rem; width: 22px; height: 22px; flex-shrink: 0; }
+  .optin button { width: 100%; background: var(--green); color: #fff; border: 0; border-radius: 3px; padding: .9rem; font: inherit; font-weight: 700; font-size: 1.0625rem; cursor: pointer; min-height: 52px; }
+  .optin button:hover { background: var(--green-dark); }
+  .optin button:disabled { opacity: .7; cursor: wait; }
+  .optin .small { font-size: .9rem; color: var(--ink-light); margin: .8rem 0 0; }
+  .optin .small a { color: var(--green-dark); text-decoration: underline; }
+  .msg { display: none; padding: .9rem 1rem; border-radius: 3px; margin-top: 1rem; font-size: .95rem; }
+  .msg.ok { display: block; background: var(--green-light); border-left: 3px solid var(--green-dark); }
+  .msg.err { display: block; background: #fdecec; border-left: 3px solid #b42318; }
+  .hp { position: absolute; left: -9999px; }
+  @media print { .optin { display: none !important; } }
+</style>
+</head>
+<body>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="https://praxly.at/" class="nav-logo">prax<span>ly</span></a>
+    <button class="nav-burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav-links">☰</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="/#funktionen">Funktionen</a></li>
+      <li><a href="/#fuer-wen">Für wen</a></li>
+      <li><a href="/#preis">Preise</a></li>
+      <li><a href="/ratgeber/">Ratgeber</a></li>
+      <li><a href="/#fragen">FAQ</a></li>
+      <li><a href="https://app.praxly.at/registrierung?utm_content=datenschutz-sicherheit-nav" class="nav-cta">Kostenlos testen</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="breadcrumb">
+  <a href="https://praxly.at/">Praxly</a>
+  <span>›</span>
+  Start-Paket Praxisgründung
+</div>
+
+<main class="article-wrap">
+
+  <div class="article-meta">
+    <span class="tag">Datenschutz</span>
+    <span class="tag">Sicherheit</span>
+    <span>Stand: Dezember 2026</span>
+  </div>
+
+  <h1>Datenschutz und Sicherheit bei Praxly</h1>
+  <p class="lead">Du arbeitest mit Gesundheitsdaten. Hier steht in einfachen Worten, wo deine Daten liegen, wer sie sehen kann und was passiert, wenn etwas schiefgeht. Auch das, was Praxly noch nicht kann.</p>
+
+  <h2>Wo deine Daten liegen</h2>
+  <ul class="checklist">
+    <li><strong>Datenbank in Frankfurt:</strong> Patient:innen, Termine, Dokumentation und Honorarnoten liegen bei Supabase in einem Rechenzentrum in Frankfurt (EU).</li>
+    <li><strong>App-Server in Frankfurt:</strong> Die Praxly-Anwendung läuft bei Vercel in der Region Frankfurt.</li>
+    <li><strong>E-Mails:</strong> Terminerinnerungen und Bestätigungen verschickt der Dienst Resend aus den USA. Dafür gelten das EU-US Data Privacy Framework und EU-Standardvertragsklauseln. In den Erinnerungen stehen Termin und Praxisangaben, aber keine Diagnosen und keine Behandlungsinhalte.</li>
+    <li><strong>Verschlüsselt:</strong> Jede Verbindung läuft über HTTPS, die Datenbank ist auch im Ruhezustand verschlüsselt.</li>
+  </ul>
+  <p>Die vollständige Liste aller Dienstleister mit Standort steht im Auftragsverarbeitungsvertrag (AVV).</p>
+
+  <h2>Wer deine Daten sieht</h2>
+  <ul class="checklist">
+    <li><strong>Nur deine Praxis:</strong> Jede Praxis sieht ausschließlich ihre eigenen Daten. Das ist direkt in der Datenbank abgesichert (Zeilen-Sicherheit, „Row-Level-Security“), nicht nur in der Oberfläche.</li>
+    <li><strong>Rollen im Team:</strong> Der Empfang sieht Termine und Kontaktdaten, aber keine Behandlungsdokumentation, keine Dokumente und keine Honorarnoten.</li>
+    <li><strong>Nicht das Praxly-Team:</strong> Wir melden uns nie in deinem Konto an. Support läuft schriftlich, du zeigst uns, was nötig ist.</li>
+    <li><strong>Anmeldung:</strong> Passwörter werden nur verschlüsselt (als Hash) gespeichert. Die Zwei-Faktor-Anmeldung mit einer App kannst du in deinem Profil einschalten. Wir empfehlen sie.</li>
+  </ul>
+
+  <h2>Datensicherung</h2>
+  <p>Einmal täglich sichern wir die ganze Datenbank und alle Dateien. Die Sicherung wird schon beim Erstellen mit AES-256 verschlüsselt. Sie liegt 14 Tage auf einem Rechner in Österreich, eine verschlüsselte Kopie zusätzlich im Cloud-Speicher Microsoft OneDrive. Microsoft hat den Schlüssel nicht und kann die Inhalte nicht lesen.</p>
+  <p>Im Notfall stellen wir die Daten in eine neue, gesicherte Umgebung wieder her. Unser Ziel ist ein Werktag, eine Garantie geben wir dafür nicht. <strong>Ehrlich gesagt:</strong> Wir können nur auf die letzte tägliche Sicherung zurückgehen, nicht auf eine beliebige Uhrzeit. Im schlimmsten Fall fehlen die Änderungen seit der letzten Nacht.</p>
+
+  <h2>Deine Daten exportieren</h2>
+  <p>Du kannst deine Daten jederzeit selbst exportieren, unter „Einstellungen → Datensicherung“ (zum Beispiel als CSV, PDF oder ZIP). Nach einer Kündigung hast du noch <strong>30 Tage</strong> Zeit für den Export, danach werden die Daten gelöscht (AGB Punkt 9).</p>
+
+  <h2>Aufbewahren und Löschen</h2>
+  <ul class="checklist">
+    <li><strong>Dokumentation:</strong> 10 Jahre aufbewahren (§ 34 Abs. 3 MTD-Gesetz 2024; Heilmassage § 3 Abs. 3 MMHmG). Praxly verhindert, dass sie vorher gelöscht wird.</li>
+    <li><strong>Honorarnoten:</strong> 7 Jahre (§ 132 BAO), ebenfalls gegen frühes Löschen gesperrt.</li>
+    <li><strong>Löschwunsch einer Patientin:</strong> Du kannst die Kontaktdaten anonymisieren. Dokumentation und Honorarnoten bleiben, solange die Fristen laufen.</li>
+    <li><strong>Ehrlich gesagt:</strong> Nach Ablauf der 10 Jahre müssen die Unterlagen vernichtet werden. Das macht Praxly noch nicht automatisch. Die ersten Fristen laufen frühestens 2036 ab; bis dahin bauen wir das ein. Wenn du ältere Unterlagen übernommen hast, schreib uns, dann klären wir das gemeinsam.</li>
+  </ul>
+
+  <h2>Auftragsverarbeitungsvertrag (AVV)</h2>
+  <p>Weil Praxly Gesundheitsdaten für dich verarbeitet, brauchst du einen AVV nach Art. 28 DSGVO. Du nimmst ihn in der App an, bevor du echte Patientendaten einträgst. Lesen kannst du ihn vorher hier: <a href="https://app.praxly.at/avv">AVV online lesen</a>. Zum Aufheben kannst du die Seite im Browser drucken oder als PDF speichern.</p>
+
+  <h2>Hilfe bei der Datenschutz-Folgenabschätzung</h2>
+  <p>Ob du eine Datenschutz-Folgenabschätzung (DSFA) machen musst, entscheidest du als Praxis. Damit du nicht bei null anfängst, haben wir eine Risikobewertung der Plattform als Muster vorbereitet: Speicherorte, Dienstleister, Risiken und Schutzmaßnahmen. Schreib an <a href="mailto:kontakt@praxly.at?subject=Muster%20DSFA">kontakt@praxly.at</a>, wir schicken sie dir gratis.</p>
+
+  <h2>Wenn doch etwas passiert</h2>
+  <p>Stellen wir eine Datenpanne fest, die deine Praxis betrifft, informieren wir dich <strong>unverzüglich, spätestens innerhalb von 24 Stunden</strong> (AVV Punkt 5.7). Wir sagen dir, was passiert ist, welche Daten betroffen sind und was wir getan haben. Ob du den Vorfall an die Datenschutzbehörde meldest, entscheidest du. Wir unterstützen dich dabei mit allen Angaben.</p>
+
+  <h2>KI-Assistent: nur, wenn du willst</h2>
+  <p>Der KI-Assistent ist ausgeschaltet, bis du ausdrücklich zustimmst. Er läuft bei einem Anbieter in den USA (Groq). Namen, Geburtsdaten und Versicherungsnummern werden vor dem Senden entfernt. Ohne Zustimmung geht nichts dorthin.</p>
+
+  <div class="hinweis">
+    <strong>Fragen zum Datenschutz?</strong>
+    Schreib an <a href="mailto:kontakt@praxly.at">kontakt@praxly.at</a>, wir antworten schriftlich. Die Details stehen im <a href="https://app.praxly.at/avv">AVV</a> und in der <a href="/datenschutz.html">Datenschutzerklärung</a>. Diese Seite ist eine Übersicht und keine Rechtsberatung.
+  </div>
+
+  <div class="hinweis">
+    <strong>Praxly 14 Tage gratis testen</strong>
+    Teste ohne Karte, zuerst mit erfundenen Daten. Danach Einzelpraxis 119 €/Monat, Gemeinschaftspraxis 149 €/Monat. Einrichtung und Datenübernahme gratis.
+    <a href="https://app.praxly.at/registrierung?utm_content=datenschutz-sicherheit" style="display:inline-block;min-height:44px;line-height:44px;font-weight:700">Gratis testen →</a>
+  </div>
+
+</main>
+
+<footer>
+  <div>
+    <a href="https://praxly.at/">Praxly</a>
+    <a href="https://praxly.at/impressum.html">Impressum</a>
+    <a href="https://praxly.at/datenschutz.html">Datenschutz</a>
+    <a href="mailto:kontakt@praxly.at">kontakt@praxly.at</a>
+  </div>
+  <div class="footer-disclaimer">
+    Die Inhalte dieser Seite wurden nach bestem Wissen und Gewissen zusammengestellt, ersetzen jedoch keine Rechtsberatung. Alle Angaben ohne Gewähr. Für verbindliche Auskunft wende dich an ÖGK, PhysioAustria oder einen Rechtsanwalt bzw. Steuerberater. © 2026 Praxly
+  </div>
+</footer>
+
+<script>
+(function () {
+  var b = document.querySelector('.nav-burger'), u = document.getElementById('nav-links');
+  if (!b || !u) return;
+  function setOpen(o) { u.classList.toggle('open', o); b.setAttribute('aria-expanded', o); b.setAttribute('aria-label', o ? 'Menü schließen' : 'Menü öffnen'); b.textContent = o ? '✕' : '☰'; }
+  b.addEventListener('click', function () { setOpen(!u.classList.contains('open')); });
+  u.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+})();
+</script>
+<script src="/herkunft.js" defer></script>
+<script src="/analytics.js" defer></script>
+<script src="/mobil-cta.js" defer></script>
+</body>
+</html>
