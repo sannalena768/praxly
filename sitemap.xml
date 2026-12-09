@@ -150,7 +150,14 @@
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://praxly.at/ratgeber/registrierkasse-beleg-wahltherapeut/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://praxly.at/vorlage-honorarnote/</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
@@ -161,6 +168,8 @@
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://praxly.at/honorarnote-erstellen/</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
