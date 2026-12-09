@@ -12,7 +12,7 @@
   var ende = document.querySelector('.cta-block');
   var endeSichtbar = false;
   if (ende && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (e) { endeSichtbar = e[0].isIntersecting; pruefen(); }).observe(ende);
+    new IntersectionObserver(function (e) { endeSichtbar = e[0].isIntersecting; if (window.scrollY > 700) pruefen(); }).observe(ende);
   }
   function pruefen() {
     var zeigen = window.scrollY > 700 && !endeSichtbar && (window.innerHeight + window.scrollY) < document.documentElement.scrollHeight - 500;
