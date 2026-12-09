@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rückerstattungs-Rechner Wahltherapie: Was zahlt die Kasse zurück? | Praxly</title>
+<meta name="description" content="Gratis-Rechner für Wahltherapeut:innen: Kasse (ÖGK, SVS, BVAEB), Leistung und Honorar wählen und sehen, was Patient:innen ungefähr zurückbekommen. Mit Quellen.">
+<link rel="icon" href="/logo.png">
+<link rel="canonical" href="https://praxly.at/rueckerstattung-rechner/">
+<meta property="og:title" content="Rückerstattungs-Rechner Wahltherapie: Was zahlt die Kasse zurück?">
+<meta property="og:description" content="Gratis-Rechner für Wahltherapeut:innen: Kasse (ÖGK, SVS, BVAEB), Leistung und Honorar wählen und sehen, was Patient:innen ungefähr zurückbekommen. Mit Quellen.">
+<meta property="og:image" content="https://praxly.at/og/og-start.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://praxly.at/rueckerstattung-rechner/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Praxly">
+<meta property="og:locale" content="de_AT">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Rückerstattungs-Rechner für Wahltherapie",
+ "url": "https://praxly.at/rueckerstattung-rechner/",
+ "applicationCategory": "BusinessApplication",
+ "operatingSystem": "Alle (läuft im Browser)",
+ "inLanguage": "de-AT",
+ "isAccessibleForFree": true,
+ "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+ "publisher": { "@type": "Organization", "name": "Praxly", "url": "https://praxly.at", "logo": "https://praxly.at/logo.png" }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Wie viel zahlt die ÖGK bei Wahltherapie zurück?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "80 % des Tarifs, den die ÖGK einer Vertragstherapeut:in für dieselbe Leistung zahlt, nicht 80 % deines Honorars. Für 60 Minuten Physiotherapie (Tarif 76,03 €) sind das ungefähr 60,82 €."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Warum gibt es keine Tarife für Ergotherapie und Logopädie?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Wir haben dafür keine öffentlich zugängliche, aktuelle Tarifliste gefunden. Statt etwas zu schätzen, trägst du den Tarif selbst ein. Du bekommst ihn bei der Kasse oder bei deinem Berufsverband."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Werden meine Eingaben gespeichert?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nein. Der Rechner läuft nur in deinem Browser. Es wird nichts an Praxly geschickt."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  { "@type": "ListItem", "position": 1, "name": "Praxly", "item": "https://praxly.at/" },
+  { "@type": "ListItem", "position": 2, "name": "Ratgeber", "item": "https://praxly.at/ratgeber/" },
+  { "@type": "ListItem", "position": 3, "name": "Rückerstattungs-Rechner", "item": "https://praxly.at/rueckerstattung-rechner/" }
+ ]
+}
+</script>
+<style>
+  .rechner { border: 1px solid #c9d3cc; border-radius: 6px; padding: 1.25rem; background: #FAF9F6; margin: 1.5rem 0; }
+  .feld { margin-bottom: 1.1rem; }
+  .feld label { display: block; font-weight: 600; margin-bottom: 0.3rem; }
+  .feld .hilfe { display: block; font-size: 0.9rem; color: #41524a; margin-bottom: 0.4rem; }
+  .eingabe { display: flex; align-items: center; gap: 0.5rem; }
+  .eingabe input, .eingabe select { width: 100%; max-width: 220px; min-height: 48px; font-size: 1.1rem; padding: 0.5rem 0.75rem; border: 2px solid #8FAE9A; border-radius: 4px; font-family: inherit; color: #16201C; background: #fff; }
+  .eingabe input:focus-visible, .eingabe select:focus-visible { outline: 3px solid #2A8453; outline-offset: 2px; border-color: #2A8453; }
+  .eingabe input[aria-invalid="true"] { border-color: #b42318; }
+  .eingabe select { max-width: 100%; width: 100%; }
+  .einheit { font-weight: 600; color: #41524a; min-width: 2rem; }
+  .fehler { color: #b42318; font-size: 0.95rem; margin-top: 0.3rem; min-height: 1.2em; }
+  .rechnen-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 1.5rem; border: 0; border-radius: 3px; background: #2A8453; color: #fff; font-weight: 700; font-size: 1.0625rem; font-family: inherit; cursor: pointer; }
+  .rechnen-btn:hover { background: #226e45; }
+  .rechnen-btn:focus-visible { outline: 3px solid #16201C; outline-offset: 2px; }
+  .ergebnis { margin-top: 1.25rem; background: #fff; border: 2px solid #2A8453; border-radius: 6px; padding: 1rem 1.25rem; }
+  .ergebnis h2 { margin: 0 0 0.5rem; font-size: 1.15rem; }
+  .ergebnis dl { display: grid; grid-template-columns: 1fr auto; gap: 0.4rem 1rem; margin: 0; }
+  .ergebnis dt { color: #41524a; }
+  .ergebnis dd { margin: 0; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .ergebnis .gross { font-size: 1.35rem; color: #226e45; }
+  @media (max-width: 600px) { .rechnen-btn { width: 100%; } .eingabe input, .eingabe select { max-width: none; } }
+</style>
+<link href="/fonts/fonts.css" rel="stylesheet">
+
+<style>
+  :root {
+    --green: #2ECC71;
+    --green-dark: #157a3f;
+    --green-light: #e8faf1;
+    --green-mid: #a8edca;
+    --ink: #0f1f14;
+    --ink-light: #3d5446;
+    --gray: #f5f7f5;
+    --gray-mid: #e2e8e4;
+    --white: #ffffff;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  img { max-width: 100%; height: auto; display: block; }
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+  body { font-family: var(--font-body); background: var(--white); color: var(--ink); line-height: 1.7; font-size: 1rem; }
+
+  nav { background: var(--white); border-bottom: 1px solid var(--gray-mid); padding: 0 1rem; position: sticky; top: 0; z-index: 100; }
+  .nav-inner { max-width: 960px; margin: 0 auto; height: 60px; display: flex; align-items: center; justify-content: space-between; }
+  .nav-logo { font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; color: var(--ink); text-decoration: none; letter-spacing: -0.5px; }
+  .nav-logo span { color: var(--green-dark); }
+  .nav-cta { background: var(--green-dark); color: var(--white); padding: 0.45rem 1.1rem; border-radius: 8px; font-size: 0.85rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+  .nav-cta:hover { background: #0f5c2e; }
+
+  .breadcrumb { max-width: 760px; margin: 1.5rem auto 0; padding: 0 1rem; font-size: 0.8rem; color: var(--ink-light); }
+  .breadcrumb a { color: var(--green-dark); text-decoration: underline; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .breadcrumb span { margin: 0 0.35rem; }
+
+  .article-wrap { max-width: 760px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+  .article-meta { font-size: 0.8rem; color: var(--ink-light); margin-bottom: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+  .tag { background: var(--green-light); color: var(--green-dark); padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.75rem; font-weight: 500; }
+
+  h1 { font-family: var(--font-display); font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 700; line-height: 1.25; color: var(--ink); margin-bottom: 0.75rem; text-wrap: balance; }
+  .intro { font-size: 1.1rem; color: var(--ink-light); margin-bottom: 2rem; line-height: 1.65; }
+  h2 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--ink); margin: 2.5rem 0 0.75rem; }
+  h3 { font-size: 1rem; font-weight: 600; color: var(--ink); margin: 1.5rem 0 0.4rem; }
+  p { margin-bottom: 1rem; }
+  ul, ol { padding-left: 1.4rem; margin-bottom: 1rem; }
+  li { margin-bottom: 0.4rem; }
+  strong { font-weight: 600; }
+  a { color: var(--green-dark); }
+
+  .hinweis { background: var(--green-light); border-left: 3px solid var(--green-dark); padding: 1rem 1.25rem; border-radius: 0 10px 10px 0; margin: 1.5rem 0; font-size: 0.9rem; }
+  .hinweis strong { display: block; margin-bottom: 0.3rem; color: var(--green-dark); }
+  .warnung { background: #fffbeb; border-left: 3px solid #d97706; padding: 1rem 1.25rem; border-radius: 0 10px 10px 0; margin: 1.5rem 0; font-size: 0.9rem; }
+  .warnung strong { display: block; margin-bottom: 0.3rem; color: #92400e; }
+
+  .checklist { list-style: none; padding-left: 0; margin-bottom: 1.5rem; border: 1px solid var(--gray-mid); border-radius: 12px; overflow: hidden; }
+  .checklist li { padding: 0.85rem 1rem; border-bottom: 1px solid var(--gray-mid); margin: 0; font-size: 0.95rem; }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li:nth-child(even) { background: var(--gray); }
+
+  .quellen { font-size: 0.8rem; color: var(--ink-light); margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--gray-mid); }
+  .quellen li { margin-bottom: 0.3rem; word-break: break-all; }
+
+  .cta-block { background: var(--green-dark); color: var(--white); border-radius: 16px; padding: 2rem 1.5rem; text-align: center; margin: 3rem 0 1rem; }
+  .cta-block h2 { color: var(--white); font-size: 1.4rem; margin: 0 0 0.6rem; }
+  .cta-block p { color: #ffffff; margin: 0 0 1.2rem; font-size: 0.95rem; }
+  .cta-btn { display: inline-block; background: var(--white); color: var(--green-dark); padding: 0.75rem 1.75rem; border-radius: 10px; font-weight: 700; font-size: 0.95rem; text-decoration: none; font-family: var(--font-display); }
+  .cta-btn:hover { background: var(--green-light); }
+  .cta-sub { font-size: 0.8rem !important; color: rgba(255,255,255,0.95) !important; margin-top: 0.6rem !important; }
+
+  footer { background: var(--ink); color: rgba(255,255,255,0.6); padding: 2rem 1rem; font-size: 0.8rem; text-align: center; }
+  footer a { color: rgba(255,255,255,0.7); text-decoration: none; margin: 0 0.5rem; }
+  footer a:hover { color: white; }
+  .footer-disclaimer { max-width: 680px; margin: 0.75rem auto 0; font-size: 0.75rem; color: rgba(255,255,255,0.65); line-height: 1.5; }
+  .nav-logo, .nav-cta { display: inline-flex; align-items: center; min-height: 44px; }
+  .badge { font-size: 0.75rem !important; }
+  .consent input { width: 22px !important; height: 22px !important; }
+  /* Navigation (Desktop + Handy-Burger) */
+  .nav-burger { display: none; background: none; border: 0; font-size: 1.6rem; line-height: 1; color: var(--ink); cursor: pointer; width: 48px; height: 48px; border-radius: 10px; align-items: center; justify-content: center; }
+  .nav-burger:focus-visible { outline: 3px solid var(--green-mid, #2e9e5b); }
+  .nav-links { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 1.25rem; }
+  .nav-links a:not(.nav-cta) { color: var(--ink); text-decoration: none; font-size: 0.92rem; font-weight: 500; display: inline-flex; align-items: center; min-height: 44px; }
+  .nav-links a:not(.nav-cta):hover { color: var(--green-dark); }
+  .article-wrap table { display: block; max-width: 100%; overflow-x: auto; }
+  @media (max-width: 900px) {
+    nav .nav-burger { display: inline-flex; }
+    nav .nav-links { display: none; position: absolute; top: 60px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: #fff; border-bottom: 1px solid var(--gray-mid); padding: 8px 1rem 14px; box-shadow: 0 8px 20px rgba(15,31,20,.08); }
+    nav .nav-links.open { display: flex; }
+    nav .nav-links a:not(.nav-cta) { display: flex; padding: 10px 0; min-height: 48px; }
+    nav .nav-links li:last-child { padding-top: 8px; }
+    nav .nav-links .nav-cta { justify-content: center; width: 100%; box-sizing: border-box; }
+  }
+</style>
+<link rel="stylesheet" href="/css/unterseiten.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="https://praxly.at/" class="nav-logo">prax<span>ly</span></a>
+    <button class="nav-burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav-links">☰</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="/#funktionen">Funktionen</a></li>
+      <li><a href="/#fuer-wen">Für wen</a></li>
+      <li><a href="/#preis">Preise</a></li>
+      <li><a href="/ratgeber/">Ratgeber</a></li>
+      <li><a href="/#fragen">FAQ</a></li>
+      <li><a href="https://app.praxly.at/registrierung?utm_content=rueckerstattung-rechner-nav" class="nav-cta">Kostenlos testen</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="breadcrumb">
+  <a href="https://praxly.at/">Praxly</a>
+  <span>›</span>
+  <a href="/ratgeber/">Ratgeber</a>
+  <span>›</span>
+  Rückerstattungs-Rechner
+</div>
+
+<main class="article-wrap">
+
+  <div class="article-meta">
+    <span class="tag">Werkzeug</span>
+    <span class="tag">Kostenerstattung</span>
+    <span>Stand: 9. Dezember 2026</span>
+  </div>
+
+  <h1>Rückerstattungs-Rechner: Wie viel bekommen deine Patient:innen von der Kasse zurück?</h1>
+
+  <p class="intro">
+    Deine Patient:innen fragen, was sie bei dir als Wahltherapeut:in selbst zahlen? Wähle die Kasse und die Leistung und gib dein Honorar ein. Der Rechner schätzt, was die Kasse ungefähr zurückzahlt und was bei deinen Patient:innen bleibt. Gratis, ohne Anmeldung, nichts wird gespeichert.
+  </p>
+
+  <div class="warnung">
+    <strong>Nur eine Schätzung</strong>
+    Die Kassen entscheiden selbst über die Erstattung. Selbstbehalte, Bewilligungen und Sonderregeln können den Betrag ändern. Der Rechner nutzt nur öffentlich belegte Tarife und Regeln (Quellen unten). Wo kein Tarif belegt ist, trägst du ihn selbst ein. Keine Rechtsberatung, ohne Gewähr.
+  </div>
+
+  <form class="rechner" id="rechner" novalidate>
+    <div class="feld">
+      <label for="kasse">Krankenversicherung der Patient:in</label>
+      <div class="eingabe"><select id="kasse" name="kasse">
+        <option value="oegk">ÖGK (Österreichische Gesundheitskasse)</option>
+        <option value="svs">SVS (Selbständige, Bäuerinnen und Bauern)</option>
+        <option value="bvaeb">BVAEB (öffentlich Bedienstete, Eisenbahn, Bergbau)</option>
+      </select></div>
+    </div>
+    <div class="feld" id="feld-sb">
+      <label for="sb">Selbstbehalt bei der SVS</label>
+      <span class="hilfe" id="sb-hilfe">20 % ist der Normalfall bei Gewerbetreibenden und Neuen Selbständigen. Mit dem Programm „Selbständig Gesund“ sind es 10 %. Für Bäuerinnen und Bauern gelten andere Regeln.</span>
+      <div class="eingabe"><select id="sb" name="sb" aria-describedby="sb-hilfe">
+        <option value="20">20 % (Normalfall)</option>
+        <option value="10">10 % (Selbständig Gesund)</option>
+        <option value="0">0 % (befreit)</option>
+      </select></div>
+    </div>
+    <div class="feld">
+      <label for="leistung">Leistung</label>
+      <span class="hilfe" id="leistung-hilfe">Für Ergotherapie, Logopädie und weitere Leistungen findest du keinen öffentlichen Tarif. Wähle dann „Eigener Kassentarif“.</span>
+      <div class="eingabe"><select id="leistung" name="leistung" aria-describedby="leistung-hilfe"></select></div>
+    </div>
+    <div class="feld">
+      <label for="tarif">Kassentarif pro Einheit</label>
+      <span class="hilfe" id="tarif-hilfe">Wird bei belegten Tarifen automatisch eingetragen. Den Tarif für andere Leistungen erfährst du bei der Kasse oder deinem Berufsverband.</span>
+      <div class="eingabe"><input id="tarif" name="tarif" type="number" inputmode="decimal" min="0" max="500" step="0.01" aria-describedby="tarif-hilfe tarif-fehler tarif-quelle"><span class="einheit" aria-hidden="true">€</span></div>
+      <div class="hilfe" id="tarif-quelle"></div>
+      <div class="fehler" id="tarif-fehler" aria-live="polite"></div>
+    </div>
+    <div class="feld">
+      <label for="honorar">Dein Honorar pro Einheit</label>
+      <span class="hilfe" id="honorar-hilfe">Was deine Patient:innen bei dir für eine Einheit zahlen.</span>
+      <div class="eingabe"><input id="honorar" name="honorar" type="number" inputmode="decimal" min="0" max="1000" step="0.5" value="90" aria-describedby="honorar-hilfe honorar-fehler"><span class="einheit" aria-hidden="true">€</span></div>
+      <div class="fehler" id="honorar-fehler" aria-live="polite"></div>
+    </div>
+    <div class="feld">
+      <label for="anzahl">Anzahl der Einheiten</label>
+      <span class="hilfe" id="anzahl-hilfe">Zum Beispiel 10 Einheiten laut Verordnung.</span>
+      <div class="eingabe"><input id="anzahl" name="anzahl" type="number" inputmode="numeric" min="1" max="100" step="1" value="10" aria-describedby="anzahl-hilfe anzahl-fehler"></div>
+      <div class="fehler" id="anzahl-fehler" aria-live="polite"></div>
+    </div>
+
+    <button type="submit" class="rechnen-btn">Jetzt berechnen</button>
+
+    <div class="ergebnis" id="ergebnis" aria-live="polite" aria-atomic="true">
+      <h2>Ungefähres Ergebnis</h2>
+      <dl>
+        <dt>Patient:in zahlt dir</dt><dd id="out-gesamt">–</dd>
+        <dt>Kasse erstattet ungefähr</dt><dd id="out-erstattung" class="gross">–</dd>
+        <dt>Bleibt bei der Patient:in</dt><dd id="out-eigen" class="gross">–</dd>
+      </dl>
+      <p class="hilfe" id="out-regel" style="margin:0.75rem 0 0"></p>
+    </div>
+  </form>
+
+  <h2>So rechnet der Rechner</h2>
+  <ul>
+    <li><strong>ÖGK:</strong> 80 % des Tarifs, den die ÖGK einer Vertragsphysiotherapeut:in für dieselbe Leistung zahlt. Öffentlich belegt ist der Tarif für 60 Minuten Physiotherapie (Position PT03): 76,03 €. Laut Physio Austria gelten die Tarife aus 2025 bis Ende 2028 unverändert. Die Kasse erstattet dafür also ungefähr 60,82 €.</li>
+    <li><strong>SVS:</strong> Kassentarif minus Selbstbehalt (meist 20 %), höchstens aber 80 % der tatsächlichen Kosten. Die Tarife für Wahltherapeut:innen gelten ab 1. Jänner 2025 und stehen in der SVS-Tarifliste Physiotherapie.</li>
+    <li><strong>BVAEB:</strong> Vertragstarif minus Behandlungsbeitrag. Der Behandlungsbeitrag beträgt laut BVAEB grundsätzlich 20 %. Ob er bei Wahlbehandlung gilt, erfragst du bei der BVAEB. Einen öffentlichen Tarif haben wir nicht gefunden, den trägst du selbst ein.</li>
+  </ul>
+  <p>Beispiel ÖGK: 10 Einheiten zu 60 Minuten, dein Honorar 90 €. Deine Patient:in zahlt 900 €, die ÖGK erstattet ungefähr 608,20 €, 291,80 € bleiben bei ihr.</p>
+
+  <h2>Damit die Erstattung klappt</h2>
+  <ul>
+    <li><strong>Ärztliche Verordnung</strong> vor der ersten Einheit. Bei der SVS braucht Physiotherapie ab der 11. Sitzung zusätzlich eine Bewilligung. Bei der ÖGK ist die Bewilligungspflicht laut Physio Austria bis 30. Juni 2027 ausgesetzt.</li>
+    <li><strong>Vollständige, bezahlte Honorarnote:</strong> Die ÖGK nennt Name, Geburtsdatum und Sozialversicherungsnummer der Patient:in, Diagnose, jedes Behandlungsdatum mit Dauer, deinen Stempel und den Zahlungsnachweis. Alle Angaben stehen im Ratgeber <a href="/ratgeber/honorarnote-kostenrueckerstattung/">Honorarnote und Kostenrückerstattung</a>.</li>
+    <li><strong>Einreichen</strong> erledigen die Patient:innen selbst, bei SVS und BVAEB innerhalb von 42 Monaten. Mehr dazu: <a href="/ratgeber/kostenerstattung-bvaeb-svs-wahltherapie/">Kostenerstattung bei BVAEB und SVS</a>.</li>
+  </ul>
+
+  <h2>Häufige Fragen</h2>
+  <h3>Wie viel zahlt die ÖGK bei Wahltherapie zurück?</h3>
+  <p>80 % des Tarifs, den die ÖGK einer Vertragstherapeut:in für dieselbe Leistung zahlt, nicht 80 % deines Honorars. Für 60 Minuten Physiotherapie (Tarif 76,03 €) sind das ungefähr 60,82 €.</p>
+  <h3>Warum gibt es keine Tarife für Ergotherapie und Logopädie?</h3>
+  <p>Wir haben dafür keine öffentlich zugängliche, aktuelle Tarifliste gefunden. Statt etwas zu schätzen, trägst du den Tarif selbst ein. Du bekommst ihn bei der Kasse oder bei deinem Berufsverband.</p>
+  <h3>Werden meine Eingaben gespeichert?</h3>
+  <p>Nein. Der Rechner läuft nur in deinem Browser. Es wird nichts an Praxly geschickt.</p>
+
+  <div class="cta-block">
+    <h2>Honorarnoten, die bei der Kasse durchgehen</h2>
+    <p>Praxly setzt Behandlungsdaten, Dauer, Diagnose, deine Praxisdaten und den Zahlungsvermerk automatisch auf die Honorarnote und legt eine Einreich-Anleitung für deine Patient:innen bei. 14 Tage kostenlos testen.</p>
+    <a href="https://app.praxly.at/registrierung?utm_content=rueckerstattung-rechner" class="cta-btn">Kostenlos 14 Tage testen</a>
+    <p class="cta-sub">Keine Kreditkarte nötig · monatlich kündbar · Praxly reicht nichts bei der Kasse ein</p>
+  </div>
+
+  <p>Lieber zuerst abhaken? Die <a href="/checkliste-honorarnote/">Gratis-Checkliste Honorarnote</a> zeigt alle Angaben auf zwei Seiten.</p>
+
+  <h2>Quellen</h2>
+  <ol class="quellen">
+    <li id="q1">Physio Austria, FAQs zur Versorgungswirksamkeitspauschale (Tarif PT03 60 Minuten 76,03 €, Tarife 2025 bis Ende 2028 unverändert), Februar 2026: <a href="https://www.physioaustria.at/sites/default/files/2026-02/Physio%20Austria%20FAQs_Versorgungswirksamkeitspauschale.pdf" rel="noopener">physioaustria.at</a>, abgerufen am 9.12.2026</li>
+    <li id="q2">ÖGK, Physiotherapie (Kostenerstattung 80 % des Vertragstarifs, Unterlagen): <a href="https://www.gesundheitskasse.at/cdscontent/?contentid=10007.870431&amp;portal=oegkportal" rel="noopener">gesundheitskasse.at</a></li>
+    <li id="q3">SVS, Tarife Physiotherapie Wahlpartner ab 01.01.2025 („abzüglich des jeweiligen zur Anwendung kommenden Kostenanteils“): <a href="https://www.physioaustria.at/sites/default/files/collection_files/2025_SVS_Wahlbereich_Basistarif_PhysiotherapeutInnen%20ab%2001.01.2025_WP_0.pdf" rel="noopener">physioaustria.at</a>, abgerufen am 9.12.2026</li>
+    <li id="q4">SVS, Arztwahl und Kostenerstattung (höchstens 80 % der Kosten, Selbstbehalt 20 %, Selbständig Gesund 10 %): <a href="https://www.svs.at/cdscontent/?contentid=10007.816743" rel="noopener">svs.at</a></li>
+    <li id="q5">BVAEB, Kostenerstattung bei Wahlbehandlung und Behandlungsbeitrag: <a href="https://www.bvaeb.at/cdscontent/?contentid=10007.840464" rel="noopener">bvaeb.at</a></li>
+    <li id="q6">Physio Austria, Patient:inneninformation Verordnung, Behandlung, Kosten (Bewilligung): <a href="https://www.physioaustria.at/sites/default/files/materials/100x210_Leporello_PhysioAustria_Verordnung-Behandlung-Kosten_final.pdf" rel="noopener">physioaustria.at</a></li>
+  </ol>
+</main>
+
+<script>
+(function () {
+  var form = document.getElementById('rechner');
+  if (!form) return;
+  // Nur öffentlich belegte Tarife (Quellen auf der Seite). null = selbst eintragen.
+  var Q_OEGK = 'Tarif laut Physio Austria (Februar 2026), gilt bis Ende 2028.';
+  var Q_SVS = 'Tarif laut SVS-Tarifliste Wahlpartner, ab 1. Jänner 2025.';
+  var LEISTUNGEN = {
+    oegk: [
+      { name: 'Physiotherapie 60 Minuten (PT03)', tarif: 76.03, quelle: Q_OEGK },
+      { name: 'Eigener Kassentarif (z. B. 30 oder 45 Minuten, Ergo, Logo)', tarif: null }
+    ],
+    svs: [
+      { name: 'Physiotherapie 30 Minuten (PT01)', tarif: 33.65, quelle: Q_SVS },
+      { name: 'Physiotherapie 45 Minuten (PT02)', tarif: 50.47, quelle: Q_SVS },
+      { name: 'Physiotherapie 60 Minuten (PT03)', tarif: 67.29, quelle: Q_SVS },
+      { name: 'Lymphdrainage 30 Minuten (PT53)', tarif: 30.41, quelle: Q_SVS },
+      { name: 'Lymphdrainage 45 Minuten (PT54)', tarif: 45.60, quelle: Q_SVS },
+      { name: 'Lymphdrainage 60 Minuten (PT55)', tarif: 60.81, quelle: Q_SVS },
+      { name: 'Eigener Kassentarif (z. B. Ergo, Logo)', tarif: null }
+    ],
+    bvaeb: [
+      { name: 'Eigener Kassentarif (bei der BVAEB erfragen)', tarif: null }
+    ]
+  };
+  var el = function (id) { return document.getElementById(id); };
+  var eur = new Intl.NumberFormat('de-AT', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function leistungenFuellen() {
+    var k = el('kasse').value, sel = el('leistung');
+    sel.innerHTML = '';
+    LEISTUNGEN[k].forEach(function (l, i) { var o = document.createElement('option'); o.value = i; o.textContent = l.name; sel.appendChild(o); });
+    el('feld-sb').hidden = k !== 'svs';
+    tarifSetzen();
+  }
+  function tarifSetzen() {
+    var l = LEISTUNGEN[el('kasse').value][Number(el('leistung').value) || 0];
+    el('tarif').value = l.tarif === null ? '' : l.tarif.toFixed(2);
+    el('tarif-quelle').textContent = l.tarif === null ? 'Bitte den Tarif selbst eintragen.' : l.quelle;
+  }
+  function lesen(id, min, max, name) {
+    var roh = String(el(id).value).trim().replace(',', '.');
+    var v = roh === '' ? NaN : Number(roh), f = '';
+    if (roh === '' && id === 'tarif') f = '';
+    else if (!isFinite(v)) f = 'Bitte eine Zahl eingeben.';
+    else if (v < min || v > max) f = name + ' muss zwischen ' + min + ' und ' + max + ' liegen.';
+    el(id + '-fehler').textContent = f;
+    el(id).setAttribute('aria-invalid', f ? 'true' : 'false');
+    return (f || !isFinite(v)) ? null : v;
+  }
+  function rechnen() {
+    var k = el('kasse').value;
+    var tarif = lesen('tarif', 0, 500, 'Der Kassentarif');
+    var honorar = lesen('honorar', 0, 1000, 'Das Honorar');
+    var anzahl = lesen('anzahl', 1, 100, 'Die Anzahl');
+    var g = el('out-gesamt'), e = el('out-erstattung'), r = el('out-eigen'), t = el('out-regel');
+    if (tarif === null || honorar === null || anzahl === null) { g.textContent = e.textContent = r.textContent = '–'; t.textContent = ''; return; }
+    var proEinheit, regel;
+    if (k === 'oegk') { proEinheit = tarif * 0.8; regel = 'ÖGK: 80 % des Vertragstarifs.'; }
+    else if (k === 'svs') {
+      var sb = Number(el('sb').value) / 100;
+      proEinheit = Math.min(tarif * (1 - sb), honorar * 0.8);
+      regel = 'SVS: Tarif minus ' + el('sb').value + ' % Selbstbehalt, höchstens 80 % deines Honorars.';
+    } else { proEinheit = tarif * 0.8; regel = 'BVAEB: Tarif minus 20 % Behandlungsbeitrag (grundsätzlicher Satz, bei der BVAEB bestätigen lassen).'; }
+    var gesamt = Math.round(honorar * anzahl * 100) / 100;
+    var erst = Math.round(proEinheit * 100) / 100 * anzahl;
+    erst = Math.round(erst * 100) / 100;
+    if (erst > gesamt) { erst = gesamt; regel += ' Mehr als bezahlt wurde, rechnen wir nicht.'; }
+    g.textContent = eur.format(gesamt);
+    e.textContent = eur.format(erst);
+    r.textContent = eur.format(Math.round((gesamt - erst) * 100) / 100);
+    t.textContent = regel + ' Schätzung ohne Gewähr.';
+  }
+  el('kasse').addEventListener('change', function () { leistungenFuellen(); rechnen(); });
+  el('leistung').addEventListener('change', function () { tarifSetzen(); rechnen(); });
+  form.addEventListener('submit', function (ev) { ev.preventDefault(); rechnen(); });
+  form.addEventListener('input', rechnen);
+  leistungenFuellen();
+  rechnen();
+})();
+</script>
+
+
+<footer>
+  <div>
+    <a href="https://praxly.at/">Praxly</a>
+    <a href="https://praxly.at/impressum.html">Impressum</a>
+    <a href="https://praxly.at/datenschutz.html">Datenschutz</a>
+    <a href="mailto:kontakt@praxly.at">kontakt@praxly.at</a>
+  </div>
+  <div class="footer-disclaimer">
+    Die Inhalte dieser Seite wurden nach bestem Wissen und Gewissen zusammengestellt, ersetzen jedoch keine Rechtsberatung. Alle Angaben ohne Gewähr. Für verbindliche Auskunft wende dich an ÖGK, PhysioAustria oder einen Rechtsanwalt bzw. Steuerberater. © 2026 Praxly
+  </div>
+</footer>
+
+<script>
+(function () {
+  var b = document.querySelector('.nav-burger'), u = document.getElementById('nav-links');
+  if (!b || !u) return;
+  function setOpen(o) { u.classList.toggle('open', o); b.setAttribute('aria-expanded', o); b.setAttribute('aria-label', o ? 'Menü schließen' : 'Menü öffnen'); b.textContent = o ? '✕' : '☰'; }
+  b.addEventListener('click', function () { setOpen(!u.classList.contains('open')); });
+  u.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+})();
+</script>
+<script src="/herkunft.js" defer></script>
+<script src="/analytics.js" defer></script>
+<script src="/mobil-cta.js" defer></script>
+</body>
+</html>
