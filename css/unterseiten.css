@@ -48,3 +48,4 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 0.25re
 /* Tastatur-Bedienung: deutlich sichtbarer Fokus (wie Startseite) */
 :focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:2px}
 footer :focus-visible,.cta-block :focus-visible{outline-color:#fff}
+.mitte-cta a{display:inline-block;min-height:44px;line-height:44px;font-weight:700}
