@@ -310,6 +310,7 @@
   .sicher li::before{content:"";position:absolute;left:2px;top:.5em;width:9px;height:5px;border-left:2px solid var(--akzent);border-bottom:2px solid var(--akzent);transform:rotate(-45deg)}
   .dark .sicher{color:#d6e2db}
   .dark .sicher li::before{border-color:#fff}
+  [hidden]{display:none!important}
   .mehr{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-weight:600}
   .sicher .woche{color:inherit;text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:10px 0;margin:-10px 0}
 
@@ -484,12 +485,14 @@
         <li>Monatlich kündbar</li>
         <li><a href="#umstieg" class="woche">Wir richten deine erste Woche gratis ein</a></li>
       </ul>
+      <!-- Tour-Link: vorbereitet, freischalten durch Entfernen von "hidden" (erst nach OK der Leitung) -->
+      <a class="mehr tour-link" href="https://app.praxly.at/demo/tour?utm_content=startseite-hero" hidden>Tour ansehen, ohne Anmeldung</a>
       <a class="mehr nur-gross" href="#so-laeuft-der-test">So läuft der Test in 3 Schritten</a>
       <a class="mehr" href="#gruenden" style="display:flex;margin-top:0">Gerade in der Gründung? Zum Gratis-Leitfaden</a>
     </div>
   </div>
   <figure class="hero-fig">
-    <div class="frame fenster"><div class="fenster-bar" aria-hidden="true"><i></i><i></i><i></i><span>Praxly · Termine</span></div><div class="bild weiter b-hero"><picture><source media="(max-width:899px)" type="image/webp" srcset="bilder/kalender-woche-handy.webp" width="740" height="862"><source media="(max-width:899px)" srcset="bilder/kalender-woche-handy.jpg" width="740" height="862"><source type="image/webp" srcset="bilder/kalender-woche.webp" width="1400" height="1050"><img src="bilder/kalender-woche.jpg" width="1400" height="1050" fetchpriority="high" decoding="async" alt="Praxly Wochenkalender von Montag bis Sonntag mit farbigen Terminen von drei Therapeut:innen. Beispieldaten mit erfundenen Namen."></picture></div></div>
+    <div class="frame fenster"><div class="fenster-bar" aria-hidden="true"><i></i><i></i><i></i><span>Praxly · Termine</span></div><div class="bild weiter b-hero"><picture><source media="(max-width:899px)" type="image/webp" srcset="bilder/kalender-woche-handy-400.webp 400w, bilder/kalender-woche-handy.webp 740w" sizes="92vw" width="740" height="862"><source media="(max-width:899px)" srcset="bilder/kalender-woche-handy.jpg" width="740" height="862"><source type="image/webp" srcset="bilder/kalender-woche.webp" width="1400" height="1050"><img src="bilder/kalender-woche.jpg" width="1400" height="1050" fetchpriority="high" decoding="async" alt="Praxly Wochenkalender von Montag bis Sonntag mit farbigen Terminen von drei Therapeut:innen. Beispieldaten mit erfundenen Namen."></picture></div></div>
     <figcaption>Der Wochenkalender: Die Farben zeigen die Therapeut:innen. (Beispieldaten)</figcaption>
   </figure>
 </div>
@@ -513,7 +516,7 @@
         <p>Wochenansicht, Einzel- und Serientermine mit Konfliktprüfung und Online-Buchung für deine Patient:innen. Alles in einem Kalender, auch am Handy.</p>
       </div>
       <figure class="shot">
-        <div class="buehne dunkel"><div class="handy"><div class="bild"><picture><source type="image/webp" srcset="bilder/handy-kalender.webp" width="600" height="1298"><img src="bilder/handy-kalender.jpg" width="600" height="1298" loading="lazy" decoding="async" alt="Praxly Tagesplan am Handy für einen Mittwoch mit vier farbigen Terminen und dem Knopf für einen neuen Termin. Beispieldaten mit erfundenen Namen."></picture><svg class="marke" viewBox="0 0 600 1298" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect x="15" y="273" width="160" height="88" rx="22"/></svg></div></div></div>
+        <div class="buehne dunkel"><div class="handy"><div class="bild"><picture><source type="image/webp" srcset="bilder/handy-kalender-400.webp 400w, bilder/handy-kalender.webp 600w" sizes="(max-width:899px) 80vw, 280px" width="600" height="1298"><img src="bilder/handy-kalender.jpg" width="600" height="1298" loading="lazy" decoding="async" alt="Praxly Tagesplan am Handy für einen Mittwoch mit vier farbigen Terminen und dem Knopf für einen neuen Termin. Beispieldaten mit erfundenen Namen."></picture><svg class="marke" viewBox="0 0 600 1298" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect x="15" y="273" width="160" height="88" rx="22"/></svg></div></div></div>
         <figcaption>Der Tagesplan am Handy. Markiert: der Knopf für einen neuen Termin. (Beispieldaten)</figcaption>
       </figure>
     </div>
@@ -524,7 +527,7 @@
         <p>Patient:innen mit Kontaktdaten und kompletter Terminhistorie, Behandlungsdokumentation mit fertigen Vorlagen und ein digitaler Anamnesebogen per Link. Die Vorlagen sind derzeit auf Physiotherapie ausgerichtet.</p>
       </div>
       <figure class="shot">
-        <div class="buehne"><div class="fenster"><div class="fenster-bar" aria-hidden="true"><i></i><i></i><i></i><span>Praxly · Patientenakte</span></div><div class="bild b-akte rand"><picture><source media="(max-width:899px)" type="image/webp" srcset="bilder/patientenakte-handy.webp" width="700" height="800"><source media="(max-width:899px)" srcset="bilder/patientenakte-handy.jpg" width="700" height="800"><source type="image/webp" srcset="bilder/patientenakte.webp" width="1200" height="900"><img src="bilder/patientenakte.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="Praxly Patientenakte mit nächstem Termin, letzter Behandlung, Anzahl der Termine und letzter Honorarnote. Beispieldaten mit erfundenem Namen."></picture><svg class="marke nur-d" viewBox="0 0 1200 900" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect x="54" y="571" width="544" height="151" rx="22"/></svg><svg class="marke nur-h" viewBox="0 0 700 800" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect x="10" y="420" width="666" height="190" rx="22"/></svg></div></div></div>
+        <div class="buehne"><div class="fenster"><div class="fenster-bar" aria-hidden="true"><i></i><i></i><i></i><span>Praxly · Patientenakte</span></div><div class="bild b-akte rand"><picture><source media="(max-width:899px)" type="image/webp" srcset="bilder/patientenakte-handy-400.webp 400w, bilder/patientenakte-handy.webp 700w" sizes="92vw" width="700" height="800"><source media="(max-width:899px)" srcset="bilder/patientenakte-handy.jpg" width="700" height="800"><source type="image/webp" srcset="bilder/patientenakte.webp" width="1200" height="900"><img src="bilder/patientenakte.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="Praxly Patientenakte mit nächstem Termin, letzter Behandlung, Anzahl der Termine und letzter Honorarnote. Beispieldaten mit erfundenem Namen."></picture><svg class="marke nur-d" viewBox="0 0 1200 900" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect x="54" y="571" width="544" height="151" rx="22"/></svg><svg class="marke nur-h" viewBox="0 0 700 800" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect x="10" y="420" width="666" height="190" rx="22"/></svg></div></div></div>
         <figcaption>Die Patientenakte. Markiert: der nächste Termin. (Beispieldaten)</figcaption>
       </figure>
     </div>
@@ -535,7 +538,7 @@
         <p>Mit allen Angaben für die Kostenerstattung, als PDF. Deine Patient:innen reichen sie selbst bei ihrer Krankenversicherung ein.</p>
       </div>
       <figure class="shot">
-        <div class="buehne"><div class="blatt"><div class="bild"><picture><source type="image/webp" srcset="bilder/honorarnote.webp" width="1000" height="900"><img src="bilder/honorarnote.jpg" width="1000" height="900" loading="lazy" decoding="async" alt="Ausschnitt einer Praxly Honorarnote als PDF mit zwei Leistungen, Datum, Einzelpreisen und Gesamtbetrag. Beispieldaten mit erfundenem Namen."></picture><svg class="marke" viewBox="0 0 1000 900" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect x="497" y="772" width="449" height="82" rx="14"/></svg></div></div></div>
+        <div class="buehne"><div class="blatt"><div class="bild"><picture><source type="image/webp" srcset="bilder/honorarnote-400.webp 400w, bilder/honorarnote.webp 1000w" sizes="(max-width:899px) 92vw, 380px" width="1000" height="900"><img src="bilder/honorarnote.jpg" width="1000" height="900" loading="lazy" decoding="async" alt="Ausschnitt einer Praxly Honorarnote als PDF mit zwei Leistungen, Datum, Einzelpreisen und Gesamtbetrag. Beispieldaten mit erfundenem Namen."></picture><svg class="marke" viewBox="0 0 1000 900" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect x="497" y="772" width="449" height="82" rx="14"/></svg></div></div></div>
         <figcaption>Die Honorarnote als PDF (Ausschnitt). Markiert: der Gesamtbetrag. (Beispieldaten)</figcaption>
       </figure>
     </div>
@@ -614,6 +617,8 @@
         <p class="pt">Oder jährlich zahlen und 2 Monate sparen: 1.190 € (Einzelpraxis) bzw. 1.490 € (Gemeinschaftspraxis) für 12 Monate. Danach läuft es als Monatsabo weiter.</p>
         <a href="https://app.praxly.at/registrierung?utm_content=startseite-preis" class="btn btn-test">14 Tage kostenlos testen</a>
         <p class="micro">Ohne Karte. Kein Abo startet von selbst: Willst du nach 14 Tagen weitermachen, wählst du deinen Tarif in der App. <a href="/so-laeuft-der-test/">So läuft der Test</a></p>
+        <!-- Tour-Link Preise: vorbereitet, freischalten durch Entfernen von "hidden" -->
+        <p class="micro tour-link" hidden><a href="https://app.praxly.at/demo/tour?utm_content=startseite-preis">Tour ansehen, ohne Anmeldung</a></p>
       </div>
       <ul class="liste">
         <li>Termine und Kalender</li>
