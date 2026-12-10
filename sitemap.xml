@@ -380,6 +380,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://praxly.at/hilfe/handy-schnellstart/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://praxly.at/hilfe/erste-schritte/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
