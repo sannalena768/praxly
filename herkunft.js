@@ -18,16 +18,19 @@
   /* Empfehlung (11.12.2026): praxly.at/?ref=<code> oder ?empfehlung=<code> (10 Zeichen a-z/0-9) an die App-Links weitergeben. */
   var EMPF = /^[a-z0-9]{10}$/;
   var empf = [p.get('empfehlung'), p.get('ref')].map(function (v) { return String(v || '').trim().toLowerCase(); }).filter(function (v) { return EMPF.test(v); })[0] || null;
+  /* Ergänzt eine App-Adresse um utm_* und Empfehlung; auch für später gebaute Links (mobil-cta.js). */
+  function ergaenzen(href) {
+    try {
+      var u = new URL(href);
+      KEYS.forEach(function (k) { if (utm[k] && !u.searchParams.has(k)) u.searchParams.set(k, utm[k]); });
+      if (empf && !u.searchParams.has('empfehlung') && !u.searchParams.has('ref')) u.searchParams.set('empfehlung', empf);
+      return u.toString();
+    } catch (e) { return href; }
+  }
+  window.praxlyLinkErgaenzen = ergaenzen;
   function anhaengen() {
     var links = document.querySelectorAll('a[href^="https://app.praxly.at/"]');
-    for (var i = 0; i < links.length; i++) {
-      try {
-        var u = new URL(links[i].href);
-        KEYS.forEach(function (k) { if (utm[k] && !u.searchParams.has(k)) u.searchParams.set(k, utm[k]); });
-        if (empf && !u.searchParams.has('empfehlung') && !u.searchParams.has('ref')) u.searchParams.set('empfehlung', empf);
-        links[i].href = u.toString();
-      } catch (e) {}
-    }
+    for (var i = 0; i < links.length; i++) links[i].href = ergaenzen(links[i].href);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', anhaengen); else anhaengen();
 })();
