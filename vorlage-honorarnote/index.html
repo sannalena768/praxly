@@ -340,7 +340,7 @@
     e.preventDefault();
     var email = f.email.value.trim(), vorname = f.vorname.value.trim();
     if (!vorname) { show('err', 'Bitte gib deinen Vornamen ein.'); f.vorname.focus(); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { show('err', 'Bitte gib eine gültige E-Mail-Adresse ein.'); f.email.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { show('err', 'Bitte gib eine gültige E-Mail-Adresse ein.'); f.email.focus(); return; }
     var btn = f.querySelector('button'); btn.disabled = true; btn.textContent = 'Wird gesendet …';
     fetch('https://app.praxly.at/api/checkliste', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
