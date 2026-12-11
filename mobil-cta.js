@@ -6,7 +6,8 @@
   if (!window.matchMedia || !window.matchMedia('(max-width: 720px)').matches) return;
   var bar = null, endeSichtbar = false, geplant = false;
   function bauen() {
-    if (document.getElementById('mobile-cta')) return false;
+    // 11.12.: prüft die eigene ID (vorher Tippfehler „mobile-cta“) und einen eigenen Seiten-Balken (.mobile-cta wie auf der Startseite)
+    if (document.getElementById('mobil-cta') || document.querySelector('.mobile-cta')) return false;
     var seite = location.pathname.replace(/^\/+|\/+$/g, '').replace(/\//g, '-') || 'startseite';
     // 11.12.: Beruf aus der Adresse mitgeben, dann ist er in der Registrierung schon gewählt (nur eindeutige Seiten)
     var p = seite.toLowerCase(), treffer = [];
