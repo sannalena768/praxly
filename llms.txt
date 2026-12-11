@@ -1,0 +1,34 @@
+# Praxly
+
+> Praxly ist eine Praxissoftware für Wahltherapeut:innen in Österreich: Physiotherapie, Ergotherapie, Logopädie, Heilmassage und Osteopathie. Gemacht für Einzelpraxen und kleine Praxen mit 1 bis 5 Therapeut:innen. Termine, Online-Buchung, Terminerinnerungen per E-Mail, Dokumentation und Honorarnoten an einem Ort. Daten in der EU.
+
+## Fakten
+- Anbieter: Praxly, Österreich. Kontakt: kontakt@praxly.at
+- Preise: Einzelpraxis 119 € pro Monat, Gemeinschaftspraxis (2 bis 5 Therapeut:innen) 149 € pro Monat, monatlich kündbar. Jahresabo mit 2 Monaten gratis (1.190 € bzw. 1.490 €).
+- Test: 14 Tage gratis, ohne Kreditkarte. Einrichtung und Datenübernahme gratis.
+- Terminerinnerungen gehen per E-Mail (keine SMS).
+- Läuft im Browser am PC, Tablet und Handy. Keine Installation.
+- Honorarnoten als PDF, passend für die Kostenrückerstattung bei ÖGK, SVS und BVAEB.
+
+## Wichtige Seiten
+- [Startseite](https://praxly.at/): Funktionen, Preise, häufige Fragen
+- [Preise](https://praxly.at/preise/)
+- [Praxissoftware-Vergleich](https://praxly.at/praxissoftware-vergleich/)
+- [So läuft der Test](https://praxly.at/so-laeuft-der-test/)
+- [Neu in Praxly](https://praxly.at/neu-in-praxly/)
+- [Für Physiotherapie](https://praxly.at/fuer-physiotherapie/)
+- [Für Ergotherapie](https://praxly.at/fuer-ergotherapie/)
+- [Für Logopädie](https://praxly.at/fuer-logopaedie/)
+- [Für Heilmassage](https://praxly.at/fuer-heilmassage/)
+- [Für Osteopathie](https://praxly.at/fuer-osteopathie/)
+- [Umstieg von Treatsoft](https://praxly.at/umstieg-von-treatsoft/)
+- [Umstieg von Synaptos](https://praxly.at/umstieg-von-synaptos/)
+- [Praxis gründen](https://praxly.at/gruenden/)
+- [Datenschutz und Sicherheit](https://praxly.at/datenschutz-sicherheit/)
+
+## Ratgeber und Vorlagen
+- [Ratgeber-Übersicht](https://praxly.at/ratgeber/)
+- [Honorarnote Vorlage](https://praxly.at/vorlage-honorarnote/)
+- [Einnahmen-Ausgaben-Rechnung: Excel-Vorlage](https://praxly.at/vorlage-einnahmen-ausgaben/)
+- [No-Show-Rechner](https://praxly.at/no-show-rechner/)
+- [Rückerstattungs-Rechner](https://praxly.at/rueckerstattung-rechner/)
