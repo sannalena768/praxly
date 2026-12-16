@@ -21,6 +21,7 @@
 - [Für Logopädie](https://praxly.at/fuer-logopaedie/)
 - [Für Heilmassage](https://praxly.at/fuer-heilmassage/)
 - [Für Osteopathie](https://praxly.at/fuer-osteopathie/)
+- [Für Psychotherapie](https://praxly.at/fuer-psychotherapie/)
 - [Umstieg von Treatsoft](https://praxly.at/umstieg-von-treatsoft/)
 - [Umstieg von Synaptos](https://praxly.at/umstieg-von-synaptos/)
 - [Praxis gründen](https://praxly.at/gruenden/)
