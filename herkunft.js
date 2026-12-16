@@ -34,3 +34,36 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', anhaengen); else anhaengen();
 })();
+
+// Testphase 30 Tage für Anmeldungen bis 31.01.2027 (App: AGB 3.1). Im HTML steht bewusst 14 Tage:
+// Ab 01.02.2027 gilt das von selbst wieder, ohne Änderung an den Seiten.
+(function () {
+  if (Date.now() >= Date.parse('2027-02-01T00:00:00+01:00')) return
+  var ZUSATZ = ' (bis 31. Jänner)'
+  var REGELN = [
+    /14(?=(?:\s|\u00a0)Tage(?:n)?(?:\s+lang)?,?\s+(?:gratis|kostenlos|kostenfrei|testen|Test\b|Testzeit|Gratis|ohne\s+(?:Karte|Kreditkarte|Zahlung)|parallel|in deiner Praxis|Praxly))/g,
+    /14(?=-Tage-Test)/g,
+    /14(?=\s+Tagen\s+(?:Gratis|weitermachen))/g,
+    /(testest du |du testest |Test dauert |Testphase:? |Test: |ersten |nach den |Die (?=14 Tage laufen)|testet |du Praxly |du es |Probier es |Praxly )14(?=\s+Tage)/g
+  ]
+  function lauf() {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n, liste = []
+    while ((n = w.nextNode())) if (n.nodeValue.indexOf('14') > -1) liste.push(n)
+    liste.forEach(function (n) {
+      var el = n.parentElement
+      if (!el || el.closest('script,style,textarea,[data-test-fix]')) return
+      var zelle = el.closest('td')
+      if (zelle && zelle.cellIndex !== 1) return
+      var block = el.closest('p,li,td,h2,h3,a,div')
+      if (block && /Wellpoint|appointmed|Treatsoft|Synaptos/.test(block.textContent) && !/Praxly/.test(block.textContent)) return
+      var alt = n.nodeValue, neu = alt
+      REGELN.forEach(function (r) { neu = neu.replace(r, function (m, vor) { return (typeof vor === 'string' ? vor : '') + '30' }) })
+      if (neu === alt) return
+      if (!el.closest('header,nav,[data-bis],.mobil-cta') && neu.indexOf('31. Jänner') < 0 && !/(?:[Nn]ach|Die) (?:den )?30/.test(neu))
+        neu = neu.replace(/30(?:\s|\u00a0|-)Tage(?:n)?(?:-Test|\s+(?:gratis|kostenlos|kostenfrei)(?:\s+testen)?|\s+testen)?/, '$&' + ZUSATZ)
+      n.nodeValue = neu
+    })
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lauf)
+  else lauf()
+})()
