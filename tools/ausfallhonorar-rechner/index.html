@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ausfallhonorar-Rechner mit Mustertext für die Praxisordnung | Praxly</title>
+<meta name="description" content="Ausfallhonorar für deine Praxis vorsichtig berechnen und den Mustertext für Praxisordnung, Aushang und Anmeldung kopieren. Österreich. Keine Rechtsberatung.">
+<link rel="icon" href="/logo.png">
+<link rel="canonical" href="https://praxly.at/tools/ausfallhonorar-rechner/">
+<meta property="og:title" content="Ausfallhonorar-Rechner mit Mustertext für die Praxisordnung">
+<meta property="og:description" content="Ausfallhonorar für deine Praxis vorsichtig berechnen und den Mustertext für Praxisordnung, Aushang und Anmeldung kopieren. Österreich. Keine Rechtsberatung.">
+<meta property="og:image" content="https://praxly.at/og/og-start.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://praxly.at/tools/ausfallhonorar-rechner/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Praxly">
+<meta property="og:locale" content="de_AT">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Ausfallhonorar-Rechner",
+   "description": "Ausfallhonorar für deine Praxis vorsichtig berechnen und den Mustertext für Praxisordnung, Aushang und Anmeldung kopieren. Österreich. Keine Rechtsberatung.",
+   "url": "https://praxly.at/tools/ausfallhonorar-rechner/",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web",
+   "inLanguage": "de-AT",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Praxly",
+    "url": "https://praxly.at",
+    "logo": "https://praxly.at/logo.png"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Praxly",
+     "item": "https://praxly.at/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Ausfallhonorar-Rechner",
+     "item": "https://praxly.at/tools/ausfallhonorar-rechner/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preload" href="/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/tools/tools.css">
+<link rel="stylesheet" href="/css/unterseiten.css">
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="https://praxly.at/" class="nav-logo">prax<span>ly</span></a>
+    <button class="nav-burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav-links">☰</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="/#funktionen">Funktionen</a></li>
+      <li><a href="/#fuer-wen">Für wen</a></li>
+      <li><a href="/#preis">Preise</a></li>
+      <li><a href="/ratgeber/">Ratgeber</a></li>
+      <li><a href="/#fragen">FAQ</a></li>
+      <li><a href="https://app.praxly.at/registrierung?utm_content=tools-ausfallhonorar-rechner&amp;beruf=physio" class="nav-cta reg">Kostenlos testen</a></li>
+    </ul>
+  </div>
+</nav>
+<main class="wrap">
+  <div class="breadcrumb"><a href="https://praxly.at/">Praxly</a><span>›</span>Ausfallhonorar-Rechner</div>
+  <h1>Ausfallhonorar-Rechner mit Mustertext</h1>
+  <p class="intro">Rechne aus, wie viel du bei einem versäumten Termin höchstens ansetzen solltest, und kopier dir den passenden Text für deine Praxisordnung.</p>
+  <div class="hinweis"><p><strong>Keine Rechtsberatung.</strong> Orientierung für Österreich, ohne Gewähr. Ob ein Ausfallhonorar in deinem Fall durchsetzbar ist, klärst du mit deinem Berufsverband, der WKO oder einer Rechtsberatung. Für Therapiepraxen ist das nach unserem Stand nicht höchstgerichtlich geklärt.</p></div>
+  <form autocomplete="off" onsubmit="return false" id="f">
+    <fieldset><legend>Dein Termin</legend>
+      <label for="beruf">Dein Beruf</label><select id="beruf"><option value="physio">Physiotherapie</option><option value="ergo">Ergotherapie</option><option value="logo">Logopädie</option><option value="heilmassage">Heilmassage</option><option value="physio">Osteopathie</option><option value="psychotherapie">Psychotherapie</option></select>
+      <div class="zwei"><div><label for="honorar">Honorar der Einheit in €</label><input type="number" id="honorar" min="0" step="0.5" inputmode="decimal" value="80"></div>
+      <div><label for="erspart">Was du dir ersparst, in € <span class="opt">(Material, Raummiete je Stunde)</span></label><input type="number" id="erspart" min="0" step="0.5" inputmode="decimal" value="0"></div></div>
+      <label for="pauschale">Dein geplanter Pauschalbetrag in € <span class="opt">(leer: Höchstwert)</span></label><input type="number" id="pauschale" min="0" step="0.5" inputmode="decimal">
+      <label class="check"><input type="checkbox" id="nachbesetzt"><span>Die Zeit wurde nachbesetzt</span></label>
+    </fieldset>
+  </form>
+  <div class="ergebnis" aria-live="polite">
+    <dl><dt>Vorsichtiger Höchstbetrag für diesen Termin</dt><dd id="hoechst">–</dd>
+    <dt>Im Mustertext steht</dt><dd id="betrag">–</dd></dl>
+    <p class="klein" id="warnung"></p>
+  </div>
+  <h2>So ist gerechnet</h2>
+  <p>Honorar minus das, was du dir ersparst. Wurde die Zeit nachbesetzt, bleibt nichts übrig. Grundlage der Überlegung: Nach § 1168 ABGB wird abgezogen, was man sich erspart oder anderweitig verdient hat. Ein überhöhter Pauschalbetrag kann nach § 1336 ABGB vom Gericht herabgesetzt werden. Die Regel muss <strong>vorher</strong> mitgeteilt sein. Ausführlich mit Quellen: <a href="/ratgeber/terminabsagen-ausfallhonorar-physiotherapie/">Ratgeber Ausfallhonorar</a>. Was Ausfälle übers Jahr kosten, zeigt der <a href="/no-show-rechner/">No-Show-Rechner</a>.</p>
+  <h2>Mustertext</h2>
+  <p>Die Texte sind in Sie-Form, weil sie sich an deine Patient:innen richten.</p>
+  <div class="zwei"><div><label for="frist">Absagefrist</label><input type="text" id="frist" value="24 Stunden vorher" form="f"></div>
+  <div><label for="kontakt">Absagen an <span class="opt">(Telefon, E-Mail)</span></label><input type="text" id="kontakt" form="f" placeholder="Telefonnummer oder E-Mail"></div></div>
+  <label for="t_aushang">Praxisordnung, Aushang und Website</label><textarea id="t_aushang" readonly></textarea>
+  <div class="knoepfe"><button type="button" class="btn" data-kopie="t_aushang">Aushang kopieren</button></div>
+  <label for="t_anmeldung">Anmeldeformular mit Unterschrift</label><textarea id="t_anmeldung" readonly></textarea>
+  <div class="knoepfe"><button type="button" class="btn" data-kopie="t_anmeldung">Anmeldetext kopieren</button></div>
+  <p class="klein" id="kopiert" aria-live="polite"></p>
+  <section class="cta-block">
+    <h2>Das macht Praxly automatisch</h2>
+    <p>Am besten fällt der Termin gar nicht erst aus.</p>
+    <ul><li>Praxly erinnert deine Patient:innen automatisch per E-Mail an ihre Termine, auf Wunsch ein zweites Mal.</li></ul>
+    <a href="https://app.praxly.at/registrierung?utm_content=tools-ausfallhonorar-rechner&amp;beruf=physio" class="cta-btn reg">14 Tage gratis testen</a>
+    <p class="cta-sub">Ohne Karte. Einrichtung und Datenumzug gratis.</p>
+  </section>
+  <h2>Weitere Werkzeuge</h2>
+  <ul class="liste"><li><a href="/tools/honorarnote-vorlage/">Honorarnoten-Vorlage</a></li><li><a href="/tools/stundensatz-rechner/">Stundensatz-Rechner</a></li></ul>
+</main>
+<footer>
+  <div>
+    <a href="https://praxly.at/">Praxly</a>
+    <a href="https://praxly.at/impressum.html">Impressum</a>
+    <a href="https://praxly.at/datenschutz.html">Datenschutz</a>
+    <a href="mailto:kontakt@praxly.at">kontakt@praxly.at</a>
+  </div>
+  <div class="footer-disclaimer">Keine Rechtsberatung, ohne Gewähr. Stand Dezember 2026. © 2026 Praxly</div>
+</footer>
+<script src="/tools/tools.js"></script>
+<script>
+(function () {
+  var W = werkzeug, $ = function (id) { return document.getElementById(id); };
+  function rechnen() {
+    var h = W.zahl('honorar'), e = W.zahl('erspart') || 0, p = W.zahl('pauschale');
+    var warnung = '';
+    var max = h === null ? null : Math.max(0, h - e);
+    var satz = max === null ? null : (p === null ? max : Math.min(p, max));
+    if (p !== null && max !== null && p > max) warnung = 'Dein Pauschalbetrag liegt über dem Höchstbetrag. Im Text steht der niedrigere Wert.';
+    var nach = $('nachbesetzt').checked;
+    if (nach) warnung = 'Nachbesetzt: Für diesen Termin solltest du nichts verrechnen. Der Mustertext nennt weiter deinen allgemeinen Betrag.';
+    $('hoechst').textContent = max === null ? '–' : W.eur(nach ? 0 : max);
+    $('betrag').textContent = satz === null ? '–' : W.eur(satz);
+    $('warnung').textContent = warnung;
+    var betrag = satz === null || satz === 0 ? '[Betrag] €' : W.eur(satz);
+    var frist = $('frist').value.trim() || '[24 Stunden vorher]';
+    var wo = $('kontakt').value.trim();
+    $('t_aushang').value = 'Absagen von Terminen: Bitte sagen Sie Termine, die Sie nicht wahrnehmen können, bis spätestens ' + frist + ' ab' + (wo ? ' (' + wo + ')' : ', telefonisch unter [Nummer] oder per E-Mail an [Adresse]') + '. Bei späterer Absage oder Nichterscheinen verrechnen wir ein Ausfallhonorar von ' + betrag + '. Kann der Termin kurzfristig anderweitig vergeben werden, entfällt es. Bei plötzlicher Erkrankung oder einem Notfall finden wir gemeinsam eine Lösung.';
+    $('t_anmeldung').value = 'Ich habe die Absageregel der Praxis gelesen: Termine sage ich bis spätestens ' + frist + ' ab. Bei späterer Absage oder Nichterscheinen kann ein Ausfallhonorar von ' + betrag + ' verrechnet werden. Wird der Termin anderweitig vergeben, entfällt es.\n\nDatum, Unterschrift';
+  }
+  document.querySelectorAll('input').forEach(function (i) { i.addEventListener('input', rechnen); i.addEventListener('change', rechnen); });
+  document.querySelectorAll('[data-kopie]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = $(b.getAttribute('data-kopie')), melden = function (s) { $('kopiert').textContent = s; };
+      var vonHand = function () { t.select(); melden('Text ist markiert. Kopier ihn mit Strg+C oder über das Menü.'); };
+      if (navigator.clipboard) navigator.clipboard.writeText(t.value).then(function () { melden('Kopiert.'); }, vonHand); else vonHand();
+    });
+  });
+  rechnen();
+})();
+</script>
+<script src="/herkunft.js" defer></script>
+<script src="/analytics.js" defer></script>
+<script src="/mobil-cta.js" defer></script>
+</body>
+</html>
