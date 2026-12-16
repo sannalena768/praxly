@@ -26,7 +26,7 @@
     window.CRISP_RUNTIME_CONFIG = { locale: 'de' }
     window.$crisp.push(['do', 'chat:open'])
     var s = document.createElement('script')
-    s.src = 'https://l.crisp.chat/client.js'
+    s.src = 'https://client.crisp.chat/l.js'
     s.async = true
     document.head.appendChild(s)
     box.remove()
