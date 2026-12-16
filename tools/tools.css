@@ -1,0 +1,78 @@
+/* Werkzeugseiten unter /tools/. Farben und Schriften kommen danach aus /css/unterseiten.css. */
+*{margin:0;padding:0;box-sizing:border-box}
+html{overflow-x:hidden}
+body{font-family:var(--font-body);background:#fff;color:var(--ink);line-height:1.7}
+a{color:var(--green-dark)}
+nav{background:#fff;border-bottom:1px solid var(--gray-mid);padding:0 1rem;position:sticky;top:0;z-index:100}
+.nav-inner{max-width:960px;margin:0 auto;height:60px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:var(--font-display);font-weight:800;font-size:1.2rem;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.nav-logo span{color:var(--green-dark)}
+.nav-cta{display:inline-flex;align-items:center;min-height:44px;color:#fff;padding:.45rem 1.1rem;text-decoration:none;white-space:nowrap}
+.nav-burger{display:none;background:none;border:0;font-size:1.6rem;line-height:1;color:var(--ink);cursor:pointer;width:48px;height:48px;align-items:center;justify-content:center}
+.nav-links{list-style:none;display:flex;align-items:center;gap:1.25rem}
+.nav-links a:not(.nav-cta){color:var(--ink);text-decoration:none;font-weight:500}
+@media (max-width:900px){
+  nav .nav-burger{display:inline-flex}
+  nav .nav-links{display:none;position:absolute;top:60px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#fff;border-bottom:1px solid var(--gray-mid);padding:8px 1rem 14px}
+  nav .nav-links.open{display:flex}
+  nav .nav-links a:not(.nav-cta){display:flex;min-height:48px}
+  nav .nav-links .nav-cta{justify-content:center;width:100%}
+}
+.wrap{max-width:960px;margin:0 auto;padding:1.5rem 1rem 3rem}
+.breadcrumb{margin-bottom:1rem;color:var(--ink-light)}
+.breadcrumb span{margin:0 .35rem}
+h1{font-family:var(--font-display);font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.25;margin-bottom:.6rem}
+h2{font-family:var(--font-display);font-size:1.25rem;margin:1.8rem 0 .6rem}
+p{margin-bottom:.7rem}
+.intro{color:var(--ink-light)}
+.hinweis{background:var(--green-light);border-left:3px solid var(--green-dark);padding:.8rem 1rem;margin:1rem 0}
+.hinweis p:last-child{margin-bottom:0}
+fieldset{border:1px solid var(--gray-mid);border-radius:12px;padding:.9rem 1rem 1rem;margin-bottom:1rem;min-width:0}
+legend{font-family:var(--font-display);font-weight:700;padding:0 .4rem}
+label{display:block;font-size:.95rem;font-weight:600;margin:.6rem 0 .2rem}
+.opt{font-weight:400;color:var(--ink-light)}
+input[type=text],input[type=date],input[type=number],input[type=email],select,textarea{width:100%;font:inherit;padding:.5rem .7rem;border:1px solid #9fb0a6;border-radius:8px;background:#fff;color:var(--ink);min-height:44px}
+textarea{min-height:170px;line-height:1.5}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+@media (max-width:520px){.zwei{grid-template-columns:1fr}}
+.klein{font-size:.9rem;color:var(--ink-light)}
+.check{display:flex;gap:.6rem;align-items:flex-start;font-weight:400;min-height:44px}
+.check input{width:22px;height:22px;flex:none;margin-top:3px}
+.btn{padding:.55rem 1.1rem;border:1px solid var(--green-dark);background:#fff;color:var(--green-dark);cursor:pointer}
+.btn-haupt{background:var(--green-dark);color:#fff}
+.btn-x{min-height:44px;margin-top:.5rem;font-size:.95rem}
+.knoepfe{display:flex;gap:.7rem;flex-wrap:wrap;margin:1rem 0}
+.zeile{border:1px solid var(--gray-mid);border-radius:10px;padding:.3rem .7rem .7rem;margin-bottom:.6rem;background:var(--gray)}
+.ergebnis{background:var(--gray);border:1px solid var(--gray-mid);border-radius:12px;padding:1rem 1.25rem;margin:1rem 0}
+.ergebnis dt{color:var(--ink-light)}
+.ergebnis dd{font-family:var(--font-display);font-size:1.6rem;font-weight:700;margin-bottom:.6rem}
+.liste,.cta-block ul{padding-left:1.3rem}
+.cta-block{color:#fff;padding:1.75rem 1.5rem;margin-top:2.5rem}
+.cta-block h2{margin-top:0;color:#fff}
+.cta-block ul{margin-bottom:1rem}
+.cta-btn{background:#fff;text-decoration:none;padding:0 1.4rem}
+.cta-sub{margin:.6rem 0 0}
+.blatt{background:#fff;border:1px solid #9fb0a6;border-radius:6px;padding:18px 20px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.4;overflow-x:auto}
+.blatt h3{font-size:22px}
+.blatt h4{font-size:13px;color:#0d7a55;border-bottom:1.5px solid #0d7a55;margin:12px 0 4px;padding-bottom:2px}
+.blatt table{border-collapse:collapse;width:100%}
+.blatt .kv td{padding:2px 0;vertical-align:top}
+.blatt .kv td.k{width:38%;color:#4a5a51;padding-right:8px}
+.blatt .bh th,.blatt .bh td{border:1px solid #9fb0a6;padding:4px 6px;text-align:left;height:24px}
+.blatt .bh th{background:#e6f6ef}
+.blatt .r{text-align:right;white-space:nowrap}
+.blatt .zahlung{font-weight:700;margin-top:10px}
+.blatt .unterschrift{display:flex;gap:40px;margin-top:40px}
+.blatt .unterschrift div{flex:1;border-top:1px solid #333;padding-top:3px;font-size:11px}
+.blatt .leer td{border-bottom:1px solid #c5cfc9;height:24px}
+footer{padding:2rem 1rem;text-align:center}
+footer a{margin:0 .4rem}
+.footer-disclaimer{max-width:680px;margin:.75rem auto 0}
+@media print{
+  @page{size:A4;margin:14mm 16mm}
+  nav,footer,.wrap>*,#mobil-cta{display:none!important}
+  .wrap{padding:0;max-width:none}
+  .wrap>.druckbereich{display:block!important}
+  .druckbereich>:not(.blatt){display:none!important}
+  .blatt{border:0;padding:0;font-size:10pt;overflow:visible}
+}
