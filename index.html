@@ -450,6 +450,7 @@
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
+<p data-bis="2027-02-01T00:00:00+01:00" style="margin:0;font-size:1rem;background:#0f1f14;color:#fff;text-align:center;line-height:1.45;padding:10px 16px">Für die ersten 5 Praxen mit Zusage bis 31. Jänner 2027: <b>89 € statt 119 € im Monat</b> (Einzelpraxis), 12 Monate fix. <a href="mailto:kontakt@praxly.at?subject=Gr%C3%BCnderpreis" style="color:inherit;text-decoration:underline">Platz anfragen</a></p>
 <header class="top">
   <div class="wrap">
     <a href="/" class="logo"><img src="logo-68.png" alt="" width="32" height="32">Praxly</a>
@@ -469,12 +470,12 @@
 <main id="inhalt">
 <div class="hero">
   <div class="hero-copy">
-    <h1>Raus aus Papier und Excel: Termine, Akte und Honorarnote an einem Ort.</h1>
-    <p class="lead">Praxissoftware für Physio, Ergo, Logo und Heilmassage in Österreich. Ab 119 € im Monat, im Browser und am Handy.</p>
+    <h1>Wir richten Praxly für dich ein.</h1>
+    <p class="lead">Leistungen, Preise, Patientenliste, Online-Buchung: Du schickst uns nur deine Preisliste und lädst deine Excel-Liste in der App hoch. Praxissoftware für Physio, Ergo, Logo und Heilmassage in Österreich, ab 119 € im Monat.</p>
     <ul class="punkte">
       <li>Ein Kalender für alle Termine, mit Online-Buchung</li>
       <li>Honorarnote als PDF, mit allen Angaben für die Kostenerstattung</li>
-      <li>Deine Patientenliste lädst du als Excel oder CSV hoch</li>
+      <li>Einrichtung gratis, ohne Einrichtungsgebühr</li>
     </ul>
     <div class="actions" id="hero-cta">
       <a href="https://app.praxly.at/registrierung?utm_content=startseite-hero" class="btn btn-test">14 Tage kostenlos testen</a>
@@ -503,6 +504,17 @@
       <li><b>Datenbank in der EU</b><span>Rechenzentrum Frankfurt</span></li>
       <li><b>Das Praxly-Team aus Vorarlberg</b><span>Schriftlich, direkt vom Team</span></li>
     </ul>
+  </div>
+</section>
+
+<section class="sec" id="video" style="padding-bottom:0">
+  <div class="wrap">
+    <h2>Praxly in 2 Minuten.</h2>
+    <p class="sub">Online-Buchung, Kalender, Erinnerung, Doku und Honorarnote. Ohne Ton, mit Text im Bild, mit erfundenen Beispieldaten.</p>
+    <video controls playsinline preload="none" width="1280" height="720" poster="bilder/kalender-woche.jpg" style="width:100%;max-width:960px;height:auto;aspect-ratio:16/9;margin-top:20px;border:1px solid var(--tanne);border-radius:8px;background:var(--kalk)">
+      <source src="bilder/praxly-demo.mp4" type="video/mp4">
+      <a href="bilder/praxly-demo.mp4">Video herunterladen</a>
+    </video>
   </div>
 </section>
 
@@ -634,6 +646,7 @@
   <div class="wrap">
     <h2>Zwei Tarife. Alles inklusive.</h2>
     <p class="sub">Beide Tarife haben alle Funktionen, ohne Module und ohne Zusatzgebühren. Der Unterschied ist nur die Größe deiner Praxis.</p>
+    <p data-bis="2027-02-01T00:00:00+01:00" style="border-radius:6px;margin:16px 0;background:#0f1f14;color:#fff;text-align:center;line-height:1.45;padding:10px 16px">Für die ersten 5 Praxen mit Zusage bis 31. Jänner 2027: <b>89 € statt 119 € im Monat</b> (Einzelpraxis), 12 Monate fix. <a href="mailto:kontakt@praxly.at?subject=Gr%C3%BCnderpreis" style="color:inherit;text-decoration:underline">Platz anfragen</a></p>
     <div class="preis-card">
       <div>
         <div class="tarife">
@@ -742,6 +755,7 @@
   </div>
 </section>
 </main>
+<script>document.querySelectorAll('[data-bis]').forEach(function(e){if(Date.now()>=Date.parse(e.dataset.bis))e.remove()})</script>
 
 <footer>
   <div class="wrap">
