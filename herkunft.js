@@ -67,3 +67,9 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lauf)
   else lauf()
 })()
+// Chat-Knopf (lädt Crisp erst nach Zustimmung, siehe chat.js)
+;(function () {
+  function chat() { var s = document.createElement('script'); s.src = '/chat.js'; s.defer = true; document.body.appendChild(s) }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', chat)
+  else chat()
+})()
