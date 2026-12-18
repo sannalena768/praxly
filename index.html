@@ -626,6 +626,10 @@
   <div class="wrap">
     <h2>Umsteigen, ohne von vorne anzufangen.</h2>
     <p class="sub">Du musst deine Patient:innen nicht abtippen und nichts allein einrichten.</p>
+    <div class="karte" style="margin-top:20px;background:#e8faf1;border-color:#a8edca;border-left-color:#2ECC71">
+      <b>Du musst nichts abschalten.</b>
+      <span>Teste Praxly <em style="font-style:normal" data-bis="2027-02-01T00:00:00+01:00">30</em><em style="font-style:normal" data-ab="2027-02-01T00:00:00+01:00" hidden>14</em> Tage parallel zu deiner jetzigen Software, ohne Zahlungsdaten, ohne Kündigung. Deine Patientenliste übernehmen wir gratis. Passt es nicht, endet der Test von selbst. Noch gebunden? Test jetzt, Start erst nach Vertragsende.</span>
+    </div>
     <div class="karten" style="margin-top:24px">
       <div class="karte"><b>Deine Daten kommen mit</b><span>Patientenliste aus Excel, CSV, ODS, Word-Tabelle oder vCard hochladen, mit Vorschau, Dubletten-Hinweis und Rückgängig-Knopf. Termine der letzten und nächsten 12 Monate übernimmst du aus Google, Apple oder Outlook.</span></div>
       <div class="karte"><b>Keine Zeit für die Umstellung? Wir richten deine erste Woche ein, gratis.</b><span>Lad deine Patientenliste als CSV-Datei über den Gratis-Datenumzug in der App hoch. Das Praxly-Team übernimmt sie kostenlos, du trägst danach nur noch deine Termine ein. Sicher über den Auftragsverarbeitungsvertrag, nie per E-Mail. Keine Einrichtungsgebühr. In der App mit einem Klick anfordern, wir melden uns innerhalb von 1 Werktag. <a href="/von-papier-zu-praxly/">So läuft die erste Woche</a></span></div>
@@ -760,7 +764,7 @@
   </div>
 </section>
 </main>
-<script>document.querySelectorAll('[data-bis]').forEach(function(e){if(Date.now()>=Date.parse(e.dataset.bis))e.remove()})</script>
+<script>document.querySelectorAll('[data-bis]').forEach(function(e){if(Date.now()>=Date.parse(e.dataset.bis))e.remove()});document.querySelectorAll('[data-ab]').forEach(function(e){if(Date.now()>=Date.parse(e.dataset.ab))e.hidden=false})</script>
 
 <footer>
   <div class="wrap">
