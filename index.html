@@ -452,6 +452,7 @@
   .nl-optin .msg.err { display: block; background: #fdecec; border-left: 3px solid #b42318; }
   .nl-optin .hp { position: absolute; left: -9999px; }
 </style>
+<link rel="stylesheet" href="/rueckruf.css">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -728,7 +729,7 @@
 <details class="faq-item"><summary>Was passiert mit meinen Daten?</summary><div class="faq-body">Deine Daten gehören deiner Praxis. Den Auftragsverarbeitungsvertrag findest du in der App, und du kannst deine wichtigsten Daten jederzeit exportieren. Die Daten werden in einer Datenbank in der EU (Frankfurt) gespeichert und werden in Praxly über die Praxis-Zuordnung voneinander getrennt gehalten. Zugriff haben außerdem das Praxly-Team (zum Beispiel für den Support) und technische Dienstleister nach dem Auftragsverarbeitungsvertrag. Gesetzliche Aufbewahrungspflichten bleiben unberührt.</div></details>
 <details class="faq-item"><summary>Wie komme ich mit meiner Patientenliste rein?</summary><div class="faq-body">Du lädst deine Liste als Excel, CSV, ODS, Word-Tabelle oder vCard in der App hoch und siehst vorher eine Vorschau. Termine übernimmst du aus Google, Apple oder Outlook (ICS-Datei). Auf Wunsch macht das Praxly-Team den Import für dich, sobald der Auftragsverarbeitungsvertrag bestätigt ist. Alte Behandlungsdokumentation und alte Rechnungen lassen sich nicht importieren.</div></details>
 <details class="faq-item"><summary>Läuft das am Handy?</summary><div class="faq-body">Ja, im Browser, ohne App zum Installieren.</div></details>
-<details class="faq-item"><summary>Wie erreiche ich das Praxly-Team?</summary><div class="faq-body">Schriftlich per E-Mail an kontakt@praxly.at.</div></details>
+<details class="faq-item"><summary>Wie erreiche ich das Praxly-Team?</summary><div class="faq-body">Schriftlich per E-Mail an kontakt@praxly.at oder über das <a href="/kontakt/">Rückruf-Formular</a>.</div></details>
     </div>
   </div>
 </section>
@@ -751,6 +752,36 @@
     <button type="submit">Kostenlos anmelden</button>
     <p class="small">Du bekommst zuerst eine E-Mail zur Bestätigung (Double-Opt-in). Gespeichert werden deine Adresse, der Zeitpunkt von Anmeldung und Bestätigung und ein anonymisierter Hinweis auf deine IP-Adresse als Nachweis. Mehr in der <a href="/datenschutz.html">Datenschutzerklärung</a> · <a href="/impressum.html">Impressum</a>.</p>
     <div id="nl-msg" class="msg" role="status" aria-live="polite"></div>
+  </form>
+</section>
+</div></div>
+
+<div class="sec" id="kontakt-formular" style="padding-top:0"><div class="wrap">
+<section class="rr" id="rueckruf" aria-labelledby="rr-h">
+  <h2 id="rr-h">Lieber kurz reden? Wir rufen dich zurück.</h2>
+  <p class="rr-sub">Schreib uns, wir melden uns. Oder fordere gleich deinen Testzugang an.</p>
+  <form id="rr-form" novalidate>
+    <label class="f" for="rr-name">Name</label>
+    <input id="rr-name" type="text" required maxlength="120" autocomplete="name">
+    <label class="f" for="rr-email">E-Mail-Adresse</label>
+    <input id="rr-email" type="email" required maxlength="160" autocomplete="email">
+    <label class="f" for="rr-telefon">Telefon (für den Rückruf)</label>
+    <input id="rr-telefon" type="tel" maxlength="30" autocomplete="tel">
+    <label class="f" for="rr-praxis">Praxis (freiwillig)</label>
+    <input id="rr-praxis" type="text" maxlength="200" autocomplete="organization">
+    <label class="f" for="rr-wunsch">Worum geht's?</label>
+    <select id="rr-wunsch">
+      <option value="rueckruf">Bitte ruft mich zurück</option>
+      <option value="testzugang">Ich möchte einen Testzugang</option>
+      <option value="frage">Ich habe eine Frage</option>
+    </select>
+    <label class="f" for="rr-nachricht">Nachricht (freiwillig)</label>
+    <textarea id="rr-nachricht" maxlength="2000"></textarea>
+    <div class="rr-hp" aria-hidden="true"><label for="rr-website">Website</label><input id="rr-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <label class="consent"><input id="rr-zustimmung" type="checkbox"><span>Ich bin einverstanden, dass Praxly meine Angaben verarbeitet und mich zu meiner Anfrage per E-Mail oder Telefon kontaktiert. Ich kann das jederzeit per E-Mail an kontakt@praxly.at widerrufen. Mehr in der <a href="/datenschutz.html#rueckruf">Datenschutzerklärung</a>.</span></label>
+    <button type="submit">Anfrage senden</button>
+    <div id="rr-meldung" class="rr-msg" role="status" aria-live="polite"></div>
+    <p class="small">Du bekommst gleich eine Bestätigung per E-Mail, mit dem Link zum kostenlosen Test (ohne Zahlungsdaten).</p>
   </form>
 </section>
 </div></div>
@@ -794,6 +825,7 @@
       <li><a href="https://app.praxly.at/leitfaden?utm_content=startseite">Gratis-Leitfaden Praxis gründen</a></li>
       <li><a href="/steuerberater/">Für Steuerberater:innen</a></li>
       <li><a href="/ueber-uns/">Wer steckt dahinter?</a></li>
+      <li><a href="/kontakt/">Kontakt &amp; Rückruf</a></li>
       <li><a href="mailto:kontakt@praxly.at">kontakt@praxly.at</a></li>
       <li><a href="/impressum.html">Impressum</a></li>
       <li><a href="/datenschutz-sicherheit/">Datenschutz &amp; Sicherheit für Praxen</a></li>
@@ -820,6 +852,7 @@
   }
 })();
 </script>
+<script src="/rueckruf.js" defer></script>
 <script src="/herkunft.js" defer></script>
 <script src="/analytics.js" defer></script>
 <script>

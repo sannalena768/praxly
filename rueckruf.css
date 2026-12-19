@@ -1,0 +1,16 @@
+.rr{max-width:640px;background:#fff;border:1px solid #d9e5dd;border-radius:14px;padding:1.4rem;margin:1.5rem auto;box-shadow:0 6px 22px rgba(15,31,20,.06);text-align:left}
+.rr h2{margin-top:0}
+.rr p.rr-sub{margin:.2rem 0 .6rem;color:#3d5446}
+.rr label.f{display:block;font-weight:600;font-size:.9rem;margin:.9rem 0 .3rem}
+.rr input[type=text],.rr input[type=email],.rr input[type=tel],.rr select,.rr textarea{width:100%;box-sizing:border-box;padding:.75rem .9rem;border:1.5px solid #b9c9bf;border-radius:10px;font:inherit;font-size:1rem;background:#fff;color:#0f1f14}
+.rr textarea{min-height:96px;resize:vertical}
+.rr input:focus,.rr select:focus,.rr textarea:focus{outline:3px solid #a8edca;border-color:#2A8453}
+.rr .consent{display:flex;gap:.6rem;align-items:flex-start;margin:1rem 0;font-size:.9rem}
+.rr .consent input{margin-top:.25rem;width:22px;height:22px;flex-shrink:0}
+.rr button{width:100%;background:#2A8453;color:#fff;border:0;border-radius:10px;padding:.9rem;font:inherit;font-weight:700;font-size:1rem;cursor:pointer}
+.rr button[disabled]{opacity:.6;cursor:wait}
+.rr .rr-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.rr .rr-msg{margin-top:.8rem;font-weight:600}
+.rr .rr-msg.fehler{color:#a12626}
+.rr .rr-msg.ok{color:#1a7a43}
+.rr .small{font-size:.82rem;color:#3d5446;margin-top:.8rem}
