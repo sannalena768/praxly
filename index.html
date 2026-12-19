@@ -305,6 +305,9 @@
   .punkte li{position:relative;padding:5px 0 5px 30px;font-weight:600}
   .punkte li::before{content:"";position:absolute;left:4px;top:.82em;width:12px;height:7px;border-left:3px solid var(--akzent);border-bottom:3px solid var(--akzent);transform:rotate(-45deg)}
   .hero .btn-test{width:100%;min-height:56px;font-size:1.125rem}
+  .preiszeile{margin-top:10px;font-size:.95rem;color:var(--text2)}
+  .preiszeile b{color:var(--text);font-weight:700}
+  .dark .preiszeile{color:#d6e2db}
   .sicher{list-style:none;display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px;font-size:1rem;color:var(--text2)}
   .sicher li{position:relative;padding-left:20px}
   .sicher li::before{content:"";position:absolute;left:2px;top:.5em;width:9px;height:5px;border-left:2px solid var(--akzent);border-bottom:2px solid var(--akzent);transform:rotate(-45deg)}
@@ -340,9 +343,9 @@
     .shot.doc .frame{max-width:240px}
     .shot.phone,.shot.doc{display:flex;flex-direction:column;align-items:center}
     .hero{padding-top:24px}
-    .hero h1{font-size:clamp(2rem,9vw,3.9rem)}
+    .hero h1{font-size:clamp(1.75rem,7.6vw,3.9rem);line-height:1.05}
     .hero .mehr.nur-gross{display:none}
-    .hero .lead{margin-top:12px}
+    .hero .lead{margin-top:10px;font-size:1rem;line-height:1.45}
     .hero .actions{margin-top:18px}
     .hero-fig{margin-top:16px}
     .hero-fig .frame{width:112%}
@@ -480,6 +483,7 @@
     </ul>
     <div class="actions" id="hero-cta">
       <a href="https://app.praxly.at/registrierung?utm_content=startseite-hero" class="btn btn-test">14 Tage kostenlos testen</a>
+      <p class="preiszeile"><b>Einzelpraxis 119 €</b> · <b>Gemeinschaftspraxis 149 €</b> pro Monat · Daten in der EU (Frankfurt)</p>
       <ul class="sicher" aria-label="Gut zu wissen">
         <li>Ohne Karte</li>
         <li>Kein Abo startet von selbst</li>
