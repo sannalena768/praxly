@@ -20,6 +20,25 @@
     auf.setAttribute('aria-expanded', String(!hinweis.hidden))
     auf.textContent = hinweis.hidden ? 'Chat öffnen' : 'Schließen'
   })
+  /* Handy: Der Chat-Knopf blendet sich aus, solange er einen Test-Button überdecken würde. */
+  var CTA = 'a.btn-test,a.cta-btn,a.cta-oben-btn,.cta-block a,.top-cta a', warte = false
+  function pruefen() {
+    warte = false
+    var weg = false
+    if (window.innerWidth <= 720 && hinweis.hidden) {
+      var c = auf.getBoundingClientRect(), l = document.querySelectorAll(CTA)
+      for (var i = 0; i < l.length && !weg; i++) {
+        var r = l[i].getBoundingClientRect()
+        if (r.width && r.bottom > 0 && r.top < window.innerHeight && !(c.right < r.left || c.left > r.right || c.bottom < r.top - 8 || c.top > r.bottom + 8)) weg = true
+      }
+    }
+    box.style.visibility = weg ? 'hidden' : ''
+  }
+  function planen() { if (!warte) { warte = true; requestAnimationFrame(pruefen) } }
+  window.addEventListener('scroll', planen, { passive: true })
+  window.addEventListener('resize', planen)
+  window.addEventListener('load', planen)
+  planen()
   box.querySelector('.ja').addEventListener('click', function () {
     window.$crisp = []
     window.CRISP_WEBSITE_ID = '60268790-d4ea-4526-bde6-fcef133cbd3f'
