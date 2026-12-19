@@ -165,6 +165,9 @@
   .nav-links { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 1.25rem; }
   .nav-links a:not(.nav-cta) { color: var(--ink); text-decoration: none; font-size: 0.92rem; font-weight: 500; display: inline-flex; align-items: center; min-height: 44px; }
   .nav-links a:not(.nav-cta):hover { color: var(--green-dark); }
+  .article-wrap table { display: block; max-width: 100%; overflow-x: auto; width: 100%; border-collapse: collapse; margin: 1rem 0 1.2rem; font-size: .95rem; }
+  .article-wrap th, .article-wrap td { border-bottom: 1px solid #d9e5dd; padding: .55rem .4rem; text-align: left; vertical-align: top; min-width: 7rem; }
+  .article-wrap th { font-weight: 700; }
   @media (max-width: 900px) {
     nav .nav-burger { display: inline-flex; }
     nav .nav-links { display: none; position: absolute; top: 60px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: #fff; border-bottom: 1px solid var(--gray-mid); padding: 8px 1rem 14px; box-shadow: 0 8px 20px rgba(15,31,20,.08); }

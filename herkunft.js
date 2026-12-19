@@ -46,6 +46,10 @@
     /14(?=\s+Tagen\s+(?:Gratis|weitermachen))/g,
     /(testest du |du testest |Test dauert |Testphase:? |Test: |ersten |nach den |Die (?=14 Tage laufen)|testet |du Praxly |du es |Probier es |Praxly )14(?=\s+Tage)/g
   ]
+  /* Der verlängerte Button-Text (30 Tage, bis 31. Jänner) darf umbrechen, nie seitlich überlaufen (Handy 375 px). */
+  var st = document.createElement('style')
+  st.textContent = 'a.nav-cta,a.cta-btn,a.btn,.top-cta a,.mobil-cta a{white-space:normal;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}.top-cta .nav-cta{display:inline-block}'
+  document.head.appendChild(st)
   function lauf() {
     var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n, liste = []
     while ((n = w.nextNode())) if (n.nodeValue.indexOf('14') > -1) liste.push(n)
