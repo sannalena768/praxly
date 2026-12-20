@@ -35,18 +35,16 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', anhaengen); else anhaengen();
 })();
 
-// Testphase 30 Tage für Anmeldungen bis 31.01.2027 (App: AGB 3.1). Im HTML steht bewusst 14 Tage:
-// Ab 01.02.2027 gilt das von selbst wieder, ohne Änderung an den Seiten.
+// Testphase 30 Tage (Beschluss Sanna 20.12.2026: bleibt auch ab 01.02.2027). Im HTML steht noch 14 Tage, dieses Skript zeigt 30.
+// Ohne Datumsgrenze, ohne Zusatz „bis 31. Jänner“.
 (function () {
-  if (Date.now() >= Date.parse('2027-02-01T00:00:00+01:00')) return
-  var ZUSATZ = ' (bis 31. Jänner)'
   var REGELN = [
     /14(?=(?:\s|\u00a0)Tage(?:n)?(?:\s+lang)?,?\s+(?:gratis|kostenlos|kostenfrei|testen|Test\b|Testzeit|Gratis|ohne\s+(?:Karte|Kreditkarte|Zahlung)|parallel|in deiner Praxis|Praxly))/g,
     /14(?=-Tage-Test)/g,
     /14(?=\s+Tagen\s+(?:Gratis|weitermachen))/g,
     /(testest du |du testest |Test dauert |Testphase:? |Test: |ersten |nach den |Die (?=14 Tage laufen)|testet |du Praxly |du es |Probier es |Praxly )14(?=\s+Tage)/g
   ]
-  /* Der verlängerte Button-Text (30 Tage, bis 31. Jänner) darf umbrechen, nie seitlich überlaufen (Handy 375 px). */
+  /* Der verlängerte Button-Text (30 Tage) darf umbrechen, nie seitlich überlaufen (Handy 375 px). */
   var st = document.createElement('style')
   st.textContent = 'a.nav-cta,a.cta-btn,a.btn,.top-cta a,.mobil-cta a{white-space:normal;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}.top-cta .nav-cta{display:inline-block}'
   document.head.appendChild(st)
@@ -63,8 +61,6 @@
       var alt = n.nodeValue, neu = alt
       REGELN.forEach(function (r) { neu = neu.replace(r, function (m, vor) { return (typeof vor === 'string' ? vor : '') + '30' }) })
       if (neu === alt) return
-      if (!el.closest('header,nav,[data-bis],.mobil-cta') && neu.indexOf('31. Jänner') < 0 && !/(?:[Nn]ach|Die) (?:den )?30/.test(neu))
-        neu = neu.replace(/30(?:\s|\u00a0|-)Tage(?:n)?(?:-Test|\s+(?:gratis|kostenlos|kostenfrei)(?:\s+testen)?|\s+testen)?/, '$&' + ZUSATZ)
       n.nodeValue = neu
     })
   }
