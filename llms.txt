@@ -5,7 +5,7 @@
 ## Fakten
 - Anbieter: Praxly, Österreich. Kontakt: kontakt@praxly.at
 - Preise: Einzelpraxis 119 € pro Monat, Gemeinschaftspraxis (2 bis 5 Therapeut:innen) 149 € pro Monat, monatlich kündbar. Jahresabo mit 2 Monaten gratis (1.190 € bzw. 1.490 €).
-- Test: 14 Tage gratis, ohne Kreditkarte. Einrichtung und Datenübernahme gratis.
+- Test: 30 Tage gratis, ohne Kreditkarte. Einrichtung und Datenübernahme gratis.
 - Terminerinnerungen gehen per E-Mail (keine SMS).
 - Läuft im Browser am PC, Tablet und Handy. Keine Installation.
 - Honorarnoten als PDF, passend für die Kostenrückerstattung bei ÖGK, SVS und BVAEB.

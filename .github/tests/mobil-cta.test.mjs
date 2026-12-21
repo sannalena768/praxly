@@ -1,4 +1,4 @@
-// mobil-cta.js (Handy-Balken „14 Tage gratis testen“): höchstens ein Balken pro Seite.
+// mobil-cta.js (Handy-Balken „30 Tage gratis testen“): höchstens ein Balken pro Seite.
 // 11.12.2026: Die Prüfung fragte „mobile-cta“ ab, der Balken heißt aber „mobil-cta“. Lief das Skript doppelt
 // oder hatte die Seite schon einen eigenen Balken (.mobile-cta, Startseite), wären zwei Balken entstanden.
 // Start: node --test .github/tests/
