@@ -95,6 +95,10 @@
   .consent input { margin-top: .25rem; width: 18px; height: 18px; flex-shrink: 0; }
   .optin button { width: 100%; background: var(--green-dark); color: #fff; border: 0; border-radius: 10px; padding: .9rem; font: inherit; font-weight: 700; font-size: 1rem; cursor: pointer; min-height: 48px; }
   .optin button:hover { background: #0f5c2f; }
+  .optin fieldset.doc { border: 0; padding: 0; margin: .4rem 0 0; }
+  .optin fieldset.doc legend { font-weight: 600; font-size: .9rem; margin-bottom: .3rem; }
+  .optin label.wahl { display: flex; gap: .6rem; align-items: flex-start; padding: .65rem .8rem; border: 1.5px solid #b9c9bf; border-radius: 10px; margin: .4rem 0; cursor: pointer; min-height: 48px; }
+  .optin label.wahl input { margin-top: .25rem; width: 1.1rem; height: 1.1rem; }
   .optin .small { font-size: .82rem; color: var(--ink-light); margin-top: .8rem; }
   .optin .small a { color: var(--green-dark); text-decoration: underline; }
   .msg { display: none; padding: .9rem 1rem; border-radius: 10px; margin-top: 1rem; font-size: .95rem; }
@@ -182,11 +186,18 @@
     <li>Zum Abhaken, zum Ausdrucken, mit Links zu den offiziellen Quellen</li>
   </ul>
 
+  <p><strong>Neu:</strong> Auf Wunsch schicken wir Ihnen statt der Checkliste die fertige <strong>Honorarnote-Vorlage</strong> (Word zum Ausfüllen und PDF zum Ausdrucken) mit allen Pflichtangaben. Mehr dazu auf der Seite <a href="/vorlage-honorarnote/">Honorarnote-Vorlage</a>.</p>
+
   <section class="optin" aria-labelledby="optin-h">
     <p>Für Physio, Ergo und Logopädie: <a href="/ratgeber/umsatzsteuer-physiotherapie-ergotherapie-logopaedie/">Umsatzsteuer für Physio, Ergo und Logopädie</a>.</p>
 
-  <h2 id="optin-h">Checkliste kostenlos anfordern</h2>
+  <h2 id="optin-h">Checkliste oder Vorlage kostenlos anfordern</h2>
     <form id="optinForm" novalidate>
+      <fieldset class="doc">
+        <legend>Was möchten Sie erhalten?</legend>
+        <label class="wahl"><input type="radio" name="dokument" value="checkliste" checked> <span><strong>Checkliste Honorarnote</strong> – 2 Seiten zum Abhaken</span></label>
+        <label class="wahl"><input type="radio" name="dokument" value="vorlage-honorarnote"> <span><strong>Honorarnote-Vorlage</strong> – Word und PDF zum Ausfüllen</span></label>
+      </fieldset>
       <label class="f" for="vorname">Vorname</label>
       <input type="text" id="vorname" name="vorname" autocomplete="given-name" maxlength="80" required>
       <label class="f" for="email">E-Mail-Adresse</label>
@@ -196,8 +207,8 @@
       <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label class="consent"><input type="checkbox" id="newsletter" name="newsletter">
         <span id="newsletterText">Ja, ich möchte zusätzlich den monatlichen Newsletter des Praxly-Teams mit Infos zu Praxly per E-Mail erhalten. Freiwillig – Widerruf jederzeit per Abmeldelink oder an kontakt@praxly.at.</span></label>
-      <button type="submit">Checkliste per E-Mail anfordern</button>
-      <p class="small">Sie erhalten zuerst eine E-Mail mit einem Bestätigungslink (Double-Opt-in). Erst nach der Bestätigung kommt die Checkliste. Ohne Newsletter-Häkchen wird Ihre E-Mail-Adresse nur für die Zusendung der Checkliste verwendet. Details zur Verarbeitung Ihrer Daten: <a href="/datenschutz.html#checkliste">Datenschutzerklärung</a>.</p>
+      <button type="submit">Per E-Mail anfordern</button>
+      <p class="small">Der Newsletter ist freiwillig: Die Checkliste bzw. Vorlage bekommen Sie auch ohne Häkchen. Sie erhalten zuerst eine E-Mail mit einem Bestätigungslink (Double-Opt-in), erst danach kommt das Dokument. Ohne Newsletter-Häkchen wird Ihre E-Mail-Adresse nur für die Zusendung verwendet. Details zur Verarbeitung Ihrer Daten: <a href="/datenschutz.html#checkliste">Datenschutzerklärung</a>.</p>
       <div class="msg" id="optinMsg" role="status" aria-live="polite"></div>
     </form>
   </section>
@@ -234,17 +245,19 @@
     var email = f.email.value.trim(), vorname = f.vorname.value.trim();
     if (!vorname) { show('err', 'Bitte geben Sie Ihren Vornamen ein.'); f.vorname.focus(); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { show('err', 'Bitte geben Sie eine gültige E-Mail-Adresse ein.'); f.email.focus(); return; }
+    var sel = f.querySelector('input[name=dokument]:checked'), doc = sel && sel.value === 'vorlage-honorarnote' ? 'vorlage-honorarnote' : 'checkliste';
+    var docName = doc === 'checkliste' ? 'die Checkliste' : 'die Vorlage';
     var btn = f.querySelector('button'); btn.disabled = true; btn.textContent = 'Wird gesendet …';
     fetch('https://app.praxly.at/api/checkliste', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ vorname: vorname, email: email, praxis: f.praxis.value.trim(), newsletter: f.newsletter.checked,
-        newsletter_text: f.newsletter.checked ? NEWSLETTER : null, newsletter_version: '2026-10-28', dokument: 'checkliste', quelle: (('praxly.at/checkliste-honorarnote') + (window.praxlyHerkunft ? '?' + window.praxlyHerkunft : '')).slice(0, 200), website: f.website.value })
+        newsletter_text: f.newsletter.checked ? NEWSLETTER : null, newsletter_version: '2026-10-28', dokument: doc, quelle: (('praxly.at/checkliste-honorarnote') + (window.praxlyHerkunft ? '?' + window.praxlyHerkunft : '')).slice(0, 200), website: f.website.value })
     }).then(function (r) {
       if (!r.ok) throw new Error(r.status);
-      f.reset(); show('ok', 'Fast geschafft! Bitte bestätigen Sie Ihre E-Mail-Adresse über den Link in der E-Mail, die Sie gerade erhalten haben. Danach kommt die Checkliste.');
+      f.reset(); show('ok', 'Fast geschafft! Bitte bestätigen Sie Ihre E-Mail-Adresse über den Link in der E-Mail, die Sie gerade erhalten haben. Danach kommt ' + docName + '.');
     }).catch(function () {
       show('err', 'Das hat leider nicht geklappt. Bitte versuchen Sie es später erneut oder schreiben Sie an kontakt@praxly.at.');
-    }).finally(function () { btn.disabled = false; btn.textContent = 'Checkliste per E-Mail anfordern'; });
+    }).finally(function () { btn.disabled = false; btn.textContent = 'Per E-Mail anfordern'; });
   });
 })();
 </script>
