@@ -46,8 +46,45 @@
       "operatingSystem": "Web",
       "description": "Praxissoftware für Physio-, Ergo-, Logopädie- und Heilmassage-Praxen in Österreich: Online-Terminbuchung, Kalender, Erinnerungen per E-Mail, Dokumentation und Honorarnoten. Auftragsverarbeitungsvertrag in der App.",
       "offers": [
-        { "@type": "Offer", "name": "Praxly Einzelpraxis – alle Funktionen, 1 Therapeut:in", "price": "119", "priceCurrency": "EUR", "url": "https://app.praxly.at/registrierung" },
-        { "@type": "Offer", "name": "Praxly Gemeinschaftspraxis – alle Funktionen, 2 bis 5 Therapeut:innen", "price": "149", "priceCurrency": "EUR", "url": "https://app.praxly.at/registrierung" }
+        {
+          "@type": "Offer",
+          "name": "Praxly Einzelpraxis – alle Funktionen, 1 Therapeut:in",
+          "price": "119",
+          "priceCurrency": "EUR",
+          "url": "https://app.praxly.at/registrierung",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "119",
+            "priceCurrency": "EUR",
+            "unitCode": "MON"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Praxly Gemeinschaftspraxis – alle Funktionen, 2 bis 5 Therapeut:innen",
+          "price": "149",
+          "priceCurrency": "EUR",
+          "url": "https://app.praxly.at/registrierung",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "149",
+            "priceCurrency": "EUR",
+            "unitCode": "MON"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Praxly Gründerpreis – Einzelpraxis, für die ersten 10 Praxen, Preis 12 Monate garantiert, danach 119 €",
+          "price": "79",
+          "priceCurrency": "EUR",
+          "url": "https://app.praxly.at/registrierung",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "79",
+            "priceCurrency": "EUR",
+            "unitCode": "MON"
+          }
+        }
       ]
     },
     {
@@ -68,8 +105,7 @@
         "contactType": "customer support",
         "email": "kontakt@praxly.at",
         "availableLanguage": "German"
-      },
-      "sameAs": []
+      }
     }
   ]
 }
