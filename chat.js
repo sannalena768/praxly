@@ -25,7 +25,9 @@
   function pruefen() {
     warte = false
     var weg = false
-    if (window.innerWidth <= 720 && hinweis.hidden) {
+    /* 25.12.2026: Am Handy auf dem ersten Bildschirm ausblenden (dort liegt der Test-Knopf im Hero). */
+    if (window.innerWidth <= 720 && hinweis.hidden && window.scrollY <= 600) weg = true
+    if (!weg && window.innerWidth <= 720 && hinweis.hidden) {
       var c = auf.getBoundingClientRect(), l = document.querySelectorAll(CTA)
       for (var i = 0; i < l.length && !weg; i++) {
         var r = l[i].getBoundingClientRect()

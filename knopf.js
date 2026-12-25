@@ -15,4 +15,12 @@
   a.textContent = 'Rückruf / Testzugang';
   a.setAttribute('aria-label', 'Rückruf oder Testzugang anfragen');
   document.body.appendChild(a);
+  /* 25.12.2026: Am Handy erst nach dem ersten Bildschirm zeigen. Oben gibt es schon den grünen Test-Knopf,
+     und der schwebende Knopf lag dort über der Liste unter dem Hero. */
+  if (window.matchMedia && window.matchMedia('(max-width: 720px)').matches) {
+    var warte = false;
+    var zeigen = function () { warte = false; a.style.display = window.scrollY > 600 ? '' : 'none'; };
+    zeigen();
+    window.addEventListener('scroll', function () { if (!warte) { warte = true; requestAnimationFrame(zeigen); } }, { passive: true });
+  }
 })();
