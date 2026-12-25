@@ -7,7 +7,7 @@
   function msg(t, k) { m.textContent = t; m.className = 'rr-msg ' + (k || ''); }
   var wunsch = document.getElementById('rr-wunsch');
   var tel = document.getElementById('rr-telefon');
-  function telLabel() { tel.setAttribute('aria-required', wunsch.value === 'rueckruf' ? 'true' : 'false'); }
+  function telLabel() { var r = wunsch.value === 'rueckruf'; tel.setAttribute('aria-required', r ? 'true' : 'false'); var l = document.getElementById('rr-telefon-label'); if (l) l.textContent = r ? 'Telefon (Pflichtfeld für den Rückruf)' : 'Telefon (freiwillig)'; }
   wunsch.addEventListener('change', telLabel); telLabel();
   f.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -24,7 +24,7 @@
         wunsch: wunsch.value, nachricht: w('rr-nachricht'), website: w('rr-website'), zustimmung: true })
     }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (x) {
-        if (x.ok) { msg('Danke! Du bekommst gleich eine Bestätigung per E-Mail.', 'ok'); f.reset(); telLabel(); }
+        if (x.ok) { var t = wunsch.value === 'testzugang'; msg('Danke! Du bekommst gleich eine Bestätigung per E-Mail.', 'ok'); if (t) { var l = document.createElement('a'); l.href = 'https://app.praxly.at/registrierung?utm_content=kontakt-danke'; l.textContent = ' Du kannst auch gleich selbst starten: 30 Tage kostenlos testen.'; m.appendChild(l); } f.reset(); telLabel(); }
         else { msg(x.d.fehler || 'Das hat nicht geklappt. Schreib uns an kontakt@praxly.at.', 'fehler'); }
         btn.disabled = false;
       })
