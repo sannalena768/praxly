@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" role="img" aria-labelledby="w3-t w3-d" style="width:100%;height:auto;font-family:'Source Sans 3','DM Sans',Arial,sans-serif">
+  <title id="w3-t">Wechsel zu Praxly in 3 Schritten</title>
+  <desc id="w3-d">Schritt 1: 30 Tage testen, ohne Karte. Schritt 2: Wir richten ein und übernehmen deine Liste, gratis. Schritt 3: Erste Woche parallel, dann entscheidest du.</desc>
+  <rect x="0" y="0" width="720" height="260" rx="18" fill="#e8faf1"/>
+  <g fill="none" stroke="#157a3f" stroke-width="3" stroke-linecap="round">
+    <path d="M238 104 H262"/><path d="M254 96 L262 104 L254 112"/>
+    <path d="M458 104 H482"/><path d="M474 96 L482 104 L474 112"/>
+  </g>
+  <g>
+    <rect x="24" y="28" width="200" height="204" rx="14" fill="#ffffff" stroke="#a8edca" stroke-width="2"/>
+    <circle cx="124" cy="76" r="26" fill="#2ECC71"/>
+    <text x="124" y="85" text-anchor="middle" font-size="26" font-weight="800" fill="#0f1f14">1</text>
+    <text x="124" y="134" text-anchor="middle" font-size="19" font-weight="700" fill="#0f1f14">Testen</text>
+    <text x="124" y="162" text-anchor="middle" font-size="15" fill="#3d5446">30 Tage gratis,</text>
+    <text x="124" y="182" text-anchor="middle" font-size="15" fill="#3d5446">ohne Kreditkarte</text>
+    <text x="124" y="210" text-anchor="middle" font-size="13" fill="#157a3f">ca. 2 Minuten Anmeldung</text>
+  </g>
+  <g>
+    <rect x="260" y="28" width="200" height="204" rx="14" fill="#ffffff" stroke="#a8edca" stroke-width="2"/>
+    <circle cx="360" cy="76" r="26" fill="#2ECC71"/>
+    <text x="360" y="85" text-anchor="middle" font-size="26" font-weight="800" fill="#0f1f14">2</text>
+    <text x="360" y="134" text-anchor="middle" font-size="19" font-weight="700" fill="#0f1f14">Einrichten lassen</text>
+    <text x="360" y="162" text-anchor="middle" font-size="15" fill="#3d5446">Wir richten ein und</text>
+    <text x="360" y="182" text-anchor="middle" font-size="15" fill="#3d5446">übernehmen deine Liste</text>
+    <text x="360" y="210" text-anchor="middle" font-size="13" fill="#157a3f">gratis, auf Wunsch in 24 Std.</text>
+  </g>
+  <g>
+    <rect x="496" y="28" width="200" height="204" rx="14" fill="#ffffff" stroke="#a8edca" stroke-width="2"/>
+    <circle cx="596" cy="76" r="26" fill="#2ECC71"/>
+    <text x="596" y="85" text-anchor="middle" font-size="26" font-weight="800" fill="#0f1f14">3</text>
+    <text x="596" y="134" text-anchor="middle" font-size="19" font-weight="700" fill="#0f1f14">Parallel arbeiten</text>
+    <text x="596" y="162" text-anchor="middle" font-size="15" fill="#3d5446">Papier bleibt liegen,</text>
+    <text x="596" y="182" text-anchor="middle" font-size="15" fill="#3d5446">du entscheidest danach</text>
+    <text x="596" y="210" text-anchor="middle" font-size="13" fill="#157a3f">monatlich kündbar</text>
+  </g>
+</svg>
