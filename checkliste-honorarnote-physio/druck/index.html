@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkliste Honorarnote für Wahlphysiotherapeut:innen (Druckvorlage) | Praxly</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/logo.png">
+<style>
+  @page { size: A4; margin: 11mm 13mm 11mm; }
+  :root { --gruen: #157a3f; --hell: #e8faf1; --rand: #a8edca; --tinte: #0f1f14; --grau: #3d5446; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'DM Sans', Arial, Helvetica, sans-serif; color: var(--tinte); font-size: 10pt; line-height: 1.36; background: #f5f7f5; }
+  .blatt { width: 210mm; min-height: 297mm; margin: 12px auto; background: #fff; padding: 14mm; box-shadow: 0 2px 10px rgba(15,31,20,.08); }
+  .kopf { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--gruen); padding-bottom: 6px; margin-bottom: 10px; }
+  .logo { font-family: 'Syne', Arial, sans-serif; font-weight: 800; font-size: 15pt; letter-spacing: -.3px; }
+  .logo::before { content: "● "; color: #2ECC71; }
+  .stand { font-size: 8.5pt; color: var(--grau); }
+  h1 { font-family: 'Syne', Arial, sans-serif; font-size: 16pt; line-height: 1.2; margin: 4px 0 4px; }
+  .unter { color: var(--grau); margin: 0 0 10px; }
+  h2 { font-family: 'Syne', Arial, sans-serif; font-size: 11.5pt; color: var(--gruen); margin: 9px 0 4px; }
+  ul.check { list-style: none; padding: 0; margin: 0 0 6px; }
+  ul.check li { padding: 2px 0 2px 22px; position: relative; border-bottom: 1px dotted #c9d3cc; }
+  ul.check li::before { content: ""; position: absolute; left: 2px; top: 4px; width: 12px; height: 12px; border: 1.5px solid var(--gruen); border-radius: 2px; }
+  ul.check li small { color: var(--grau); }
+  .spalten { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+  .box { background: var(--hell); border-left: 3px solid var(--gruen); padding: 5px 9px; margin: 6px 0; font-size: 9pt; border-radius: 0 6px 6px 0; }
+  .box strong { color: var(--gruen); }
+  .fuss { margin-top: 10px; padding-top: 6px; border-top: 1px solid #c9d3cc; font-size: 7.8pt; color: var(--grau); }
+  .fuss a { color: var(--grau); }
+  /* Muster */
+  .muster { position: relative; border: 1px solid #c9d3cc; border-radius: 6px; padding: 12px 14px; margin-top: 8px; overflow: hidden; }
+  .muster::after { content: "MUSTER"; position: absolute; top: 40%; left: 12%; transform: rotate(-24deg); font-size: 64pt; font-weight: 800; color: rgba(21,122,63,.07); pointer-events: none; }
+  .m-kopf { display: flex; justify-content: space-between; gap: 12px; font-size: 9.5pt; }
+  .m-titel { font-family: 'Syne', Arial, sans-serif; font-size: 14pt; font-weight: 800; margin: 10px 0 6px; }
+  table.m { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 6px 0; }
+  table.m th, table.m td { border-bottom: 1px solid #dfe6e1; padding: 4px 5px; text-align: left; }
+  table.m th { background: #edf3ef; }
+  table.m td.r, table.m th.r { text-align: right; }
+  .m-summe td { font-weight: 700; border-top: 2px solid var(--tinte); }
+  .nr { display: inline-block; background: var(--gruen); color: #fff; border-radius: 50%; width: 15px; height: 15px; font-size: 7.5pt; line-height: 15px; text-align: center; font-weight: 700; margin-right: 3px; vertical-align: 1px; }
+  .stempel { border: 1.5px dashed #9fb3a6; color: #9fb3a6; width: 46mm; height: 20mm; display: flex; align-items: center; justify-content: center; font-size: 8pt; border-radius: 4px; }
+  .legende { font-size: 8.8pt; margin: 8px 0 0; padding-left: 0; list-style: none; }
+  .legende li { margin-bottom: 2px; }
+  .drucken { display: block; margin: 16px auto 0; background: var(--gruen); color: #fff; border: 0; border-radius: 10px; padding: 12px 22px; font-size: 1rem; font-weight: 700; cursor: pointer; min-height: 44px; }
+  @media print {
+    body { background: #fff; }
+    .blatt { margin: 0; padding: 0; box-shadow: none; width: auto; min-height: auto; page-break-after: always; }
+    .blatt:last-of-type { page-break-after: auto; }
+    .drucken { display: none; }
+    a { color: inherit; text-decoration: none; }
+  }
+  @media screen and (max-width: 820px) { .blatt { width: auto; min-height: auto; margin: 0; padding: 18px 14px; } .spalten { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<button class="drucken" type="button" id="druckBtn">Drucken oder als PDF speichern</button>
+
+<!-- Seite 1: Checkliste -->
+<section class="blatt">
+  <div class="kopf"><span class="logo">Praxly</span><span class="stand">Checkliste · Stand 25.12.2026</span></div>
+  <h1>Checkliste Honorarnote für Wahlphysiotherapeut:innen in Österreich</h1>
+  <p class="unter">Damit deine Honorarnote steuerlich passt und deine Patient:innen die Kostenerstattung bei der ÖGK ohne Rückfragen bekommen.</p>
+
+  <h2>1. Diese Angaben verlangt die ÖGK für die Kostenerstattung</h2>
+  <div class="spalten">
+    <ul class="check">
+      <li>Vor- und Zuname der Patient:in</li>
+      <li>Geburtsdatum</li>
+      <li>Sozialversicherungsnummer</li>
+      <li>Datum jeder Behandlung</li>
+    </ul>
+    <ul class="check">
+      <li>Dauer der Behandlung</li>
+      <li>Diagnose</li>
+      <li>Stempel der Praxis</li>
+    </ul>
+  </div>
+  <ul class="check">
+    <li><strong>Zahlungsnachweis:</strong> bar bezahlt → Zahlungsvermerk auf der Honorarnote · Erlagschein → Einzahlungsabschnitt · Überweisung oder Karte → Nachweis der Abbuchung (z. B. Kontoauszug)</li>
+  </ul>
+
+  <h2>2. Pflichtangaben auf jeder Rechnung (§ 11 UStG)</h2>
+  <ul class="check">
+    <li>Name und Anschrift deiner Praxis</li>
+    <li>Art und Umfang der Leistung <small>(z. B. „Physiotherapie, Einzelbehandlung, 45 Minuten“)</small></li>
+    <li>Tag der Behandlung bzw. Zeitraum der Behandlungen</li>
+    <li>Betrag, bei Steuerbefreiung mit Hinweis darauf <small>(siehe Punkt 3)</small></li>
+    <li>Ausstellungsdatum</li>
+    <li>Fortlaufende Rechnungsnummer <small>(bei der vereinfachten Rechnung nicht vorgeschrieben, aber empfohlen)</small></li>
+  </ul>
+  <div class="box"><strong>Vereinfachte Rechnung:</strong> Bis 400 € Gesamtbetrag reichen die Angaben oben (§ 11 Abs. 6 UStG). Nimmst du die Kleinunternehmerregelung in Anspruch, gilt die Vereinfachung unabhängig vom Betrag. Name, Geburtsdatum und SV-Nummer der Patient:in brauchst du für die ÖGK trotzdem (Punkt 1).</div>
+
+  <h2>3. Umsatzsteuer und Kleinunternehmer-Hinweis</h2>
+  <ul class="check">
+    <li><strong>Physiotherapie ist ein MTD-Beruf.</strong> Heilbehandlungen, die du freiberuflich nach dem MTD-Gesetz erbringst, sind nach § 6 Abs. 1 Z 19 UStG von der Umsatzsteuer befreit. Auf die Honorarnote gehört ein Hinweis, z. B. „Umsatzsteuerfrei gemäß § 6 Abs. 1 Z 19 UStG“.</li>
+    <li><strong>Die Kleinunternehmerregelung ist eine eigene Regel</strong> (§ 6 Abs. 1 Z 27 UStG, Umsatzgrenze 55.000 € im Jahr). Umsätze, die nach Z 19 befreit sind, zählen bei dieser Grenze nicht mit. Wichtig, wenn du auch Leistungen ohne diese Befreiung verkaufst, z. B. Kurse.</li>
+    <li><strong>Keine Umsatzsteuer ausweisen,</strong> wenn deine Leistung befreit ist. Wer trotzdem Umsatzsteuer auf die Rechnung schreibt, schuldet diesen Betrag dem Finanzamt.</li>
+  </ul>
+  <div class="box">Welcher Hinweis genau auf <em>deine</em> Honorarnote gehört, klärst du am besten einmal mit deiner Steuerberatung. Diese Checkliste ist eine Orientierungshilfe, keine Steuer- oder Rechtsberatung.</div>
+
+  <h2>4. Das gibst du deinen Patient:innen mit</h2>
+  <ul class="check">
+    <li>Die bezahlte Honorarnote (Original oder Duplikat) mit allen Angaben aus Punkt 1</li>
+    <li>Die ärztliche Verordnung (Zuweisung). Eine Bewilligung ist laut ÖGK derzeit nicht nötig.</li>
+    <li>Den Hinweis zum Einreichen: über „Rechnung einreichen“ auf der Meine-ÖGK-Website oder in der Meine-ÖGK-App (mit ID Austria, IBAN und BIC angeben) oder ausgedruckt per Post</li>
+    <li>Den Hinweis zur Höhe: Die ÖGK erstattet 80 % des Tarifs, den sie Vertragsphysiotherapeut:innen für dieselbe Leistung zahlt, nicht 80 % deines Honorars</li>
+  </ul>
+
+  <div class="fuss">
+    Quellen (abgerufen am 25.12.2026): ÖGK, Physiotherapie – oegk.at/cdscontent/?contentid=10007.870431 · § 11 und § 6 UStG 1994, geltende Fassung – ris.bka.gv.at · USP, Kleinunternehmen und Rechnung – usp.gv.at.
+    Andere Versicherungsträger (z. B. BVAEB, SVS) haben eigene Regeln. Alle Angaben ohne Gewähr. Praxly · kontakt@praxly.at · praxly.at
+  </div>
+</section>
+
+<!-- Seite 2: Muster -->
+<section class="blatt">
+  <div class="kopf"><span class="logo">Praxly</span><span class="stand">Muster · erfundene Praxis und Person, keine echten Daten</span></div>
+  <h1>So sieht eine vollständige Honorarnote aus</h1>
+  <p class="unter">Die Zahlen im Muster zeigen, wo welcher Punkt der Checkliste steht.</p>
+
+  <div class="muster">
+    <div class="m-kopf">
+      <div><span class="nr">1</span><strong>Muster-Praxis Physiotherapie</strong><br>Mag. Maria Mustermann, Physiotherapeutin<br>Musterstraße 1, 9999 Musterort<br>praxis@muster.example</div>
+      <div style="text-align:right"><span class="nr">2</span>Honorarnote Nr. 2027-001<br><span class="nr">3</span>Datum: 20.01.2027</div>
+    </div>
+    <div class="m-titel">Honorarnote</div>
+    <div class="m-kopf">
+      <div><span class="nr">4</span><strong>Patient:in</strong><br>Max Mustermann, geb. 01.01.1980<br>SV-Nr.: 0000 010180<br>Musterweg 2, 9999 Musterort</div>
+      <div><span class="nr">5</span><strong>Verordnung</strong><br>Ärztliche Verordnung vom 05.01.2027<br>Diagnose: laut Verordnung (Beispiel)</div>
+    </div>
+    <table class="m">
+      <thead><tr><th><span class="nr">6</span>Datum</th><th>Leistung</th><th>Dauer</th><th class="r">Betrag</th></tr></thead>
+      <tbody>
+        <tr><td>12.01.2027</td><td>Physiotherapie, Einzelbehandlung</td><td>45 Min.</td><td class="r">65,00 €</td></tr>
+        <tr><td>19.01.2027</td><td>Physiotherapie, Einzelbehandlung</td><td>45 Min.</td><td class="r">65,00 €</td></tr>
+        <tr class="m-summe"><td colspan="3">Gesamtbetrag</td><td class="r">130,00 €</td></tr>
+      </tbody>
+    </table>
+    <p style="margin:6px 0"><span class="nr">7</span>Umsatzsteuerfrei gemäß § 6 Abs. 1 Z 19 UStG (Beispiel).</p>
+    <p style="margin:6px 0"><span class="nr">8</span>Betrag bar erhalten am 20.01.2027.</p>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px">
+      <div class="stempel"><span class="nr">9</span>&nbsp;Stempel der Praxis</div>
+      <div style="border-top:1px solid #9fb3a6;width:55mm;text-align:center;font-size:8pt;color:#3d5446;padding-top:3px">Unterschrift</div>
+    </div>
+  </div>
+
+  <ul class="legende">
+    <li><span class="nr">1</span>Name und Anschrift der Praxis (§ 11 UStG)</li>
+    <li><span class="nr">2</span>Fortlaufende Rechnungsnummer (empfohlen)</li>
+    <li><span class="nr">3</span>Ausstellungsdatum (§ 11 UStG)</li>
+    <li><span class="nr">4</span>Name, Geburtsdatum und SV-Nummer der Patient:in (ÖGK)</li>
+    <li><span class="nr">5</span>Diagnose (ÖGK); die Verordnung reicht die Patient:in mit ein</li>
+    <li><span class="nr">6</span>Datum, Leistung, Dauer und Betrag jeder Behandlung (§ 11 UStG und ÖGK)</li>
+    <li><span class="nr">7</span>Hinweis auf die Steuerbefreiung (§ 11 UStG); Wortlaut mit der Steuerberatung klären</li>
+    <li><span class="nr">8</span>Zahlungsnachweis (ÖGK)</li>
+    <li><span class="nr">9</span>Stempel der Praxis (ÖGK)</li>
+  </ul>
+
+  <div class="box" style="margin-top:12px"><strong>Weniger Tipparbeit:</strong> In Praxly entsteht die Honorarnote direkt aus dem Termin, fortlaufend nummeriert, mit den Angaben für die Kostenerstattung. 30 Tage gratis testen, ohne Karte: praxly.at</div>
+
+  <div class="fuss">
+    Muster von Praxly: erfundene Praxis und Person. Beträge und Steuerhinweis sind Beispiele, keine Empfehlung. Orientierungshilfe, keine Steuer- oder Rechtsberatung, alle Angaben ohne Gewähr, Stand 25.12.2026. Praxly · Inhaberin Sanna Lena Gottschalk · Wagenweg 6, 6780 Schruns · kontakt@praxly.at
+  </div>
+</section>
+
+<script>
+(function () { var b = document.getElementById('druckBtn'); if (b) b.addEventListener('click', function () { window.print(); }); })();
+</script>
+</body>
+</html>
