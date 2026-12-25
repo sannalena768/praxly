@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suche in Ratgeber und FAQ | Praxly</title>
+<meta name="description" content="Finde Antworten in den Praxly-Ratgebern und häufigen Fragen. Die Suche läuft direkt in deinem Browser, ohne Konto und ohne Tracking.">
+<link rel="icon" href="/logo.png">
+<link rel="canonical" href="https://praxly.at/suche/">
+<meta property="og:title" content="Suche in Ratgeber und FAQ">
+<meta property="og:description" content="Finde Antworten in den Praxly-Ratgebern und häufigen Fragen. Die Suche läuft direkt in deinem Browser, ohne Konto und ohne Tracking.">
+<meta property="og:image" content="https://praxly.at/og/og-start.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://praxly.at/suche/">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex,follow">
+<meta property="og:site_name" content="Praxly">
+<meta property="og:locale" content="de_AT">
+<style>
+.sx-box{position:sticky;top:0;background:#fff;padding:.6rem 0 .8rem;z-index:5}
+.sx-in{width:100%;box-sizing:border-box;font:inherit;font-size:1.05rem;padding:.9rem 1rem;border:2px solid #a8edca;border-radius:12px;min-height:52px}
+.sx-in:focus{outline:none;border-color:#1a9e52}
+.sx-meta{font-size:.85rem;color:#3d5446;margin:.4rem 0}
+.sx-chips{display:flex;gap:.5rem;flex-wrap:wrap;margin:.3rem 0 .6rem}
+.sx-chips button{font:inherit;font-size:.9rem;padding:.55rem .9rem;min-height:44px;border:1px solid #a8edca;border-radius:999px;background:#fff;cursor:pointer;color:#0f1f14}
+.sx-chips button[aria-pressed=true]{background:#e8faf1;border-color:#1a9e52;font-weight:600}
+.sx-list{list-style:none;margin:0;padding:0}
+.sx-item{border:1px solid #a8edca;border-radius:12px;padding:.9rem 1rem;margin:.6rem 0;background:#fff}
+.sx-item a{color:#1a9e52;font-weight:600;text-decoration:none;font-size:1.02rem}
+.sx-item a:hover{text-decoration:underline}
+.sx-q{font-weight:600;margin:.1rem 0;color:#0f1f14}
+.sx-a{margin:.25rem 0 0;color:#3d5446;font-size:.95rem}
+.sx-tag{display:inline-block;font-size:.72rem;background:#e8faf1;color:#1a9e52;border-radius:6px;padding:.1rem .45rem;margin-bottom:.3rem}
+mark{background:#d6f5e4;color:inherit;border-radius:3px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="https://praxly.at/" class="nav-logo">prax<span>ly</span></a>
+    <button class="nav-burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav-links">☰</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="/#funktionen">Funktionen</a></li>
+      <li><a href="/#fuer-wen">Für wen</a></li>
+      <li><a href="/#preis">Preise</a></li>
+      <li><a href="/ratgeber/">Ratgeber</a></li>
+      <li><a href="/#fragen">FAQ</a></li>
+      <li><a href="https://app.praxly.at/registrierung?utm_content=ratgeber-suche&beruf=physio" class="nav-cta">Kostenlos testen</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="breadcrumb">
+  <a href="https://praxly.at/">Praxly</a>
+  <span>›</span>
+  <a href="https://praxly.at/ratgeber/">Ratgeber</a>
+  <span>›</span>
+  Suche in Ratgeber und FAQ
+</div>
+
+<main class="article-wrap">
+  <h1>Suche in Ratgeber und FAQ</h1>
+  <p class="intro">Tipp einen Begriff oder eine Frage ein, zum Beispiel „Honorarnote“, „Rückerstattung“ oder „Aufbewahrung“. Die Suche läuft direkt in deinem Browser. Es gibt kein Konto, kein Tracking und keinen Versand deiner Eingabe.</p>
+  <div class="sx-box">
+    <label for="sx" style="position:absolute;left:-9999px">Suchbegriff</label>
+    <input id="sx" class="sx-in" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Wonach suchst du?" aria-controls="sx-res">
+    <div class="sx-chips" role="group" aria-label="Filter">
+      <button type="button" data-f="all" aria-pressed="true">Alles</button>
+      <button type="button" data-f="faq" aria-pressed="false">Häufige Fragen</button>
+      <button type="button" data-f="r" aria-pressed="false">Ratgeber</button>
+    </div>
+    <div class="sx-meta" id="sx-meta" aria-live="polite"></div>
+  </div>
+  <ul class="sx-list" id="sx-res"></ul>
+  <noscript><p>Für die Suche brauchst du JavaScript. Alle Texte findest du in der <a href="/ratgeber/">Ratgeber-Übersicht</a>.</p></noscript>
+  <p style="margin-top:2rem">Nichts gefunden? Schreib uns an <a href="mailto:kontakt@praxly.at">kontakt@praxly.at</a> oder stöbere in der <a href="/ratgeber/">Ratgeber-Übersicht</a>.</p>
+</main>
+<script>
+(function(){
+  var inp=document.getElementById('sx'),res=document.getElementById('sx-res'),meta=document.getElementById('sx-meta'),D=null,filter='all',timer=null;
+  function norm(s){return String(s||'').toLowerCase().replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ß/g,'ss').replace(/ae/g,'a').replace(/oe/g,'o').replace(/ue/g,'u').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();}
+  function words(s){return norm(s).split(' ').filter(function(w){return w.length>1;});}
+  function lev(a,b){var m=a.length,n=b.length,i,j,p=[],c,t;if(Math.abs(m-n)>2)return 9;for(j=0;j<=n;j++)p[j]=j;for(i=1;i<=m;i++){c=[i];for(j=1;j<=n;j++){t=a[i-1]===b[j-1]?0:1;c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+t);}p=c;}return p[n];}
+  function wscore(tok,ws){var best=0,i,w;for(i=0;i<ws.length;i++){w=ws[i];if(w===tok)return 3;if(w.indexOf(tok)===0){best=Math.max(best,2.5);}else if(tok.length>=3&&w.indexOf(tok)>0){best=Math.max(best,1.5);}else if(tok.length>=5&&best<1&&Math.min(lev(tok,w),lev(tok,w.slice(0,tok.length)),lev(tok,w.slice(0,tok.length+1)))<=(tok.length>=8?2:1)){best=1;}}return best;}
+  function build(j){var out=[];j.p.forEach(function(p){var isR=p.k==='r';out.push({kind:'page',r:isR,t:p.t,u:p.u,d:p.d,wt:words(p.t),wd:words(p.d)});(p.f||[]).forEach(function(f){out.push({kind:'faq',r:isR,t:p.t,u:p.u,q:f[0],a:f[1],wq:words(f[0]),wa:words(f[1])});});});return out;}
+  var LOOSE=false;function score(e,toks){var s=0,i,x,y;var hit=0;for(i=0;i<toks.length;i++){if(e.kind==='faq'){x=wscore(toks[i],e.wq);y=wscore(toks[i],e.wa);}else{x=wscore(toks[i],e.wt);y=wscore(toks[i],e.wd);}if(x||y){hit++;s+=x*3+y;}}if(!hit||(!LOOSE&&toks.length>1&&hit<toks.length&&hit<2))return 0;return s*(hit/toks.length)*(hit/toks.length)+(e.kind==='faq'?0.2:0);}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function hl(s,toks){var h=esc(s);toks.forEach(function(t){if(t.length<3)return;try{h=h.replace(new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>');}catch(e){}});return h;}
+  function render(){var q=inp.value.trim(),toks=words(q),r=[],i,e,s,html='';
+    if(!D){meta.textContent='Lade Suchindex …';return;}
+    if(!toks.length){meta.textContent=D.length+' Einträge durchsuchbar. Tipp einen Begriff ein.';res.innerHTML='';return;}
+    for(i=0;i<D.length;i++){e=D[i];if(filter==='faq'&&e.kind!=='faq')continue;if(filter==='r'&&!(e.kind==='page'&&e.r))continue;s=score(e,toks);if(s>0)r.push([s,e]);}
+    if(!r.length&&toks.length>1){LOOSE=true;for(i=0;i<D.length;i++){e=D[i];if(filter==='faq'&&e.kind!=='faq')continue;if(filter==='r'&&!(e.kind==='page'&&e.r))continue;s=score(e,toks);if(s>0)r.push([s,e]);}LOOSE=false;}r.sort(function(a,b){return b[0]-a[0];});
+    meta.textContent=r.length?(r.length>30?'30 von '+r.length+' Treffern':r.length+(r.length===1?' Treffer':' Treffer')):'Keine Treffer. Probier ein kürzeres oder anderes Wort.';
+    r.slice(0,30).forEach(function(x){var e=x[1];
+      if(e.kind==='faq')html+='<li class="sx-item"><span class="sx-tag">Frage</span><p class="sx-q">'+hl(e.q,toks)+'</p><p class="sx-a">'+hl(e.a,toks)+'</p><a href="'+esc(e.u)+'">Mehr in: '+esc(e.t)+'</a></li>';
+      else html+='<li class="sx-item"><span class="sx-tag">'+(e.r?'Ratgeber':'Seite')+'</span><p class="sx-q"><a href="'+esc(e.u)+'">'+hl(e.t,toks)+'</a></p><p class="sx-a">'+hl(e.d,toks)+'</p></li>';});
+    res.innerHTML=html;}
+  function go(){clearTimeout(timer);timer=setTimeout(render,120);}
+  inp.addEventListener('input',go);
+  document.querySelectorAll('.sx-chips button').forEach(function(b){b.addEventListener('click',function(){filter=b.getAttribute('data-f');document.querySelectorAll('.sx-chips button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});render();});});
+  var qs=new URLSearchParams(location.search).get('q');if(qs)inp.value=qs;
+  fetch('/suche/index.json').then(function(r){return r.json();}).then(function(j){D=build(j);render();}).catch(function(){meta.textContent='Der Suchindex konnte nicht geladen werden. Nutze die Ratgeber-Übersicht.';});
+})();
+</script>
+
+<section class="nl-optin" aria-labelledby="nl-h">
+  <h2 id="nl-h">Praxly-Tipps per E-Mail</h2>
+  <p>Kurze, praktische Tipps für deine Praxis: weniger Telefonzeit, weniger Ausfälle, Doku ohne Stress. Ca. 1–2 Mal im Monat, jederzeit abbestellbar.</p>
+  <form id="nl-form" data-quelle="praxly.at" novalidate>
+    <label class="f" for="nl-email">E-Mail-Adresse</label>
+    <input id="nl-email" name="email" type="email" required maxlength="160" autocomplete="email">
+    <div class="hp" aria-hidden="true">
+      <label for="nl-website">Website</label>
+      <input id="nl-website" name="website" tabindex="-1" autocomplete="off">
+    </div>
+    <label class="consent">
+      <input id="nl-einwilligung" type="checkbox">
+      <span id="nl-einwilligung-text">Ja, ich möchte den Newsletter „Praxly-Tipps“ des Praxly-Teams (ca. 1–2 Mal im Monat: Tipps für die Praxis und Neues zu Praxly) per E-Mail erhalten. Die Einwilligung ist freiwillig und jederzeit per Abmeldelink in jeder E-Mail oder an kontakt@praxly.at widerrufbar.</span>
+    </label>
+    <button type="submit">Kostenlos anmelden</button>
+    <p class="small">Du bekommst zuerst eine E-Mail zur Bestätigung (Double-Opt-in). Gespeichert werden deine Adresse, der Zeitpunkt von Anmeldung und Bestätigung und ein anonymisierter Hinweis auf deine IP-Adresse als Nachweis. Mehr in der <a href="/datenschutz.html">Datenschutzerklärung</a> · <a href="/impressum.html">Impressum</a>.</p>
+    <div id="nl-msg" class="msg" role="status" aria-live="polite"></div>
+  </form>
+</section>
+</main>
+
+<footer>
+  <div>
+    <a href="https://praxly.at/">Praxly</a>
+    <a href="https://praxly.at/impressum.html">Impressum</a>
+    <a href="https://praxly.at/datenschutz.html">Datenschutz</a>
+    <a href="mailto:kontakt@praxly.at">kontakt@praxly.at</a>
+  </div>
+  <div class="footer-disclaimer">
+    Die Inhalte dieser Seite wurden nach bestem Wissen und Gewissen zusammengestellt, ersetzen jedoch keine Rechtsberatung. Alle Angaben ohne Gewähr. Für verbindliche Auskunft wende dich an ÖGK, PhysioAustria oder einen Rechtsanwalt bzw. Steuerberater. © 2026 Praxly
+  </div>
+</footer>
+
+<script>
+(function () {
+  var b = document.querySelector('.nav-burger'), u = document.getElementById('nav-links');
+  if (!b || !u) return;
+  function setOpen(o) { u.classList.toggle('open', o); b.setAttribute('aria-expanded', o); b.setAttribute('aria-label', o ? 'Menü schließen' : 'Menü öffnen'); b.textContent = o ? '✕' : '☰'; }
+  b.addEventListener('click', function () { setOpen(!u.classList.contains('open')); });
+  u.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+})();
+</script>
+<script src="/herkunft.js" defer></script>
+<script src="/analytics.js" defer></script>
+<script src="/mobil-cta.js" defer></script>
+<script>
+  (function () {
+    var form = document.getElementById('nl-form');
+    if (!form) return;
+    var msg = document.getElementById('nl-msg');
+    var btn = form.querySelector('button');
+    function zeige(art, text) { msg.className = 'msg ' + art; msg.textContent = text; }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = document.getElementById('nl-email').value.trim();
+      var ok = document.getElementById('nl-einwilligung').checked;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { zeige('err', 'Bitte gib eine gültige E-Mail-Adresse ein.'); return; }
+      if (!ok) { zeige('err', 'Bitte setz das Häkchen, damit wir dir den Newsletter schicken dürfen.'); return; }
+      btn.disabled = true;
+      fetch('https://app.praxly.at/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: email,
+          einwilligung: true,
+          einwilligung_text: document.getElementById('nl-einwilligung-text').textContent.trim(),
+          quelle: form.getAttribute('data-quelle') || 'praxly.at',
+          seite: (location.pathname.toLowerCase().replace(/^\/+|\/+$/g, '').replace(/\.html$/, '').replace(/[^a-z0-9\/-]/g, '').slice(0, 80) || 'startseite'),
+          website: document.getElementById('nl-website').value
+        })
+      }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (d) {
+          if (res.ok) { form.reset(); zeige('ok', 'Fast geschafft: Bitte bestätige die Anmeldung in der E-Mail, die wir dir gerade geschickt haben.'); }
+          else { zeige('err', d && d.fehler ? d.fehler : 'Das hat leider nicht geklappt. Bitte versuch es noch einmal.'); }
+        });
+      }).catch(function () {
+        zeige('err', 'Keine Verbindung. Bitte versuch es noch einmal.');
+      }).finally(function () { btn.disabled = false; });
+    });
+  })();
+</script>
+<script src="/knopf.js" defer></script>
+</body>
+</html>

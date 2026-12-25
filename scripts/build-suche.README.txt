@@ -1,0 +1,3 @@
+Suchindex neu erzeugen (nach neuen/geänderten Ratgebern, vor dem Commit):
+  python scripts/build-suche.py
+Schreibt suche/index.json (Titel, Beschreibung, FAQ je Seite). Keine KI, kein Netz.
