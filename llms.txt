@@ -24,6 +24,8 @@
 - [Für Psychotherapie](https://praxly.at/fuer-psychotherapie/)
 - [Umstieg von Treatsoft](https://praxly.at/umstieg-von-treatsoft/)
 - [Umstieg von Synaptos](https://praxly.at/umstieg-von-synaptos/)
+- [Umstieg von appointmed](https://praxly.at/umstieg-von-appointmed/)
+- [Für Steuerberater:innen](https://praxly.at/steuerberater/)
 - [Praxis gründen](https://praxly.at/gruenden/)
 - [Datenschutz und Sicherheit](https://praxly.at/datenschutz-sicherheit/)
 
@@ -33,3 +35,8 @@
 - [Einnahmen-Ausgaben-Rechnung: Excel-Vorlage](https://praxly.at/vorlage-einnahmen-ausgaben/)
 - [No-Show-Rechner](https://praxly.at/no-show-rechner/)
 - [Rückerstattungs-Rechner](https://praxly.at/rueckerstattung-rechner/)
+- [Stundensatz-Rechner für Wahltherapeut:innen](https://praxly.at/tools/stundensatz-rechner/)
+- [Ausfallhonorar-Rechner](https://praxly.at/tools/ausfallhonorar-rechner/)
+- [Leitfaden Praxisgründung (gratis PDF)](https://praxly.at/praxis-gruenden-leitfaden/)
+- [Checkliste Honorarnote (gratis PDF)](https://praxly.at/checkliste-honorarnote/)
+- [Umzug zu Praxly: Leitfaden](https://praxly.at/umzug-leitfaden/)

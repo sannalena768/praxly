@@ -1,0 +1,42 @@
+name: IndexNow
+# Meldet neue und geänderte Seiten von praxly.at an IndexNow (Bing, Copilot, Yandex, Seznam, Naver). Gratis, ohne Konto.
+# Der Schlüssel ist öffentlich und gehört in die Datei 56e07797c45edf5c2ba405383ee5c3e3.txt im Hauptordner (so verlangt es IndexNow).
+# Push auf main: nur geänderte index.html-Seiten. Von Hand (Actions → IndexNow → Run): alle URLs aus sitemap.xml.
+
+on:
+  push:
+    branches: [main]
+    paths: ['**/index.html', 'sitemap.xml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  melden:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: URLs sammeln und melden
+        env:
+          KEY: 56e07797c45edf5c2ba405383ee5c3e3
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's#</\?loc>##g' > urls.txt
+          else
+            git diff --name-only --diff-filter=AM HEAD~1 HEAD | grep 'index.html$' \
+              | sed 's#index.html$##; s#^#https://praxly.at/#' > urls.txt || true
+          fi
+          # Seiten, die GitHub Pages noch nicht ausliefert, nimmt IndexNow trotzdem an; Crawler holen sie später.
+          n=$(wc -l < urls.txt)
+          echo "URLs: $n"
+          [ "$n" -gt 0 ] || exit 0
+          sleep 60   # GitHub Pages braucht nach dem Push etwas, bis die Schlüsseldatei und neue Seiten online sind
+          jq -R . urls.txt | jq -s --arg key "$KEY" '{host:"praxly.at", key:$key, keyLocation:("https://praxly.at/"+$key+".txt"), urlList:.[0:10000]}' > body.json
+          code=$(curl -sS -o antwort.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' --data @body.json)
+          echo "IndexNow HTTP $code"; cat antwort.txt || true
+          case "$code" in 200|202) ;; *) exit 1 ;; esac
